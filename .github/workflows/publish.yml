@@ -30,7 +30,6 @@ jobs:
       - run: pip install -q google-api-python-client google-auth
       - name: Instagram
         if: env.MODE != 'yt-test' && env.MODE != 'yt-long'
-        continue-on-error: true
         run: |
           printf '%s' "$IG_TOKEN" > ig_token.txt
           python3 publish_reel.py --check
@@ -38,11 +37,10 @@ jobs:
           if [ "$MODE" = insights ]; then python3 insights.py; fi
           rm -f ig_token.txt
       - name: YouTube
-        if: env.YT_REFRESH_TOKEN != ''
+        if: ${{ !cancelled() && env.YT_REFRESH_TOKEN != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
           LONG_PRIVACY: public
-        continue-on-error: true
         run: |
           if [ "$MODE" = yt-long ]; then git fetch -q origin longform-assets && git checkout FETCH_HEAD -- longform && python3 yt_long.py
           elif [ "$MODE" = yt-test ]; then python3 yt_upload.py --test

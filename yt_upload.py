@@ -4,7 +4,7 @@
   --test   把佇列第一支用「不公開」上傳，確認新專案上傳不會被鎖成私人（不改佇列）
 需要環境變數：YT_CLIENT_ID、YT_CLIENT_SECRET、YT_REFRESH_TOKEN（存在 GitHub Secrets）。
 影片直接從 repo 的 video_file 上傳（9:16、3 分鐘內 → 自動算 Shorts）。"""
-import json, os, sys, datetime
+import json, os, sys, datetime, unicodedata
 from google.oauth2.credentials import Credentials
 from google.auth.exceptions import RefreshError
 from googleapiclient.discovery import build
@@ -26,11 +26,28 @@ def yt():
     except RefreshError as e:
         raise SystemExit(f"YouTube 授權失效（invalid_grant），需要重新授權：{e}")
 
+def clean(s):
+    """YouTube 不接受 < >、控制字元；先換成中文再送出。"""
+    s = s.replace(">=", " 大於等於 ").replace("<=", " 小於等於 ").replace(">", " 大於 ").replace("<", " 小於 ")
+    s = "".join(ch for ch in s if ch in "\n\t" or unicodedata.category(ch) not in ("Cc", "Cs", "Co"))
+    return s.strip()
+
+def clean_tags(tags):
+    out, total = [], 0
+    for t in tags:
+        t = clean(t).replace(",", "")[:30]
+        if t and total + len(t) + 1 <= 500:
+            out.append(t); total += len(t) + 1
+    return out
+
 def upload(api, item, privacy):
+    title = clean(item.get("yt_title") or item["title"])[:100] or clean(item["title"])[:100]
+    desc = clean(item.get("yt_description") or item["caption"])
+    while len(desc.encode("utf-8")) > 5000: desc = desc[:-50]
     body = {
-        "snippet": {"title": item.get("yt_title", item["title"])[:100],
-                    "description": item.get("yt_description", item["caption"]),
-                    "tags": item.get("yt_tags", ["國中數學", "會考", "段考"]),
+        "snippet": {"title": title,
+                    "description": desc,
+                    "tags": clean_tags(item.get("yt_tags", ["國中數學", "會考", "段考"])),
                     "categoryId": "27", "defaultLanguage": "zh-Hant", "defaultAudioLanguage": "zh-Hant"},
         "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": False, "embeddable": True},

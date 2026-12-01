@@ -1,16 +1,16 @@
 {
- "fetched_at": "2026-11-29T22:41:23+00:00",
+ "fetched_at": "2026-12-01T06:53:01+00:00",
  "range": [
-  "2026-11-01",
-  "2026-11-29"
+  "2026-11-03",
+  "2026-12-01"
  ],
  "videos": [
   {
    "video": "VCPNK2dHDfY",
-   "views": 1456,
-   "estimatedMinutesWatched": 219,
+   "views": 1475,
+   "estimatedMinutesWatched": 222,
    "averageViewDuration": 18,
-   "averageViewPercentage": 86.05,
+   "averageViewPercentage": 86.15,
    "likes": 9,
    "comments": 0,
    "shares": 3,
@@ -20,7 +20,7 @@
   },
   {
    "video": "dhrQqAQOrD8",
-   "views": 1428,
+   "views": 1430,
    "estimatedMinutesWatched": 232,
    "averageViewDuration": 21,
    "averageViewPercentage": 87.6,
@@ -33,7 +33,7 @@
   },
   {
    "video": "qqEoI4ptDY0",
-   "views": 1311,
+   "views": 1314,
    "estimatedMinutesWatched": 248,
    "averageViewDuration": 21,
    "averageViewPercentage": 91.31,
@@ -46,10 +46,10 @@
   },
   {
    "video": "BBKm9HGyWG4",
-   "views": 1204,
+   "views": 1206,
    "estimatedMinutesWatched": 171,
    "averageViewDuration": 17,
-   "averageViewPercentage": 72.72,
+   "averageViewPercentage": 72.61,
    "likes": 8,
    "comments": 0,
    "shares": 3,
@@ -72,7 +72,7 @@
   },
   {
    "video": "aVXhd4EwuWQ",
-   "views": 1102,
+   "views": 1109,
    "estimatedMinutesWatched": 159,
    "averageViewDuration": 16,
    "averageViewPercentage": 82.8,
@@ -85,23 +85,23 @@
   },
   {
    "video": "EzBAkLNzRzU",
-   "views": 1081,
-   "estimatedMinutesWatched": 188,
+   "views": 1100,
+   "estimatedMinutesWatched": 192,
    "averageViewDuration": 19,
-   "averageViewPercentage": 85.13,
+   "averageViewPercentage": 85.9,
    "likes": 10,
    "comments": 0,
-   "shares": 4,
+   "shares": 5,
    "subscribersGained": 1,
    "subscribersLost": 0,
    "title": "國三數學｜圓內接四邊形對角互補（180°）"
   },
   {
    "video": "rM0pSJ87HeE",
-   "views": 1023,
-   "estimatedMinutesWatched": 121,
+   "views": 1026,
+   "estimatedMinutesWatched": 122,
    "averageViewDuration": 16,
-   "averageViewPercentage": 80.77,
+   "averageViewPercentage": 80.85,
    "likes": 3,
    "comments": 0,
    "shares": 2,
@@ -110,24 +110,11 @@
    "title": "(−3)²和−3²一樣嗎？很多人算錯 #國中數學"
   },
   {
-   "video": "3vhQNlB7HLg",
-   "views": 1009,
-   "estimatedMinutesWatched": 152,
-   "averageViewDuration": 17,
-   "averageViewPercentage": 74.38,
-   "likes": 7,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 3,
-   "subscribersLost": 0,
-   "title": "國三數學｜扇形周長別忘了加兩條半徑"
-  },
-  {
    "video": "h_QDOSRbnbo",
-   "views": 1007,
-   "estimatedMinutesWatched": 148,
+   "views": 1024,
+   "estimatedMinutesWatched": 150,
    "averageViewDuration": 18,
-   "averageViewPercentage": 78.82,
+   "averageViewPercentage": 78.58,
    "likes": 6,
    "comments": 0,
    "shares": 2,
@@ -136,17 +123,43 @@
    "title": "國一數學｜(2+3)² 等於 2²+3²？少掉的 12 在哪"
   },
   {
+   "video": "3vhQNlB7HLg",
+   "views": 1019,
+   "estimatedMinutesWatched": 153,
+   "averageViewDuration": 17,
+   "averageViewPercentage": 74.06,
+   "likes": 7,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 3,
+   "subscribersLost": 0,
+   "title": "國三數學｜扇形周長別忘了加兩條半徑"
+  },
+  {
    "video": "KWQk1gpWNBo",
-   "views": 990,
+   "views": 993,
    "estimatedMinutesWatched": 144,
    "averageViewDuration": 20,
-   "averageViewPercentage": 82.8,
+   "averageViewPercentage": 82.7,
    "likes": 5,
    "comments": 1,
    "shares": 1,
    "subscribersGained": 1,
    "subscribersLost": 0,
    "title": "先漲10%再跌10%，會回到原價嗎？#國中數學"
+  },
+  {
+   "video": "U65d-PCWjIc",
+   "views": 987,
+   "estimatedMinutesWatched": 144,
+   "averageViewDuration": 20,
+   "averageViewPercentage": 80.51,
+   "likes": 9,
+   "comments": 0,
+   "shares": 2,
+   "subscribersGained": 2,
+   "subscribersLost": 0,
+   "title": "國二數學｜兩邊都有 x 別直接約掉（會漏一個解）"
   },
   {
    "video": "OsSpFw6bj9o",
@@ -162,24 +175,11 @@
    "title": "桌巾一秒抽走碗盤為什麼不倒？慣性 #國中理化"
   },
   {
-   "video": "U65d-PCWjIc",
-   "views": 972,
-   "estimatedMinutesWatched": 141,
-   "averageViewDuration": 20,
-   "averageViewPercentage": 81.07,
-   "likes": 9,
-   "comments": 0,
-   "shares": 2,
-   "subscribersGained": 2,
-   "subscribersLost": 0,
-   "title": "國二數學｜兩邊都有 x 別直接約掉（會漏一個解）"
-  },
-  {
    "video": "VMbWGAjNrko",
-   "views": 931,
-   "estimatedMinutesWatched": 298,
+   "views": 934,
+   "estimatedMinutesWatched": 299,
    "averageViewDuration": 44,
-   "averageViewPercentage": 153.16,
+   "averageViewPercentage": 152.62,
    "likes": 8,
    "comments": 0,
    "shares": 1,
@@ -188,17 +188,43 @@
    "title": "國二數學｜√2+√3 等於 √5？按計算機打臉"
   },
   {
+   "video": "NmPIpGTFR-0",
+   "views": 882,
+   "estimatedMinutesWatched": 97,
+   "averageViewDuration": 14,
+   "averageViewPercentage": 62.56,
+   "likes": 5,
+   "comments": 0,
+   "shares": 2,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "0.00023 是 10 的負幾次方？一秒判斷法 #國中數學"
+  },
+  {
    "video": "_iPPyIIoXtI",
-   "views": 868,
-   "estimatedMinutesWatched": 101,
+   "views": 880,
+   "estimatedMinutesWatched": 103,
    "averageViewDuration": 13,
-   "averageViewPercentage": 68.23,
+   "averageViewPercentage": 68.15,
    "likes": 5,
    "comments": 0,
    "shares": 1,
    "subscribersGained": 1,
    "subscribersLost": 0,
    "title": "−a 一定是負數嗎？不一定！ #國中數學"
+  },
+  {
+   "video": "1OkTORCPd64",
+   "views": 562,
+   "estimatedMinutesWatched": 53,
+   "averageViewDuration": 16,
+   "averageViewPercentage": 97.38,
+   "likes": 8,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "內心到三個頂點一樣遠？錯！ #國中數學"
   },
   {
    "video": "FxKE__Jm_Pc",
@@ -214,24 +240,24 @@
    "title": "讀高職就沒前途？用教育部數字拆穿 3 個迷思｜高中高職五專怎麼選（2027 入學）"
   },
   {
-   "video": "NmPIpGTFR-0",
-   "views": 270,
-   "estimatedMinutesWatched": 26,
+   "video": "Ss6SK_S4lmQ",
+   "views": 394,
+   "estimatedMinutesWatched": 33,
    "averageViewDuration": 13,
-   "averageViewPercentage": 60.040000000000006,
-   "likes": 3,
+   "averageViewPercentage": 83.82,
+   "likes": 1,
    "comments": 0,
-   "shares": 2,
-   "subscribersGained": 0,
+   "shares": 0,
+   "subscribersGained": 1,
    "subscribersLost": 0,
-   "title": "0.00023 是 10 的負幾次方？一秒判斷法 #國中數學"
+   "title": "外心會跑到三角形外面嗎？ #國中數學"
   },
   {
    "video": "I0MxxguJ6QQ",
-   "views": 232,
-   "estimatedMinutesWatched": 18,
+   "views": 361,
+   "estimatedMinutesWatched": 29,
    "averageViewDuration": 16,
-   "averageViewPercentage": 86.99,
+   "averageViewPercentage": 85.26,
    "likes": 1,
    "comments": 0,
    "shares": 0,
@@ -240,24 +266,24 @@
    "title": "重心把中線切成幾比幾？一半的人寫反 #國中數學"
   },
   {
-   "video": "1OkTORCPd64",
-   "views": 218,
-   "estimatedMinutesWatched": 22,
-   "averageViewDuration": 20,
-   "averageViewPercentage": 122.77,
-   "likes": 6,
+   "video": "SUhJjiySbqY",
+   "views": 202,
+   "estimatedMinutesWatched": 17,
+   "averageViewDuration": 12,
+   "averageViewPercentage": 71.17,
+   "likes": 2,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "內心到三個頂點一樣遠？錯！ #國中數學"
+   "title": "3(x+1) 等於 3x+1 嗎？分配律別漏項 #國中數學"
   },
   {
    "video": "y5IXOPdQKU4",
-   "views": 167,
-   "estimatedMinutesWatched": 18,
-   "averageViewDuration": 16,
-   "averageViewPercentage": 67.5,
+   "views": 178,
+   "estimatedMinutesWatched": 19,
+   "averageViewDuration": 17,
+   "averageViewPercentage": 68.37,
    "likes": 0,
    "comments": 0,
    "shares": 0,
@@ -266,11 +292,24 @@
    "title": "國三數學｜平行線截比例線段 一次搞懂"
   },
   {
+   "video": "e91zQYQxcp8",
+   "views": 162,
+   "estimatedMinutesWatched": 11,
+   "averageViewDuration": 16,
+   "averageViewPercentage": 93.67,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "外心是什麼？到三個頂點一樣遠 #國中數學"
+  },
+  {
    "video": "2v4UUJ0PjXU",
-   "views": 75,
+   "views": 80,
    "estimatedMinutesWatched": 9,
    "averageViewDuration": 18,
-   "averageViewPercentage": 61.4,
+   "averageViewPercentage": 61.12,
    "likes": 1,
    "comments": 0,
    "shares": 0,
@@ -280,7 +319,7 @@
   },
   {
    "video": "kO4hJye9gU0",
-   "views": 33,
+   "views": 35,
    "estimatedMinutesWatched": 4,
    "averageViewDuration": 24,
    "averageViewPercentage": 71.12,
@@ -319,18 +358,6 @@
   }
  ],
  "daily": [
-  {
-   "day": "2026-11-01",
-   "views": 0,
-   "estimatedMinutesWatched": 0,
-   "subscribersGained": 0
-  },
-  {
-   "day": "2026-11-02",
-   "views": 0,
-   "estimatedMinutesWatched": 0,
-   "subscribersGained": 0
-  },
   {
    "day": "2026-11-03",
    "views": 0,
@@ -471,8 +498,8 @@
   },
   {
    "day": "2026-11-26",
-   "views": 3839,
-   "estimatedMinutesWatched": 845,
+   "views": 3832,
+   "estimatedMinutesWatched": 844,
    "subscribersGained": 11
   },
   {
@@ -480,6 +507,12 @@
    "views": 2360,
    "estimatedMinutesWatched": 318,
    "subscribersGained": 3
+  },
+  {
+   "day": "2026-11-28",
+   "views": 1993,
+   "estimatedMinutesWatched": 194,
+   "subscribersGained": 1
   }
  ]
 }

@@ -33,5 +33,5 @@ jobs:
           rm -f ig_token.txt
           git config user.name "reel-bot"
           git config user.email "reel-bot@users.noreply.github.com"
-          git add insights.json insights_history.csv yt_insights.json yt_insights_history.csv 2>/dev/null || true
+          git add insights.json insights_history.csv yt_insights.json yt_insights_history.csv yt_channel_history.csv 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "daily insights snapshot" && git pull -q --rebase origin main && git push)

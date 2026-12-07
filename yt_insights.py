@@ -54,3 +54,17 @@ with open(hist, "a", newline="", encoding="utf-8") as f:
     for r in rows:
         w.writerow([now, r["video"], r["title"]] + [r.get(c, "") for c in cols[1:]])
 print(f"YouTube Analytics：{len(rows)} 支影片，{start} 到 {end}")
+
+# 頻道總數（訂閱、總觀看、影片數）另存 yt_channel_history.csv，不動上面的欄位。失敗只印提示，不影響上面的輸出。
+try:
+    st = yt.channels().list(part="statistics", mine=True).execute()["items"][0]["statistics"]
+    ch = os.path.join(HERE, "yt_channel_history.csv")
+    ch_new = not os.path.exists(ch)
+    with open(ch, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if ch_new:
+            w.writerow(["fetched_at", "subscriberCount", "viewCount", "videoCount"])
+        w.writerow([now, st.get("subscriberCount", ""), st.get("viewCount", ""), st.get("videoCount", "")])
+    print("頻道總訂閱：", st.get("subscriberCount", "?"))
+except Exception as e:
+    print("頻道總數讀取失敗（不影響其他輸出）：", e)

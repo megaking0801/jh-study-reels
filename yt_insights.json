@@ -1,8 +1,8 @@
 {
- "fetched_at": "2026-12-08T05:01:52+00:00",
+ "fetched_at": "2026-12-09T01:52:09+00:00",
  "range": [
-  "2026-11-10",
-  "2026-12-08"
+  "2026-11-11",
+  "2026-12-09"
  ],
  "videos": [
   {
@@ -60,9 +60,9 @@
   {
    "video": "utjY79ZDYKw",
    "views": 1275,
-   "estimatedMinutesWatched": 397,
+   "estimatedMinutesWatched": 398,
    "averageViewDuration": 44,
-   "averageViewPercentage": 179.23,
+   "averageViewPercentage": 179.85,
    "likes": 14,
    "comments": 0,
    "shares": 3,
@@ -72,7 +72,7 @@
   },
   {
    "video": "EzBAkLNzRzU",
-   "views": 1200,
+   "views": 1203,
    "estimatedMinutesWatched": 208,
    "averageViewDuration": 19,
    "averageViewPercentage": 85.7,
@@ -111,10 +111,10 @@
   },
   {
    "video": "dRzB9ye9DPE",
-   "views": 1051,
+   "views": 1054,
    "estimatedMinutesWatched": 130,
    "averageViewDuration": 15,
-   "averageViewPercentage": 62.89,
+   "averageViewPercentage": 62.7,
    "likes": 7,
    "comments": 0,
    "shares": 3,
@@ -137,7 +137,7 @@
   },
   {
    "video": "U65d-PCWjIc",
-   "views": 1041,
+   "views": 1042,
    "estimatedMinutesWatched": 154,
    "averageViewDuration": 20,
    "averageViewPercentage": 81.9,
@@ -189,10 +189,10 @@
   },
   {
    "video": "wxrHndRh7WI",
-   "views": 1024,
-   "estimatedMinutesWatched": 115,
+   "views": 1021,
+   "estimatedMinutesWatched": 114,
    "averageViewDuration": 15,
-   "averageViewPercentage": 58.21000000000001,
+   "averageViewPercentage": 58.42,
    "likes": 5,
    "comments": 2,
    "shares": 3,
@@ -202,10 +202,10 @@
   },
   {
    "video": "-xbB7QJtiK0",
-   "views": 1006,
+   "views": 1010,
    "estimatedMinutesWatched": 146,
    "averageViewDuration": 17,
-   "averageViewPercentage": 73.76,
+   "averageViewPercentage": 73.69,
    "likes": 3,
    "comments": 1,
    "shares": 2,
@@ -228,11 +228,11 @@
   },
   {
    "video": "xqUltHvPBwg",
-   "views": 999,
+   "views": 1001,
    "estimatedMinutesWatched": 121,
    "averageViewDuration": 14,
-   "averageViewPercentage": 64.86,
-   "likes": 6,
+   "averageViewPercentage": 65.09,
+   "likes": 7,
    "comments": 1,
    "shares": 1,
    "subscribersGained": 0,
@@ -241,11 +241,11 @@
   },
   {
    "video": "OsSpFw6bj9o",
-   "views": 984,
+   "views": 989,
    "estimatedMinutesWatched": 181,
    "averageViewDuration": 29,
-   "averageViewPercentage": 173.23,
-   "likes": 8,
+   "averageViewPercentage": 172.59,
+   "likes": 9,
    "comments": 0,
    "shares": 1,
    "subscribersGained": 4,
@@ -254,8 +254,8 @@
   },
   {
    "video": "pbfFstiJlJg",
-   "views": 958,
-   "estimatedMinutesWatched": 113,
+   "views": 960,
+   "estimatedMinutesWatched": 114,
    "averageViewDuration": 13,
    "averageViewPercentage": 65.65,
    "likes": 3,
@@ -293,16 +293,29 @@
   },
   {
    "video": "NmPIpGTFR-0",
-   "views": 915,
+   "views": 917,
    "estimatedMinutesWatched": 102,
    "averageViewDuration": 14,
-   "averageViewPercentage": 63.82,
+   "averageViewPercentage": 64.05,
    "likes": 6,
    "comments": 0,
    "shares": 3,
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "0.00023 是 10 的負幾次方？一秒判斷法 #國中數學"
+  },
+  {
+   "video": "jYc7bKqTk3Y",
+   "views": 901,
+   "estimatedMinutesWatched": 97,
+   "averageViewDuration": 16,
+   "averageViewPercentage": 65.51,
+   "likes": 4,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 1,
+   "subscribersLost": 0,
+   "title": "−(x−3)去括號後是什麼？段考最常錯 #國中數學"
   },
   {
    "video": "QpKPyEHzOgk",
@@ -316,19 +329,6 @@
    "subscribersGained": 1,
    "subscribersLost": 0,
    "title": "5x+3等於8x嗎？#國中數學"
-  },
-  {
-   "video": "jYc7bKqTk3Y",
-   "views": 896,
-   "estimatedMinutesWatched": 96,
-   "averageViewDuration": 16,
-   "averageViewPercentage": 65.29,
-   "likes": 4,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 1,
-   "subscribersLost": 0,
-   "title": "−(x−3)去括號後是什麼？段考最常錯 #國中數學"
   },
   {
    "video": "_iPPyIIoXtI",
@@ -345,10 +345,10 @@
   },
   {
    "video": "wiv1hrZpJpg",
-   "views": 853,
+   "views": 851,
    "estimatedMinutesWatched": 98,
    "averageViewDuration": 14,
-   "averageViewPercentage": 61.86000000000001,
+   "averageViewPercentage": 61.870000000000005,
    "likes": 2,
    "comments": 1,
    "shares": 1,
@@ -358,7 +358,7 @@
   },
   {
    "video": "SUhJjiySbqY",
-   "views": 805,
+   "views": 806,
    "estimatedMinutesWatched": 134,
    "averageViewDuration": 18,
    "averageViewPercentage": 103.28,
@@ -410,10 +410,10 @@
   },
   {
    "video": "Ss6SK_S4lmQ",
-   "views": 544,
+   "views": 551,
    "estimatedMinutesWatched": 47,
    "averageViewDuration": 13,
-   "averageViewPercentage": 84.05,
+   "averageViewPercentage": 83.7,
    "likes": 2,
    "comments": 0,
    "shares": 0,
@@ -449,10 +449,10 @@
   },
   {
    "video": "FxKE__Jm_Pc",
-   "views": 429,
+   "views": 432,
    "estimatedMinutesWatched": 531,
-   "averageViewDuration": 141,
-   "averageViewPercentage": 31.230000000000004,
+   "averageViewDuration": 140,
+   "averageViewPercentage": 31.1,
    "likes": 4,
    "comments": 2,
    "shares": 0,
@@ -475,10 +475,10 @@
   },
   {
    "video": "e91zQYQxcp8",
-   "views": 255,
-   "estimatedMinutesWatched": 20,
+   "views": 258,
+   "estimatedMinutesWatched": 21,
    "averageViewDuration": 17,
-   "averageViewPercentage": 96.92,
+   "averageViewPercentage": 96.21,
    "likes": 2,
    "comments": 0,
    "shares": 0,
@@ -488,10 +488,10 @@
   },
   {
    "video": "JwSRIC35zQ0",
-   "views": 238,
+   "views": 240,
    "estimatedMinutesWatched": 185,
-   "averageViewDuration": 122,
-   "averageViewPercentage": 28.000000000000004,
+   "averageViewDuration": 121,
+   "averageViewPercentage": 27.71,
    "likes": 1,
    "comments": 1,
    "shares": 0,
@@ -514,10 +514,10 @@
   },
   {
    "video": "cW3fm2Ht7Is",
-   "views": 191,
-   "estimatedMinutesWatched": 30,
+   "views": 192,
+   "estimatedMinutesWatched": 31,
    "averageViewDuration": 22,
-   "averageViewPercentage": 86.21,
+   "averageViewPercentage": 86,
    "likes": 2,
    "comments": 1,
    "shares": 0,
@@ -579,10 +579,10 @@
   },
   {
    "video": "XSvaq0kPsXI",
-   "views": 10,
-   "estimatedMinutesWatched": 9,
-   "averageViewDuration": 141,
-   "averageViewPercentage": 63.16,
+   "views": 13,
+   "estimatedMinutesWatched": 10,
+   "averageViewDuration": 100,
+   "averageViewPercentage": 44.92,
    "likes": 0,
    "comments": 1,
    "shares": 0,
@@ -591,11 +591,24 @@
    "title": "國一上第三次段考必錯｜代入負數、追趕題、濃度題 你中了幾個？"
   },
   {
-   "video": "qKCI0hDNHOI",
-   "views": 3,
+   "video": "XnOIOdH4iaw",
+   "views": 5,
    "estimatedMinutesWatched": 0,
-   "averageViewDuration": 0,
-   "averageViewPercentage": 0,
+   "averageViewDuration": 10,
+   "averageViewPercentage": 44.93,
+   "likes": 1,
+   "comments": 2,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "(x−1)(x−2)=6能令x−1=2嗎？#國中數學"
+  },
+  {
+   "video": "qKCI0hDNHOI",
+   "views": 5,
+   "estimatedMinutesWatched": 0,
+   "averageViewDuration": 18,
+   "averageViewPercentage": 82.27,
    "likes": 0,
    "comments": 0,
    "shares": 0,
@@ -605,10 +618,10 @@
   },
   {
    "video": "vTGAVidzfzY",
-   "views": 0,
+   "views": 2,
    "estimatedMinutesWatched": 0,
-   "averageViewDuration": 0,
-   "averageViewPercentage": 0,
+   "averageViewDuration": 5,
+   "averageViewPercentage": 29.75,
    "likes": 0,
    "comments": 0,
    "shares": 0,
@@ -618,12 +631,6 @@
   }
  ],
  "daily": [
-  {
-   "day": "2026-11-10",
-   "views": 0,
-   "estimatedMinutesWatched": 0,
-   "subscribersGained": 0
-  },
   {
    "day": "2026-11-11",
    "views": 0,
@@ -764,14 +771,20 @@
   },
   {
    "day": "2026-12-04",
-   "views": 2281,
-   "estimatedMinutesWatched": 326,
+   "views": 2276,
+   "estimatedMinutesWatched": 328,
    "subscribersGained": 4
   },
   {
    "day": "2026-12-05",
    "views": 194,
    "estimatedMinutesWatched": 45,
+   "subscribersGained": 0
+  },
+  {
+   "day": "2026-12-06",
+   "views": 64,
+   "estimatedMinutesWatched": 8,
    "subscribersGained": 0
   }
  ]

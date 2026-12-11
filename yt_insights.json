@@ -1,13 +1,13 @@
 {
- "fetched_at": "2026-12-10T06:17:01+00:00",
+ "fetched_at": "2026-12-11T08:05:32+00:00",
  "range": [
-  "2026-11-12",
-  "2026-12-10"
+  "2026-11-13",
+  "2026-12-11"
  ],
  "videos": [
   {
    "video": "VCPNK2dHDfY",
-   "views": 1523,
+   "views": 1524,
    "estimatedMinutesWatched": 229,
    "averageViewDuration": 18,
    "averageViewPercentage": 85.63,
@@ -20,7 +20,7 @@
   },
   {
    "video": "dhrQqAQOrD8",
-   "views": 1452,
+   "views": 1453,
    "estimatedMinutesWatched": 236,
    "averageViewDuration": 21,
    "averageViewPercentage": 87.66,
@@ -46,7 +46,7 @@
   },
   {
    "video": "BBKm9HGyWG4",
-   "views": 1309,
+   "views": 1311,
    "estimatedMinutesWatched": 193,
    "averageViewDuration": 17,
    "averageViewPercentage": 74.2,
@@ -59,10 +59,10 @@
   },
   {
    "video": "utjY79ZDYKw",
-   "views": 1276,
+   "views": 1277,
    "estimatedMinutesWatched": 398,
    "averageViewDuration": 44,
-   "averageViewPercentage": 179.54,
+   "averageViewPercentage": 179.21,
    "likes": 14,
    "comments": 0,
    "shares": 3,
@@ -72,10 +72,10 @@
   },
   {
    "video": "EzBAkLNzRzU",
-   "views": 1208,
+   "views": 1210,
    "estimatedMinutesWatched": 208,
    "averageViewDuration": 19,
-   "averageViewPercentage": 85.47,
+   "averageViewPercentage": 85.41,
    "likes": 10,
    "comments": 0,
    "shares": 5,
@@ -85,7 +85,7 @@
   },
   {
    "video": "54GZCVSlEOw",
-   "views": 1193,
+   "views": 1196,
    "estimatedMinutesWatched": 210,
    "averageViewDuration": 24,
    "averageViewPercentage": 103.38000000000001,
@@ -124,10 +124,10 @@
   },
   {
    "video": "U65d-PCWjIc",
-   "views": 1048,
+   "views": 1050,
    "estimatedMinutesWatched": 156,
    "averageViewDuration": 20,
-   "averageViewPercentage": 81.96,
+   "averageViewPercentage": 81.98,
    "likes": 10,
    "comments": 0,
    "shares": 2,
@@ -137,10 +137,10 @@
   },
   {
    "video": "3vhQNlB7HLg",
-   "views": 1042,
-   "estimatedMinutesWatched": 156,
+   "views": 1045,
+   "estimatedMinutesWatched": 157,
    "averageViewDuration": 17,
-   "averageViewPercentage": 74.39,
+   "averageViewPercentage": 74.19,
    "likes": 7,
    "comments": 0,
    "shares": 0,
@@ -175,8 +175,21 @@
    "title": "國一數學｜(2+3)² 等於 2²+3²？少掉的 12 在哪"
   },
   {
+   "video": "16uLP3MrYvc",
+   "views": 1029,
+   "estimatedMinutesWatched": 137,
+   "averageViewDuration": 16,
+   "averageViewPercentage": 74.92,
+   "likes": 2,
+   "comments": 0,
+   "shares": 1,
+   "subscribersGained": 1,
+   "subscribersLost": 0,
+   "title": "1是質數嗎？#國中數學"
+  },
+  {
    "video": "DgMxra4yFHI",
-   "views": 1027,
+   "views": 1028,
    "estimatedMinutesWatched": 122,
    "averageViewDuration": 15,
    "averageViewPercentage": 76.66,
@@ -254,7 +267,7 @@
   },
   {
    "video": "pbfFstiJlJg",
-   "views": 965,
+   "views": 966,
    "estimatedMinutesWatched": 114,
    "averageViewDuration": 13,
    "averageViewPercentage": 65.9,
@@ -280,10 +293,10 @@
   },
   {
    "video": "jXKcFdCHVYs",
-   "views": 918,
+   "views": 921,
    "estimatedMinutesWatched": 125,
    "averageViewDuration": 19,
-   "averageViewPercentage": 74.01,
+   "averageViewPercentage": 74.08,
    "likes": 1,
    "comments": 0,
    "shares": 1,
@@ -358,10 +371,10 @@
   },
   {
    "video": "SUhJjiySbqY",
-   "views": 811,
+   "views": 815,
    "estimatedMinutesWatched": 134,
    "averageViewDuration": 18,
-   "averageViewPercentage": 102.93999999999998,
+   "averageViewPercentage": 102.86,
    "likes": 2,
    "comments": 0,
    "shares": 1,
@@ -410,7 +423,7 @@
   },
   {
    "video": "Ss6SK_S4lmQ",
-   "views": 555,
+   "views": 556,
    "estimatedMinutesWatched": 48,
    "averageViewDuration": 13,
    "averageViewPercentage": 83.73,
@@ -435,6 +448,19 @@
    "title": "2a=3b，a:b 是 2:3？剛好相反 #國中數學"
   },
   {
+   "video": "FxKE__Jm_Pc",
+   "views": 451,
+   "estimatedMinutesWatched": 545,
+   "averageViewDuration": 138,
+   "averageViewPercentage": 30.65,
+   "likes": 4,
+   "comments": 2,
+   "shares": 0,
+   "subscribersGained": 4,
+   "subscribersLost": 0,
+   "title": "讀高職就沒前途？用教育部數字拆穿 3 個迷思｜高中高職五專怎麼選（2027 入學）"
+  },
+  {
    "video": "Wvl6YsYP3Z8",
    "views": 451,
    "estimatedMinutesWatched": 56,
@@ -448,24 +474,11 @@
    "title": "−2x 大於 6，答案是 x 大於 −3？錯！ #國中數學"
   },
   {
-   "video": "FxKE__Jm_Pc",
-   "views": 444,
-   "estimatedMinutesWatched": 544,
-   "averageViewDuration": 139,
-   "averageViewPercentage": 30.769999999999996,
-   "likes": 4,
-   "comments": 2,
-   "shares": 0,
-   "subscribersGained": 4,
-   "subscribersLost": 0,
-   "title": "讀高職就沒前途？用教育部數字拆穿 3 個迷思｜高中高職五專怎麼選（2027 入學）"
-  },
-  {
    "video": "I0MxxguJ6QQ",
-   "views": 405,
-   "estimatedMinutesWatched": 35,
+   "views": 410,
+   "estimatedMinutesWatched": 36,
    "averageViewDuration": 16,
-   "averageViewPercentage": 86.4,
+   "averageViewPercentage": 86.6,
    "likes": 1,
    "comments": 0,
    "shares": 0,
@@ -475,20 +488,46 @@
   },
   {
    "video": "cEYspbCjg3M",
-   "views": 332,
-   "estimatedMinutesWatched": 28,
+   "views": 370,
+   "estimatedMinutesWatched": 32,
    "averageViewDuration": 13,
-   "averageViewPercentage": 63.01,
+   "averageViewPercentage": 62.34,
    "likes": 1,
    "comments": 0,
    "shares": 0,
-   "subscribersGained": 0,
+   "subscribersGained": 1,
    "subscribersLost": 0,
    "title": "冰塊融化，水面會升嗎？#國中理化"
   },
   {
+   "video": "aPzctCVwqAI",
+   "views": 322,
+   "estimatedMinutesWatched": 37,
+   "averageViewDuration": 14,
+   "averageViewPercentage": 64.75,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "x²−4等於(x−2)²嗎？#國中數學"
+  },
+  {
+   "video": "iLILSHWzuYo",
+   "views": 311,
+   "estimatedMinutesWatched": 33,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 72.14,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 1,
+   "subscribersLost": 0,
+   "title": "水燒開，火開大會更熱嗎？#國中理化"
+  },
+  {
    "video": "e91zQYQxcp8",
-   "views": 265,
+   "views": 267,
    "estimatedMinutesWatched": 22,
    "averageViewDuration": 17,
    "averageViewPercentage": 97.71,
@@ -501,10 +540,10 @@
   },
   {
    "video": "JwSRIC35zQ0",
-   "views": 242,
-   "estimatedMinutesWatched": 190,
-   "averageViewDuration": 123,
-   "averageViewPercentage": 28.15,
+   "views": 246,
+   "estimatedMinutesWatched": 195,
+   "averageViewDuration": 122,
+   "averageViewPercentage": 27.97,
    "likes": 1,
    "comments": 1,
    "shares": 0,
@@ -514,11 +553,11 @@
   },
   {
    "video": "y5IXOPdQKU4",
-   "views": 221,
-   "estimatedMinutesWatched": 29,
+   "views": 223,
+   "estimatedMinutesWatched": 30,
    "averageViewDuration": 19,
-   "averageViewPercentage": 79.85,
-   "likes": 1,
+   "averageViewPercentage": 78.79,
+   "likes": 2,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 0,
@@ -540,29 +579,16 @@
   },
   {
    "video": "2v4UUJ0PjXU",
-   "views": 106,
-   "estimatedMinutesWatched": 12,
+   "views": 108,
+   "estimatedMinutesWatched": 13,
    "averageViewDuration": 17,
-   "averageViewPercentage": 57.09000000000001,
+   "averageViewPercentage": 57.41,
    "likes": 2,
    "comments": 0,
    "shares": 1,
    "subscribersGained": 2,
    "subscribersLost": 0,
    "title": "國三數學｜三角形相似判定 AA、SAS、SSS 一次記"
-  },
-  {
-   "video": "iLILSHWzuYo",
-   "views": 62,
-   "estimatedMinutesWatched": 7,
-   "averageViewDuration": 18,
-   "averageViewPercentage": 87.34,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "水燒開，火開大會更熱嗎？#國中理化"
   },
   {
    "video": "kO4hJye9gU0",
@@ -605,10 +631,10 @@
   },
   {
    "video": "XSvaq0kPsXI",
-   "views": 14,
-   "estimatedMinutesWatched": 10,
-   "averageViewDuration": 100,
-   "averageViewPercentage": 44.92,
+   "views": 15,
+   "estimatedMinutesWatched": 12,
+   "averageViewDuration": 106,
+   "averageViewPercentage": 47.34,
    "likes": 0,
    "comments": 1,
    "shares": 0,
@@ -618,10 +644,10 @@
   },
   {
    "video": "RqDkgX7KE1U",
-   "views": 8,
-   "estimatedMinutesWatched": 0,
-   "averageViewDuration": 15,
-   "averageViewPercentage": 71.98,
+   "views": 10,
+   "estimatedMinutesWatched": 1,
+   "averageViewDuration": 14,
+   "averageViewPercentage": 69.68,
    "likes": 0,
    "comments": 0,
    "shares": 0,
@@ -631,7 +657,7 @@
   },
   {
    "video": "XnOIOdH4iaw",
-   "views": 7,
+   "views": 8,
    "estimatedMinutesWatched": 0,
    "averageViewDuration": 12,
    "averageViewPercentage": 55.43,
@@ -644,7 +670,7 @@
   },
   {
    "video": "qKCI0hDNHOI",
-   "views": 6,
+   "views": 7,
    "estimatedMinutesWatched": 0,
    "averageViewDuration": 18,
    "averageViewPercentage": 82.27,
@@ -657,10 +683,10 @@
   },
   {
    "video": "vTGAVidzfzY",
-   "views": 2,
+   "views": 3,
    "estimatedMinutesWatched": 0,
-   "averageViewDuration": 5,
-   "averageViewPercentage": 29.75,
+   "averageViewDuration": 9,
+   "averageViewPercentage": 46.77,
    "likes": 0,
    "comments": 0,
    "shares": 0,
@@ -670,12 +696,6 @@
   }
  ],
  "daily": [
-  {
-   "day": "2026-11-12",
-   "views": 0,
-   "estimatedMinutesWatched": 0,
-   "subscribersGained": 0
-  },
   {
    "day": "2026-11-13",
    "views": 0,
@@ -816,7 +836,7 @@
   },
   {
    "day": "2026-12-06",
-   "views": 64,
+   "views": 65,
    "estimatedMinutesWatched": 8,
    "subscribersGained": 0
   },
@@ -825,6 +845,12 @@
    "views": 481,
    "estimatedMinutesWatched": 62,
    "subscribersGained": 0
+  },
+  {
+   "day": "2026-12-08",
+   "views": 1690,
+   "estimatedMinutesWatched": 218,
+   "subscribersGained": 4
   }
  ]
 }

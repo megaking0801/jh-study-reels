@@ -1,8 +1,8 @@
 {
- "fetched_at": "2026-12-12T08:14:13+00:00",
+ "fetched_at": "2026-12-13T06:26:21+00:00",
  "range": [
-  "2026-11-14",
-  "2026-12-12"
+  "2026-11-15",
+  "2026-12-13"
  ],
  "videos": [
   {
@@ -46,10 +46,10 @@
   },
   {
    "video": "BBKm9HGyWG4",
-   "views": 1314,
+   "views": 1317,
    "estimatedMinutesWatched": 193,
    "averageViewDuration": 17,
-   "averageViewPercentage": 74.15,
+   "averageViewPercentage": 74.06,
    "likes": 10,
    "comments": 0,
    "shares": 3,
@@ -72,7 +72,7 @@
   },
   {
    "video": "EzBAkLNzRzU",
-   "views": 1213,
+   "views": 1214,
    "estimatedMinutesWatched": 209,
    "averageViewDuration": 19,
    "averageViewPercentage": 85.42,
@@ -97,6 +97,19 @@
    "title": "國三數學｜圓周角是圓心角的一半（÷2）"
   },
   {
+   "video": "16uLP3MrYvc",
+   "views": 1153,
+   "estimatedMinutesWatched": 158,
+   "averageViewDuration": 16,
+   "averageViewPercentage": 75.96,
+   "likes": 4,
+   "comments": 0,
+   "shares": 1,
+   "subscribersGained": 1,
+   "subscribersLost": 0,
+   "title": "1是質數嗎？#國中數學"
+  },
+  {
    "video": "aVXhd4EwuWQ",
    "views": 1138,
    "estimatedMinutesWatched": 163,
@@ -110,25 +123,12 @@
    "title": "國二數學｜3、4 的第三邊一定是 5？先找斜邊"
   },
   {
-   "video": "16uLP3MrYvc",
-   "views": 1091,
-   "estimatedMinutesWatched": 147,
-   "averageViewDuration": 16,
-   "averageViewPercentage": 75.42,
-   "likes": 2,
-   "comments": 0,
-   "shares": 1,
-   "subscribersGained": 1,
-   "subscribersLost": 0,
-   "title": "1是質數嗎？#國中數學"
-  },
-  {
    "video": "iCzu_z1C2L8",
-   "views": 1065,
-   "estimatedMinutesWatched": 161,
+   "views": 1106,
+   "estimatedMinutesWatched": 167,
    "averageViewDuration": 16,
-   "averageViewPercentage": 60.07,
-   "likes": 3,
+   "averageViewPercentage": 60.08,
+   "likes": 4,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 1,
@@ -241,10 +241,10 @@
   },
   {
    "video": "xqUltHvPBwg",
-   "views": 1005,
+   "views": 1008,
    "estimatedMinutesWatched": 122,
    "averageViewDuration": 14,
-   "averageViewPercentage": 65.2,
+   "averageViewPercentage": 65.24,
    "likes": 7,
    "comments": 1,
    "shares": 1,
@@ -277,6 +277,19 @@
    "subscribersGained": 4,
    "subscribersLost": 0,
    "title": "桌巾一秒抽走碗盤為什麼不倒？慣性 #國中理化"
+  },
+  {
+   "video": "B_vjU5XCLZ4",
+   "views": 983,
+   "estimatedMinutesWatched": 123,
+   "averageViewDuration": 13,
+   "averageViewPercentage": 60.370000000000005,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "糖水喝一半，濃度會變嗎？#國中理化"
   },
   {
    "video": "pbfFstiJlJg",
@@ -331,6 +344,19 @@
    "title": "0.00023 是 10 的負幾次方？一秒判斷法 #國中數學"
   },
   {
+   "video": "aPzctCVwqAI",
+   "views": 916,
+   "estimatedMinutesWatched": 112,
+   "averageViewDuration": 14,
+   "averageViewPercentage": 67.46,
+   "likes": 7,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 1,
+   "subscribersLost": 0,
+   "title": "x²−4等於(x−2)²嗎？#國中數學"
+  },
+  {
    "video": "jYc7bKqTk3Y",
    "views": 907,
    "estimatedMinutesWatched": 98,
@@ -371,10 +397,10 @@
   },
   {
    "video": "wiv1hrZpJpg",
-   "views": 853,
-   "estimatedMinutesWatched": 98,
+   "views": 856,
+   "estimatedMinutesWatched": 99,
    "averageViewDuration": 14,
-   "averageViewPercentage": 61.89,
+   "averageViewPercentage": 61.94,
    "likes": 2,
    "comments": 1,
    "shares": 1,
@@ -396,17 +422,17 @@
    "title": "3(x+1) 等於 3x+1 嗎？分配律別漏項 #國中數學"
   },
   {
-   "video": "aPzctCVwqAI",
-   "views": 812,
-   "estimatedMinutesWatched": 96,
-   "averageViewDuration": 14,
-   "averageViewPercentage": 65.44,
-   "likes": 5,
+   "video": "FYJfmgpwHT0",
+   "views": 734,
+   "estimatedMinutesWatched": 109,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 61.49,
+   "likes": 3,
    "comments": 0,
-   "shares": 0,
+   "shares": 2,
    "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "x²−4等於(x−2)²嗎？#國中數學"
+   "title": "2x−5=9，移項不變號嗎？#國中數學"
   },
   {
    "video": "FImFx-bbVcI",
@@ -449,7 +475,7 @@
   },
   {
    "video": "Ss6SK_S4lmQ",
-   "views": 556,
+   "views": 559,
    "estimatedMinutesWatched": 48,
    "averageViewDuration": 13,
    "averageViewPercentage": 83.73,
@@ -475,10 +501,10 @@
   },
   {
    "video": "FxKE__Jm_Pc",
-   "views": 473,
-   "estimatedMinutesWatched": 560,
+   "views": 477,
+   "estimatedMinutesWatched": 566,
    "averageViewDuration": 140,
-   "averageViewPercentage": 31.069999999999997,
+   "averageViewPercentage": 31.14,
    "likes": 4,
    "comments": 2,
    "shares": 0,
@@ -501,10 +527,10 @@
   },
   {
    "video": "I0MxxguJ6QQ",
-   "views": 413,
-   "estimatedMinutesWatched": 36,
+   "views": 420,
+   "estimatedMinutesWatched": 37,
    "averageViewDuration": 16,
-   "averageViewPercentage": 86.53,
+   "averageViewPercentage": 85.23,
    "likes": 1,
    "comments": 0,
    "shares": 0,
@@ -513,30 +539,30 @@
    "title": "重心把中線切成幾比幾？一半的人寫反 #國中數學"
   },
   {
-   "video": "cEYspbCjg3M",
-   "views": 376,
-   "estimatedMinutesWatched": 33,
-   "averageViewDuration": 13,
-   "averageViewPercentage": 62.27,
-   "likes": 1,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 1,
-   "subscribersLost": 0,
-   "title": "冰塊融化，水面會升嗎？#國中理化"
-  },
-  {
    "video": "iLILSHWzuYo",
-   "views": 371,
-   "estimatedMinutesWatched": 41,
+   "views": 379,
+   "estimatedMinutesWatched": 42,
    "averageViewDuration": 15,
-   "averageViewPercentage": 72.83,
+   "averageViewPercentage": 73.69,
    "likes": 0,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 1,
    "subscribersLost": 0,
    "title": "水燒開，火開大會更熱嗎？#國中理化"
+  },
+  {
+   "video": "cEYspbCjg3M",
+   "views": 378,
+   "estimatedMinutesWatched": 33,
+   "averageViewDuration": 13,
+   "averageViewPercentage": 62.470000000000006,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 1,
+   "subscribersLost": 0,
+   "title": "冰塊融化，水面會升嗎？#國中理化"
   },
   {
    "video": "e91zQYQxcp8",
@@ -553,10 +579,10 @@
   },
   {
    "video": "JwSRIC35zQ0",
-   "views": 248,
-   "estimatedMinutesWatched": 195,
-   "averageViewDuration": 122,
-   "averageViewPercentage": 27.97,
+   "views": 251,
+   "estimatedMinutesWatched": 204,
+   "averageViewDuration": 126,
+   "averageViewPercentage": 28.77,
    "likes": 1,
    "comments": 1,
    "shares": 0,
@@ -566,10 +592,10 @@
   },
   {
    "video": "y5IXOPdQKU4",
-   "views": 225,
-   "estimatedMinutesWatched": 30,
-   "averageViewDuration": 19,
-   "averageViewPercentage": 78.79,
+   "views": 231,
+   "estimatedMinutesWatched": 31,
+   "averageViewDuration": 20,
+   "averageViewPercentage": 82.46,
    "likes": 2,
    "comments": 0,
    "shares": 0,
@@ -579,10 +605,10 @@
   },
   {
    "video": "cW3fm2Ht7Is",
-   "views": 193,
+   "views": 195,
    "estimatedMinutesWatched": 31,
    "averageViewDuration": 22,
-   "averageViewPercentage": 86,
+   "averageViewPercentage": 86.52,
    "likes": 2,
    "comments": 1,
    "shares": 0,
@@ -604,6 +630,19 @@
    "title": "國三數學｜三角形相似判定 AA、SAS、SSS 一次記"
   },
   {
+   "video": "BukPNh4wFho",
+   "views": 108,
+   "estimatedMinutesWatched": 13,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 65.55,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "鐵塊切一半，密度會變嗎？#國中理化"
+  },
+  {
    "video": "kO4hJye9gU0",
    "views": 42,
    "estimatedMinutesWatched": 5,
@@ -615,19 +654,6 @@
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "國三數學｜長方形、菱形一定相似嗎？別只看角"
-  },
-  {
-   "video": "BukPNh4wFho",
-   "views": 40,
-   "estimatedMinutesWatched": 3,
-   "averageViewDuration": 10,
-   "averageViewPercentage": 46.41,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "鐵塊切一半，密度會變嗎？#國中理化"
   },
   {
    "video": "T4qoguB93hw",
@@ -643,6 +669,19 @@
    "title": "國三數學｜用影子算樹高，比例式別寫反！"
   },
   {
+   "video": "XSvaq0kPsXI",
+   "views": 28,
+   "estimatedMinutesWatched": 16,
+   "averageViewDuration": 71,
+   "averageViewPercentage": 32.07,
+   "likes": 0,
+   "comments": 1,
+   "shares": 1,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "國一上第三次段考必錯｜代入負數、追趕題、濃度題 你中了幾個？"
+  },
+  {
    "video": "PwgF_UlHxdE",
    "views": 21,
    "estimatedMinutesWatched": 7,
@@ -656,24 +695,11 @@
    "title": "國三數學｜邊長變 2 倍，面積是幾倍？"
   },
   {
-   "video": "XSvaq0kPsXI",
-   "views": 21,
-   "estimatedMinutesWatched": 13,
-   "averageViewDuration": 99,
-   "averageViewPercentage": 44.39,
-   "likes": 0,
-   "comments": 1,
-   "shares": 1,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "國一上第三次段考必錯｜代入負數、追趕題、濃度題 你中了幾個？"
-  },
-  {
    "video": "RqDkgX7KE1U",
-   "views": 14,
+   "views": 17,
    "estimatedMinutesWatched": 1,
-   "averageViewDuration": 14,
-   "averageViewPercentage": 69.68,
+   "averageViewDuration": 16,
+   "averageViewPercentage": 78.52,
    "likes": 0,
    "comments": 0,
    "shares": 0,
@@ -683,10 +709,10 @@
   },
   {
    "video": "XnOIOdH4iaw",
-   "views": 8,
-   "estimatedMinutesWatched": 0,
-   "averageViewDuration": 12,
-   "averageViewPercentage": 55.43,
+   "views": 11,
+   "estimatedMinutesWatched": 1,
+   "averageViewDuration": 16,
+   "averageViewPercentage": 71.7,
    "likes": 1,
    "comments": 2,
    "shares": 0,
@@ -709,7 +735,7 @@
   },
   {
    "video": "vTGAVidzfzY",
-   "views": 3,
+   "views": 6,
    "estimatedMinutesWatched": 0,
    "averageViewDuration": 9,
    "averageViewPercentage": 46.77,
@@ -722,12 +748,6 @@
   }
  ],
  "daily": [
-  {
-   "day": "2026-11-14",
-   "views": 0,
-   "estimatedMinutesWatched": 0,
-   "subscribersGained": 0
-  },
   {
    "day": "2026-11-15",
    "views": 0,
@@ -868,8 +888,8 @@
   },
   {
    "day": "2026-12-08",
-   "views": 1690,
-   "estimatedMinutesWatched": 218,
+   "views": 1680,
+   "estimatedMinutesWatched": 217,
    "subscribersGained": 4
   },
   {
@@ -877,6 +897,12 @@
    "views": 1858,
    "estimatedMinutesWatched": 274,
    "subscribersGained": 2
+  },
+  {
+   "day": "2026-12-10",
+   "views": 2053,
+   "estimatedMinutesWatched": 301,
+   "subscribersGained": 1
   }
  ]
 }

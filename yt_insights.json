@@ -1,13 +1,13 @@
 {
- "fetched_at": "2026-12-13T06:26:21+00:00",
+ "fetched_at": "2026-12-14T06:28:37+00:00",
  "range": [
-  "2026-11-15",
-  "2026-12-13"
+  "2026-11-16",
+  "2026-12-14"
  ],
  "videos": [
   {
    "video": "VCPNK2dHDfY",
-   "views": 1531,
+   "views": 1533,
    "estimatedMinutesWatched": 230,
    "averageViewDuration": 18,
    "averageViewPercentage": 85.82,
@@ -46,10 +46,10 @@
   },
   {
    "video": "BBKm9HGyWG4",
-   "views": 1317,
+   "views": 1320,
    "estimatedMinutesWatched": 193,
    "averageViewDuration": 17,
-   "averageViewPercentage": 74.06,
+   "averageViewPercentage": 74,
    "likes": 10,
    "comments": 0,
    "shares": 3,
@@ -72,10 +72,10 @@
   },
   {
    "video": "EzBAkLNzRzU",
-   "views": 1214,
+   "views": 1217,
    "estimatedMinutesWatched": 209,
    "averageViewDuration": 19,
-   "averageViewPercentage": 85.42,
+   "averageViewPercentage": 85.61,
    "likes": 10,
    "comments": 0,
    "shares": 5,
@@ -85,7 +85,7 @@
   },
   {
    "video": "54GZCVSlEOw",
-   "views": 1199,
+   "views": 1201,
    "estimatedMinutesWatched": 210,
    "averageViewDuration": 24,
    "averageViewPercentage": 103.38000000000001,
@@ -98,12 +98,12 @@
   },
   {
    "video": "16uLP3MrYvc",
-   "views": 1153,
-   "estimatedMinutesWatched": 158,
+   "views": 1192,
+   "estimatedMinutesWatched": 165,
    "averageViewDuration": 16,
-   "averageViewPercentage": 75.96,
+   "averageViewPercentage": 75.87,
    "likes": 4,
-   "comments": 0,
+   "comments": 1,
    "shares": 1,
    "subscribersGained": 1,
    "subscribersLost": 0,
@@ -124,10 +124,10 @@
   },
   {
    "video": "iCzu_z1C2L8",
-   "views": 1106,
-   "estimatedMinutesWatched": 167,
+   "views": 1127,
+   "estimatedMinutesWatched": 170,
    "averageViewDuration": 16,
-   "averageViewPercentage": 60.08,
+   "averageViewPercentage": 60.309999999999995,
    "likes": 4,
    "comments": 0,
    "shares": 0,
@@ -137,7 +137,7 @@
   },
   {
    "video": "dRzB9ye9DPE",
-   "views": 1058,
+   "views": 1059,
    "estimatedMinutesWatched": 132,
    "averageViewDuration": 15,
    "averageViewPercentage": 63.31,
@@ -150,10 +150,10 @@
   },
   {
    "video": "U65d-PCWjIc",
-   "views": 1052,
+   "views": 1054,
    "estimatedMinutesWatched": 157,
    "averageViewDuration": 20,
-   "averageViewPercentage": 81.89,
+   "averageViewPercentage": 81.92,
    "likes": 10,
    "comments": 0,
    "shares": 2,
@@ -240,8 +240,21 @@
    "title": "2³×2⁴等於4⁷嗎？#國中數學"
   },
   {
+   "video": "B_vjU5XCLZ4",
+   "views": 1009,
+   "estimatedMinutesWatched": 127,
+   "averageViewDuration": 13,
+   "averageViewPercentage": 60.42999999999999,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "糖水喝一半，濃度會變嗎？#國中理化"
+  },
+  {
    "video": "xqUltHvPBwg",
-   "views": 1008,
+   "views": 1009,
    "estimatedMinutesWatched": 122,
    "averageViewDuration": 14,
    "averageViewPercentage": 65.24,
@@ -267,7 +280,7 @@
   },
   {
    "video": "OsSpFw6bj9o",
-   "views": 990,
+   "views": 991,
    "estimatedMinutesWatched": 182,
    "averageViewDuration": 29,
    "averageViewPercentage": 172.32,
@@ -279,24 +292,11 @@
    "title": "桌巾一秒抽走碗盤為什麼不倒？慣性 #國中理化"
   },
   {
-   "video": "B_vjU5XCLZ4",
-   "views": 983,
-   "estimatedMinutesWatched": 123,
-   "averageViewDuration": 13,
-   "averageViewPercentage": 60.370000000000005,
-   "likes": 2,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "糖水喝一半，濃度會變嗎？#國中理化"
-  },
-  {
    "video": "pbfFstiJlJg",
-   "views": 975,
-   "estimatedMinutesWatched": 115,
+   "views": 977,
+   "estimatedMinutesWatched": 116,
    "averageViewDuration": 13,
-   "averageViewPercentage": 65.39,
+   "averageViewPercentage": 65.57,
    "likes": 3,
    "comments": 2,
    "shares": 3,
@@ -306,10 +306,10 @@
   },
   {
    "video": "VMbWGAjNrko",
-   "views": 954,
-   "estimatedMinutesWatched": 302,
+   "views": 956,
+   "estimatedMinutesWatched": 303,
    "averageViewDuration": 43,
-   "averageViewPercentage": 149.6,
+   "averageViewPercentage": 149.35,
    "likes": 8,
    "comments": 0,
    "shares": 1,
@@ -318,8 +318,21 @@
    "title": "國二數學｜√2+√3 等於 √5？按計算機打臉"
   },
   {
+   "video": "ynxTBdOALKk",
+   "views": 949,
+   "estimatedMinutesWatched": 324,
+   "averageViewDuration": 32,
+   "averageViewPercentage": 115.13,
+   "likes": 1,
+   "comments": 1,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "媽媽36歲，兒子今年15歲嗎？#國中數學"
+  },
+  {
    "video": "jXKcFdCHVYs",
-   "views": 928,
+   "views": 929,
    "estimatedMinutesWatched": 127,
    "averageViewDuration": 19,
    "averageViewPercentage": 74.54,
@@ -329,6 +342,32 @@
    "subscribersGained": 1,
    "subscribersLost": 0,
    "title": "x/2+1=3 去分母，常數項要乘嗎？#國中數學"
+  },
+  {
+   "video": "lrWxc_OWsns",
+   "views": 929,
+   "estimatedMinutesWatched": 86,
+   "averageViewDuration": 16,
+   "averageViewPercentage": 53.349999999999994,
+   "likes": 3,
+   "comments": 0,
+   "shares": 1,
+   "subscribersGained": 2,
+   "subscribersLost": 0,
+   "title": "進價1600八折賣賺200，定價是1800嗎？#國中數學"
+  },
+  {
+   "video": "aPzctCVwqAI",
+   "views": 921,
+   "estimatedMinutesWatched": 113,
+   "averageViewDuration": 14,
+   "averageViewPercentage": 67.32,
+   "likes": 7,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 1,
+   "subscribersLost": 0,
+   "title": "x²−4等於(x−2)²嗎？#國中數學"
   },
   {
    "video": "NmPIpGTFR-0",
@@ -344,21 +383,8 @@
    "title": "0.00023 是 10 的負幾次方？一秒判斷法 #國中數學"
   },
   {
-   "video": "aPzctCVwqAI",
-   "views": 916,
-   "estimatedMinutesWatched": 112,
-   "averageViewDuration": 14,
-   "averageViewPercentage": 67.46,
-   "likes": 7,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 1,
-   "subscribersLost": 0,
-   "title": "x²−4等於(x−2)²嗎？#國中數學"
-  },
-  {
    "video": "jYc7bKqTk3Y",
-   "views": 907,
+   "views": 908,
    "estimatedMinutesWatched": 98,
    "averageViewDuration": 16,
    "averageViewPercentage": 65.66,
@@ -368,6 +394,19 @@
    "subscribersGained": 1,
    "subscribersLost": 0,
    "title": "−(x−3)去括號後是什麼？段考最常錯 #國中數學"
+  },
+  {
+   "video": "FYJfmgpwHT0",
+   "views": 904,
+   "estimatedMinutesWatched": 136,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 62.36999999999999,
+   "likes": 3,
+   "comments": 0,
+   "shares": 2,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "2x−5=9，移項不變號嗎？#國中數學"
   },
   {
    "video": "QpKPyEHzOgk",
@@ -410,7 +449,7 @@
   },
   {
    "video": "SUhJjiySbqY",
-   "views": 819,
+   "views": 818,
    "estimatedMinutesWatched": 135,
    "averageViewDuration": 18,
    "averageViewPercentage": 102.75000000000001,
@@ -420,19 +459,6 @@
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "3(x+1) 等於 3x+1 嗎？分配律別漏項 #國中數學"
-  },
-  {
-   "video": "FYJfmgpwHT0",
-   "views": 734,
-   "estimatedMinutesWatched": 109,
-   "averageViewDuration": 15,
-   "averageViewPercentage": 61.49,
-   "likes": 3,
-   "comments": 0,
-   "shares": 2,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "2x−5=9，移項不變號嗎？#國中數學"
   },
   {
    "video": "FImFx-bbVcI",
@@ -501,10 +527,10 @@
   },
   {
    "video": "FxKE__Jm_Pc",
-   "views": 477,
-   "estimatedMinutesWatched": 566,
-   "averageViewDuration": 140,
-   "averageViewPercentage": 31.14,
+   "views": 478,
+   "estimatedMinutesWatched": 573,
+   "averageViewDuration": 142,
+   "averageViewPercentage": 31.430000000000003,
    "likes": 4,
    "comments": 2,
    "shares": 0,
@@ -539,24 +565,11 @@
    "title": "重心把中線切成幾比幾？一半的人寫反 #國中數學"
   },
   {
-   "video": "iLILSHWzuYo",
-   "views": 379,
-   "estimatedMinutesWatched": 42,
-   "averageViewDuration": 15,
-   "averageViewPercentage": 73.69,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 1,
-   "subscribersLost": 0,
-   "title": "水燒開，火開大會更熱嗎？#國中理化"
-  },
-  {
    "video": "cEYspbCjg3M",
-   "views": 378,
-   "estimatedMinutesWatched": 33,
+   "views": 381,
+   "estimatedMinutesWatched": 34,
    "averageViewDuration": 13,
-   "averageViewPercentage": 62.470000000000006,
+   "averageViewPercentage": 63.33,
    "likes": 1,
    "comments": 0,
    "shares": 0,
@@ -565,8 +578,21 @@
    "title": "冰塊融化，水面會升嗎？#國中理化"
   },
   {
+   "video": "iLILSHWzuYo",
+   "views": 380,
+   "estimatedMinutesWatched": 42,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 74,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 1,
+   "subscribersLost": 0,
+   "title": "水燒開，火開大會更熱嗎？#國中理化"
+  },
+  {
    "video": "e91zQYQxcp8",
-   "views": 268,
+   "views": 269,
    "estimatedMinutesWatched": 22,
    "averageViewDuration": 17,
    "averageViewPercentage": 97.71,
@@ -579,9 +605,9 @@
   },
   {
    "video": "JwSRIC35zQ0",
-   "views": 251,
-   "estimatedMinutesWatched": 204,
-   "averageViewDuration": 126,
+   "views": 253,
+   "estimatedMinutesWatched": 206,
+   "averageViewDuration": 125,
    "averageViewPercentage": 28.77,
    "likes": 1,
    "comments": 1,
@@ -602,6 +628,19 @@
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "國三數學｜平行線截比例線段 一次搞懂"
+  },
+  {
+   "video": "BukPNh4wFho",
+   "views": 204,
+   "estimatedMinutesWatched": 24,
+   "averageViewDuration": 14,
+   "averageViewPercentage": 62.02000000000001,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "鐵塊切一半，密度會變嗎？#國中理化"
   },
   {
    "video": "cW3fm2Ht7Is",
@@ -628,19 +667,6 @@
    "subscribersGained": 2,
    "subscribersLost": 0,
    "title": "國三數學｜三角形相似判定 AA、SAS、SSS 一次記"
-  },
-  {
-   "video": "BukPNh4wFho",
-   "views": 108,
-   "estimatedMinutesWatched": 13,
-   "averageViewDuration": 15,
-   "averageViewPercentage": 65.55,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "鐵塊切一半，密度會變嗎？#國中理化"
   },
   {
    "video": "kO4hJye9gU0",
@@ -670,7 +696,7 @@
   },
   {
    "video": "XSvaq0kPsXI",
-   "views": 28,
+   "views": 34,
    "estimatedMinutesWatched": 16,
    "averageViewDuration": 71,
    "averageViewPercentage": 32.07,
@@ -709,7 +735,7 @@
   },
   {
    "video": "XnOIOdH4iaw",
-   "views": 11,
+   "views": 12,
    "estimatedMinutesWatched": 1,
    "averageViewDuration": 16,
    "averageViewPercentage": 71.7,
@@ -719,6 +745,19 @@
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "(x−1)(x−2)=6能令x−1=2嗎？#國中數學"
+  },
+  {
+   "video": "vTGAVidzfzY",
+   "views": 9,
+   "estimatedMinutesWatched": 0,
+   "averageViewDuration": 9,
+   "averageViewPercentage": 48.31,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "對角線相等一定是長方形嗎？#國中數學"
   },
   {
    "video": "qKCI0hDNHOI",
@@ -732,28 +771,9 @@
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "兩邊一角相等一定全等嗎？#國中數學"
-  },
-  {
-   "video": "vTGAVidzfzY",
-   "views": 6,
-   "estimatedMinutesWatched": 0,
-   "averageViewDuration": 9,
-   "averageViewPercentage": 46.77,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "對角線相等一定是長方形嗎？#國中數學"
   }
  ],
  "daily": [
-  {
-   "day": "2026-11-15",
-   "views": 0,
-   "estimatedMinutesWatched": 0,
-   "subscribersGained": 0
-  },
   {
    "day": "2026-11-16",
    "views": 0,
@@ -894,8 +914,8 @@
   },
   {
    "day": "2026-12-09",
-   "views": 1858,
-   "estimatedMinutesWatched": 274,
+   "views": 1850,
+   "estimatedMinutesWatched": 273,
    "subscribersGained": 2
   },
   {
@@ -903,6 +923,12 @@
    "views": 2053,
    "estimatedMinutesWatched": 301,
    "subscribersGained": 1
+  },
+  {
+   "day": "2026-12-11",
+   "views": 2291,
+   "estimatedMinutesWatched": 480,
+   "subscribersGained": 2
   }
  ]
 }

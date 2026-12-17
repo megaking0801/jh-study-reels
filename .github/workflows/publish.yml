@@ -26,7 +26,11 @@ jobs:
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
     steps:
+      # 12/17：排程的 run 可能延遲、排隊；一律取 main 最新的 queue.json，避免用到舊版而重發
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: git pull -q --ff-only origin main
       - run: pip install -q google-api-python-client google-auth
       - name: Instagram
         if: env.MODE != 'yt-test' && env.MODE != 'yt-long'
@@ -52,4 +56,4 @@ jobs:
           git config user.name "reel-bot"
           git config user.email "reel-bot@users.noreply.github.com"
           git add queue.json insights.json 2>/dev/null || git add queue.json
-          git diff --cached --quiet || (git commit -m "mark posted" && git push)
+          git diff --cached --quiet || (git commit -m "mark posted" && (git push || (git pull --rebase -q origin main && git push)))

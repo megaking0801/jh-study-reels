@@ -50,6 +50,19 @@ def fb_post(item):
     except SystemExit as e:
         print("FB 發文失敗（不影響 IG）：", e)
 
+def create_container(token, item):
+    """item["trial"] 有值（SS_PERFORMANCE 或 MANUAL）時發成試用 Reels：只給非追蹤者、不上格子。
+    2026-12-20 使用者決定宣傳片改試用 Reels。API 拒絕試用（帳號不符資格、超過試用上限等）就改發一般 Reels，記在 trial_fallback。"""
+    base = dict(media_type="REELS", video_url=item["video_url"], caption=item["caption"])
+    if item.get("trial"):
+        try:
+            c = call("POST", f"{IG_USER_ID}/media", token,
+                     trial_params=json.dumps({"graduation_strategy": item["trial"]}), **base)
+            print("試用 Reels container:", c); return c["id"]
+        except SystemExit as e:
+            print("試用 Reels 被拒，改發一般 Reels：", e); item["trial_fallback"] = str(e)[:300]
+    return call("POST", f"{IG_USER_ID}/media", token, share_to_feed="true", **base)["id"]
+
 def refresh_token(token):
     # 系統用戶權杖永不過期，不需續期
     return token
@@ -67,6 +80,18 @@ def main():
             try: print("FB page OK:", fb_page(os.environ["FB_TOKEN"].strip())["name"])
             except SystemExit as e: print("FB check failed:", e)
         else: print("FB：沒有 FB_TOKEN")
+        if os.environ.get("TRIAL_CHECK"):  # 只建試用 Reels container 看會不會被接受，不發布
+            q = json.load(open(QUEUE))
+            it = next((x for x in q if x["status"] == "pending" and x.get("trial")), None)
+            if not it: print("沒有待發的試用 Reels"); return
+            try:
+                c = call("POST", f"{IG_USER_ID}/media", token, media_type="REELS", video_url=it["video_url"],
+                         caption=it["caption"], trial_params=json.dumps({"graduation_strategy": it["trial"]}))
+                print("trial container OK（不發布）:", c)
+                for _ in range(4):
+                    time.sleep(30); st = call("GET", c["id"], token, fields="status_code"); print("status:", st.get("status_code"))
+                    if st.get("status_code") in ("FINISHED", "ERROR", "EXPIRED"): break
+            except SystemExit as e: print("trial container 被拒:", e)
         return
     q = json.load(open(QUEUE))
     now = datetime.datetime.now(TZ).replace(tzinfo=None)
@@ -78,9 +103,7 @@ def main():
     if DRY: return
     lim = call("GET", f"{IG_USER_ID}/content_publishing_limit", token, fields="quota_usage")
     print("quota:", lim)
-    c = call("POST", f"{IG_USER_ID}/media", token, media_type="REELS", video_url=item["video_url"],
-             caption=item["caption"], share_to_feed="true")
-    cid = c["id"]
+    cid = create_container(token, item)
     for _ in range(10):  # 每分鐘查一次，最多 10 分鐘
         st = call("GET", cid, token, fields="status_code")
         print("status:", st.get("status_code"))

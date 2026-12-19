@@ -8,10 +8,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "normal＝照排程發；check＝只驗證 IG/YT 授權；yt-test＝YT 不公開測試上傳"
+        description: "normal＝照排程發；check＝只驗證 IG/YT 授權；yt-test＝YT 不公開測試上傳；trial-check＝只建試用 Reels container 不發布"
         default: check
         type: choice
-        options: [check, yt-test, normal, insights, yt-long]
+        options: [check, yt-test, normal, insights, yt-long, trial-check]
 concurrency: publish
 permissions:
   contents: write
@@ -40,6 +40,7 @@ jobs:
           python3 publish_reel.py --check
           if [ "$MODE" = normal ]; then python3 publish_reel.py; fi
           if [ "$MODE" = insights ]; then python3 insights.py; fi
+          if [ "$MODE" = trial-check ]; then TRIAL_CHECK=1 python3 publish_reel.py --check; fi
           rm -f ig_token.txt
       - name: YouTube
         if: ${{ !cancelled() && env.YT_REFRESH_TOKEN != '' }}

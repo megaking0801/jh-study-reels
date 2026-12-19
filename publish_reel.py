@@ -25,6 +25,31 @@ def call(method, path, token, **params):
     except urllib.error.HTTPError as e:
         raise SystemExit(f"API error {e.code}: {e.read().decode()[:500]}")
 
+FB_PAGE_NAME = os.environ.get("FB_PAGE_NAME", "國中各科60秒看懂")
+
+def fb_page(fb_token):
+    """用 FB_TOKEN（要有 pages_show_list、pages_manage_posts）找到粉專與粉專權杖"""
+    r = call("GET", "me/accounts", fb_token, fields="id,name,access_token")
+    pid = os.environ.get("FB_PAGE_ID")
+    for p in r.get("data", []):
+        if p["id"] == pid or p["name"] == FB_PAGE_NAME: return p
+    raise SystemExit(f"找不到粉專 {FB_PAGE_NAME}：{[p.get('name') for p in r.get('data', [])]}")
+
+def fb_post(item):
+    """IG 發完後同一支片也發到 FB 粉專；失敗只記錄，不影響 IG/YT"""
+    tok = os.environ.get("FB_TOKEN", "").strip()
+    if not tok: print("FB：沒有 FB_TOKEN，略過"); return
+    if item.get("fb_id"): return
+    try:
+        p = fb_page(tok)
+        tag = os.path.splitext(os.path.basename(item["video_url"]))[0]
+        link = f"https://allcorrectlearn.com/daily/?utm_source=fb&utm_medium=post&utm_content={tag}"
+        desc = item["caption"].replace("連結在個人檔案", link)
+        r = call("POST", f"{p['id']}/videos", p["access_token"], file_url=item["video_url"], description=desc, published="true")
+        item["fb_id"] = r.get("id"); print("FB 已發：", r)
+    except SystemExit as e:
+        print("FB 發文失敗（不影響 IG）：", e)
+
 def refresh_token(token):
     # 系統用戶權杖永不過期，不需續期
     return token
@@ -38,6 +63,10 @@ def main():
             p = call("GET", "me/permissions", token)
             print("permissions:", [x.get("permission") for x in p.get("data", []) if x.get("status") == "granted"])
         except SystemExit as e: print("permissions lookup failed:", e)
+        if os.environ.get("FB_TOKEN"):
+            try: print("FB page OK:", fb_page(os.environ["FB_TOKEN"].strip())["name"])
+            except SystemExit as e: print("FB check failed:", e)
+        else: print("FB：沒有 FB_TOKEN")
         return
     q = json.load(open(QUEUE))
     now = datetime.datetime.now(TZ).replace(tzinfo=None)
@@ -61,6 +90,7 @@ def main():
     else: raise SystemExit("處理逾時，沒有發出")
     pub = call("POST", f"{IG_USER_ID}/media_publish", token, creation_id=cid)
     item["status"] = "posted"; item["media_id"] = pub.get("id"); item["posted_at"] = datetime.datetime.now().isoformat(timespec="seconds")
+    fb_post(item)
     json.dump(q, open(QUEUE, "w"), ensure_ascii=False, indent=1)
     open(TOKEN_FILE, "w").write(refresh_token(token))
     print("已發布：", pub)

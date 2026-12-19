@@ -1,43 +1,60 @@
 {
- "fetched_at": "2026-12-19T13:11:34.785812Z",
+ "fetched_at": "2026-12-19T13:15:28.093566Z",
  "account": {
   "id": "17841466093914816",
   "followers_count": 664,
   "follows_count": 0,
-  "media_count": 77
+  "media_count": 78
  },
  "media": [
+  {
+   "id": "18112029893376998",
+   "time": "2026-12-19T13:14:03+0000",
+   "title": "📌 國中數學選擇題，每題完整解析（七到九年級部分章節）：連結",
+   "like_count": 0,
+   "comments_count": 0,
+   "permalink": "https://www.instagram.com/reel/DhIaIx-qqAB/",
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saved": 0,
+   "total_interactions": 0,
+   "ig_reels_avg_watch_time": 0,
+   "ig_reels_video_view_total_time": 0
+  },
   {
    "id": "18361100881169518",
    "time": "2026-12-19T10:13:24+0000",
    "title": "📌 國中數學選擇題，每題完整解析（七到九年級部分章節）：連結",
-   "like_count": 197,
+   "like_count": 204,
    "comments_count": 2,
    "permalink": "https://www.instagram.com/reel/DhIFfYRCEts/",
-   "views": 8894,
-   "reach": 5543,
-   "likes": 197,
+   "views": 9309,
+   "reach": 7181,
+   "likes": 203,
    "comments": 2,
-   "shares": 9,
+   "shares": 10,
    "saved": 11,
-   "total_interactions": 233,
-   "ig_reels_avg_watch_time": 14420,
-   "ig_reels_video_view_total_time": 79067381
+   "total_interactions": 240,
+   "ig_reels_avg_watch_time": 14032,
+   "ig_reels_video_view_total_time": 99557346
   },
   {
    "id": "18121227095034653",
    "time": "2026-12-19T04:13:29+0000",
    "title": "📌 國中數學選擇題，每題完整解析（七到九年級部分章節）：連結",
-   "like_count": 91,
+   "like_count": 92,
    "comments_count": 2,
    "permalink": "https://www.instagram.com/reel/DhHcReeBrfl/",
-   "views": 3933,
+   "views": 3968,
    "reach": 3340,
-   "likes": 91,
+   "likes": 92,
    "comments": 2,
-   "shares": 13,
+   "shares": 14,
    "saved": 14,
-   "total_interactions": 122,
+   "total_interactions": 124,
    "ig_reels_avg_watch_time": 11690,
    "ig_reels_video_view_total_time": 39538158
   },
@@ -49,12 +66,12 @@
    "comments_count": 0,
    "permalink": "https://www.instagram.com/reel/DhF1Ss2hPdP/",
    "views": 1519,
-   "reach": 1297,
+   "reach": 1301,
    "likes": 38,
    "comments": 0,
-   "shares": 3,
+   "shares": 4,
    "saved": 10,
-   "total_interactions": 55,
+   "total_interactions": 56,
    "ig_reels_avg_watch_time": 12940,
    "ig_reels_video_view_total_time": 17029509
   },
@@ -72,8 +89,8 @@
    "shares": 1,
    "saved": 0,
    "total_interactions": 21,
-   "ig_reels_avg_watch_time": 6783,
-   "ig_reels_video_view_total_time": 7326644
+   "ig_reels_avg_watch_time": 6786,
+   "ig_reels_video_view_total_time": 7356325
   },
   {
    "id": "17965680141256994",
@@ -83,14 +100,14 @@
    "comments_count": 2,
    "permalink": "https://www.instagram.com/reel/DhFgxwCBF0_/",
    "views": 8716,
-   "reach": 7458,
+   "reach": 7460,
    "likes": 198,
    "comments": 2,
    "shares": 18,
    "saved": 27,
    "total_interactions": 251,
-   "ig_reels_avg_watch_time": 15022,
-   "ig_reels_video_view_total_time": 112861042
+   "ig_reels_avg_watch_time": 15018,
+   "ig_reels_video_view_total_time": 112986632
   },
   {
    "id": "18022589918988201",
@@ -100,7 +117,7 @@
    "comments_count": 0,
    "permalink": "https://www.instagram.com/reel/DhE3d43hV9K/",
    "views": 2503,
-   "reach": 2195,
+   "reach": 2198,
    "likes": 45,
    "comments": 0,
    "shares": 5,
@@ -134,7 +151,7 @@
    "comments_count": 0,
    "permalink": "https://www.instagram.com/reel/DhDCu0XhCc0/",
    "views": 1232,
-   "reach": 1078,
+   "reach": 1079,
    "likes": 19,
    "comments": 0,
    "shares": 1,
@@ -191,8 +208,8 @@
    "shares": 3,
    "saved": 3,
    "total_interactions": 39,
-   "ig_reels_avg_watch_time": 10724,
-   "ig_reels_video_view_total_time": 12419301
+   "ig_reels_avg_watch_time": 10727,
+   "ig_reels_video_view_total_time": 12433026
   },
   {
    "id": "18018116705761263",
@@ -219,14 +236,14 @@
    "comments_count": 0,
    "permalink": "https://www.instagram.com/reel/DhAXFnEzvX4/",
    "views": 1470,
-   "reach": 1263,
+   "reach": 1266,
    "likes": 23,
    "comments": 0,
    "shares": 4,
    "saved": 5,
    "total_interactions": 33,
    "ig_reels_avg_watch_time": 10963,
-   "ig_reels_video_view_total_time": 13595001
+   "ig_reels_video_view_total_time": 13627370
   },
   {
    "id": "18104184500419966",
@@ -259,8 +276,8 @@
    "shares": 3,
    "saved": 2,
    "total_interactions": 19,
-   "ig_reels_avg_watch_time": 8560,
-   "ig_reels_video_view_total_time": 9647802
+   "ig_reels_avg_watch_time": 8553,
+   "ig_reels_video_view_total_time": 9648590
   },
   {
    "id": "17991996087086903",
@@ -276,8 +293,8 @@
    "shares": 1,
    "saved": 10,
    "total_interactions": 67,
-   "ig_reels_avg_watch_time": 11809,
-   "ig_reels_video_view_total_time": 23748739
+   "ig_reels_avg_watch_time": 11803,
+   "ig_reels_video_view_total_time": 23749568
   },
   {
    "id": "18065166218549844",
@@ -293,8 +310,8 @@
    "shares": 0,
    "saved": 0,
    "total_interactions": 9,
-   "ig_reels_avg_watch_time": 6036,
-   "ig_reels_video_view_total_time": 2432806
+   "ig_reels_avg_watch_time": 6012,
+   "ig_reels_video_view_total_time": 2435157
   },
   {
    "id": "18393842422239376",
@@ -762,13 +779,13 @@
    "like_count": 264,
    "comments_count": 20,
    "permalink": "https://www.instagram.com/reel/DgZuy7Hh1o-/",
-   "views": 14672,
+   "views": 14673,
    "reach": 11486,
    "likes": 264,
    "comments": 20,
-   "shares": 158,
+   "shares": 161,
    "saved": 19,
-   "total_interactions": 484,
+   "total_interactions": 487,
    "ig_reels_avg_watch_time": 8965,
    "ig_reels_video_view_total_time": 105821755
   },
@@ -839,23 +856,6 @@
    "total_interactions": 37,
    "ig_reels_avg_watch_time": 6997,
    "ig_reels_video_view_total_time": 10845790
-  },
-  {
-   "id": "18132395524927099",
-   "time": "2026-11-29T13:09:54+0000",
-   "title": "−2x > 6 的答案是 x > −3？錯！兩邊同除以負數，",
-   "like_count": 22,
-   "comments_count": 0,
-   "permalink": "https://www.instagram.com/reel/DgU5xBvhjIC/",
-   "views": 2216,
-   "reach": 1886,
-   "likes": 22,
-   "comments": 0,
-   "shares": 21,
-   "saved": 4,
-   "total_interactions": 48,
-   "ig_reels_avg_watch_time": 6648,
-   "ig_reels_video_view_total_time": 12451824
   }
  ]
 }

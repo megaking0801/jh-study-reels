@@ -1,8 +1,8 @@
 {
- "fetched_at": "2026-12-18T20:37:45+00:00",
+ "fetched_at": "2026-12-19T13:11:41+00:00",
  "range": [
-  "2026-11-20",
-  "2026-12-18"
+  "2026-11-21",
+  "2026-12-19"
  ],
  "videos": [
   {
@@ -266,19 +266,6 @@
    "title": "舉一個例子成立就算證明嗎？ #國中數學"
   },
   {
-   "video": "8_w-XPOMOnc",
-   "views": 1031,
-   "estimatedMinutesWatched": 125,
-   "averageViewDuration": 17,
-   "averageViewPercentage": 48.68,
-   "likes": 4,
-   "comments": 1,
-   "shares": 2,
-   "subscribersGained": 3,
-   "subscribersLost": 0,
-   "title": "雞兔共20隻、腳54隻，兔有14隻嗎？#國中數學"
-  },
-  {
    "video": "B_vjU5XCLZ4",
    "views": 1030,
    "estimatedMinutesWatched": 130,
@@ -305,6 +292,19 @@
    "title": "(x+3)²等於x²+9嗎？#國中數學"
   },
   {
+   "video": "8_w-XPOMOnc",
+   "views": 1028,
+   "estimatedMinutesWatched": 124,
+   "averageViewDuration": 17,
+   "averageViewPercentage": 48.68,
+   "likes": 4,
+   "comments": 1,
+   "shares": 2,
+   "subscribersGained": 3,
+   "subscribersLost": 0,
+   "title": "雞兔共20隻、腳54隻，兔有14隻嗎？#國中數學"
+  },
+  {
    "video": "xqUltHvPBwg",
    "views": 1023,
    "estimatedMinutesWatched": 124,
@@ -316,19 +316,6 @@
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "√9等於±3嗎？#國中數學"
-  },
-  {
-   "video": "B1hwwbmSckc",
-   "views": 1022,
-   "estimatedMinutesWatched": 145,
-   "averageViewDuration": 20,
-   "averageViewPercentage": 59.58,
-   "likes": 2,
-   "comments": 1,
-   "shares": 0,
-   "subscribersGained": 1,
-   "subscribersLost": 0,
-   "title": "三個連續整數和48，最大的是16嗎？#國中數學"
   },
   {
    "video": "n5Xo4kSxv9Y",
@@ -357,9 +344,22 @@
    "title": "2³×2⁴等於4⁷嗎？#國中數學"
   },
   {
+   "video": "B1hwwbmSckc",
+   "views": 1014,
+   "estimatedMinutesWatched": 144,
+   "averageViewDuration": 20,
+   "averageViewPercentage": 59.58,
+   "likes": 2,
+   "comments": 1,
+   "shares": 0,
+   "subscribersGained": 1,
+   "subscribersLost": 0,
+   "title": "三個連續整數和48，最大的是16嗎？#國中數學"
+  },
+  {
    "video": "qdeLTcDq6o0",
-   "views": 1017,
-   "estimatedMinutesWatched": 108,
+   "views": 1013,
+   "estimatedMinutesWatched": 107,
    "averageViewDuration": 19,
    "averageViewPercentage": 58.040000000000006,
    "likes": 2,
@@ -839,7 +839,7 @@
   },
   {
    "video": "kO4hJye9gU0",
-   "views": 45,
+   "views": 41,
    "estimatedMinutesWatched": 5,
    "averageViewDuration": 22,
    "averageViewPercentage": 65.58,
@@ -852,10 +852,10 @@
   },
   {
    "video": "T4qoguB93hw",
-   "views": 41,
-   "estimatedMinutesWatched": 11,
-   "averageViewDuration": 29,
-   "averageViewPercentage": 56.06,
+   "views": 37,
+   "estimatedMinutesWatched": 10,
+   "averageViewDuration": 30,
+   "averageViewPercentage": 58.28,
    "likes": 0,
    "comments": 0,
    "shares": 0,
@@ -943,12 +943,6 @@
   }
  ],
  "daily": [
-  {
-   "day": "2026-11-20",
-   "views": 9,
-   "estimatedMinutesWatched": 1,
-   "subscribersGained": 0
-  },
   {
    "day": "2026-11-21",
    "views": 49,

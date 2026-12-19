@@ -49,3 +49,42 @@ with open(hist, "a", newline="", encoding="utf-8") as f:
         w.writerow([out["fetched_at"], (acct or {}).get("followers_count"), x["id"], x["time"], x["title"], x.get("views"), x.get("reach"), x.get("likes"),
                     x.get("comments"), x.get("shares"), x.get("saved"), x.get("ig_reels_avg_watch_time")])
 print("history rows appended:", len(rows))
+
+# ---- 帳號層級：前一天（台灣時間）的個人檔案連結點擊等，寫到 acct_history.csv ----
+tw = datetime.timezone(datetime.timedelta(hours=8))
+today = datetime.datetime.now(tw).replace(hour=0, minute=0, second=0, microsecond=0)
+day0 = today - datetime.timedelta(days=1)
+ACCT_METRICS = ["profile_links_taps", "views", "reach", "accounts_engaged", "follows_and_unfollows"]
+acct_row = {"day": day0.strftime("%Y-%m-%d")}
+for k in ACCT_METRICS:
+    r = get(f"{UID}/insights", metric=k, period="day", metric_type="total_value",
+            since=int(day0.timestamp()), until=int(today.timestamp()))
+    if "error" in r or not r.get("data"):
+        acct_row[k] = None; print("acct metric failed:", k, (r.get("error") or "no data")[:200])
+    else:
+        acct_row[k] = (r["data"][0].get("total_value") or {}).get("value")
+print("acct:", acct_row)
+ah = os.path.join(HERE, "acct_history.csv"); newa = not os.path.exists(ah)
+with open(ah, "a", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    if newa: w.writerow(["fetched_at", "day"] + ACCT_METRICS)
+    w.writerow([out["fetched_at"], acct_row["day"]] + [acct_row[k] for k in ACCT_METRICS])
+
+# ---- 還在線上的限動（24 小時內）：每則的指標，寫到 stories_history.csv ----
+ST_METRICS = ["views", "reach", "navigation", "profile_visits", "profile_activity", "shares", "replies", "total_interactions"]
+st = get(f"{UID}/stories", fields="id,timestamp,permalink")
+srows = []
+for s in (st.get("data") or []):
+    row = {"id": s["id"], "time": s.get("timestamp")}
+    for k in ST_METRICS:
+        r = get(f"{s['id']}/insights", metric=k)
+        if "error" in r or not r.get("data"): row[k] = None
+        else:
+            d = r["data"][0]; row[k] = (d.get("total_value") or {}).get("value") if d.get("total_value") else (d.get("values") or [{}])[0].get("value")
+    srows.append(row)
+print("stories:", srows if srows else st.get("error", "none live"))
+sh = os.path.join(HERE, "stories_history.csv"); news = not os.path.exists(sh)
+with open(sh, "a", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    if news: w.writerow(["fetched_at", "story_id", "posted_at"] + ST_METRICS)
+    for x in srows: w.writerow([out["fetched_at"], x["id"], x["time"]] + [x[k] for k in ST_METRICS])

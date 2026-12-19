@@ -102,10 +102,9 @@ bh = os.path.join(HERE, "link_clicks_history.csv"); newb = not os.path.exists(bh
 with open(bh, "a", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     if newb: w.writerow(["fetched_at", "kind", "media_id", "posted_at", "title", "bio_link_clicked", "story_link_clicks"])
-    for x in rows:
-        w.writerow([out["fetched_at"], "reel", x["id"], x["time"], x["title"], bio_clicks(x["id"]), ""])
+    # Reels 不支援 profile_activity（12/19 實測 50 支全部空白），只記限動
     for x in srows:
         lc = get(f"{x['id']}/insights", metric="link_clicks")
         lcv = None if ("error" in lc or not lc.get("data")) else ((lc["data"][0].get("total_value") or {}).get("value") if lc["data"][0].get("total_value") else (lc["data"][0].get("values") or [{}])[0].get("value"))
         w.writerow([out["fetched_at"], "story", x["id"], x["time"], "", bio_clicks(x["id"]), lcv])
-print("link clicks rows:", len(rows) + len(srows))
+print("story link rows:", len(srows))

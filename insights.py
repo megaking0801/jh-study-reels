@@ -88,3 +88,24 @@ with open(sh, "a", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     if news: w.writerow(["fetched_at", "story_id", "posted_at"] + ST_METRICS)
     for x in srows: w.writerow([out["fetched_at"], x["id"], x["time"]] + [x[k] for k in ST_METRICS])
+
+# ---- 每支 Reels／限動：看完後點了個人檔案連結（BIO_LINK_CLICKED）幾次；限動另抓 link_clicks ----
+# 註：帳號層級的 profile_links_taps 只算聯絡按鈕（電話、email 等），不含個人檔案的網站連結，所以另外抓這個。
+def bio_clicks(mid):
+    r = get(f"{mid}/insights", metric="profile_activity", breakdown="action_type")
+    if "error" in r or not r.get("data"): return None
+    for b in ((r["data"][0].get("total_value") or {}).get("breakdowns") or []):
+        for res in b.get("results", []):
+            if "BIO_LINK_CLICKED" in (res.get("dimension_values") or []): return res.get("value")
+    return 0
+bh = os.path.join(HERE, "link_clicks_history.csv"); newb = not os.path.exists(bh)
+with open(bh, "a", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    if newb: w.writerow(["fetched_at", "kind", "media_id", "posted_at", "title", "bio_link_clicked", "story_link_clicks"])
+    for x in rows:
+        w.writerow([out["fetched_at"], "reel", x["id"], x["time"], x["title"], bio_clicks(x["id"]), ""])
+    for x in srows:
+        lc = get(f"{x['id']}/insights", metric="link_clicks")
+        lcv = None if ("error" in lc or not lc.get("data")) else ((lc["data"][0].get("total_value") or {}).get("value") if lc["data"][0].get("total_value") else (lc["data"][0].get("values") or [{}])[0].get("value"))
+        w.writerow([out["fetched_at"], "story", x["id"], x["time"], "", bio_clicks(x["id"]), lcv])
+print("link clicks rows:", len(rows) + len(srows))

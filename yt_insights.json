@@ -1,13 +1,13 @@
 {
- "fetched_at": "2026-12-20T20:04:22+00:00",
+ "fetched_at": "2026-12-21T23:01:09+00:00",
  "range": [
-  "2026-11-22",
-  "2026-12-20"
+  "2026-11-23",
+  "2026-12-21"
  ],
  "videos": [
   {
    "video": "VCPNK2dHDfY",
-   "views": 1559,
+   "views": 1560,
    "estimatedMinutesWatched": 235,
    "averageViewDuration": 18,
    "averageViewPercentage": 86.05,
@@ -20,10 +20,10 @@
   },
   {
    "video": "dhrQqAQOrD8",
-   "views": 1466,
+   "views": 1467,
    "estimatedMinutesWatched": 237,
-   "averageViewDuration": 21,
-   "averageViewPercentage": 87.5,
+   "averageViewDuration": 20,
+   "averageViewPercentage": 87.42,
    "likes": 12,
    "comments": 0,
    "shares": 1,
@@ -33,10 +33,10 @@
   },
   {
    "video": "qqEoI4ptDY0",
-   "views": 1370,
+   "views": 1371,
    "estimatedMinutesWatched": 260,
    "averageViewDuration": 21,
-   "averageViewPercentage": 91.27,
+   "averageViewPercentage": 91.17,
    "likes": 12,
    "comments": 4,
    "shares": 6,
@@ -46,10 +46,10 @@
   },
   {
    "video": "BBKm9HGyWG4",
-   "views": 1339,
+   "views": 1337,
    "estimatedMinutesWatched": 195,
    "averageViewDuration": 17,
-   "averageViewPercentage": 73.61,
+   "averageViewPercentage": 73.38,
    "likes": 10,
    "comments": 0,
    "shares": 3,
@@ -59,7 +59,7 @@
   },
   {
    "video": "utjY79ZDYKw",
-   "views": 1298,
+   "views": 1299,
    "estimatedMinutesWatched": 402,
    "averageViewDuration": 44,
    "averageViewPercentage": 177.85,
@@ -72,10 +72,10 @@
   },
   {
    "video": "EzBAkLNzRzU",
-   "views": 1244,
-   "estimatedMinutesWatched": 213,
+   "views": 1249,
+   "estimatedMinutesWatched": 214,
    "averageViewDuration": 19,
-   "averageViewPercentage": 85.51,
+   "averageViewPercentage": 85.45,
    "likes": 11,
    "comments": 0,
    "shares": 5,
@@ -85,7 +85,7 @@
   },
   {
    "video": "16uLP3MrYvc",
-   "views": 1225,
+   "views": 1226,
    "estimatedMinutesWatched": 170,
    "averageViewDuration": 16,
    "averageViewPercentage": 76.04,
@@ -98,10 +98,10 @@
   },
   {
    "video": "54GZCVSlEOw",
-   "views": 1209,
-   "estimatedMinutesWatched": 212,
+   "views": 1205,
+   "estimatedMinutesWatched": 211,
    "averageViewDuration": 24,
-   "averageViewPercentage": 103.53000000000002,
+   "averageViewPercentage": 103.54999999999998,
    "likes": 7,
    "comments": 0,
    "shares": 2,
@@ -111,10 +111,10 @@
   },
   {
    "video": "ynxTBdOALKk",
-   "views": 1168,
+   "views": 1170,
    "estimatedMinutesWatched": 364,
    "averageViewDuration": 29,
-   "averageViewPercentage": 105.45,
+   "averageViewPercentage": 105.29000000000002,
    "likes": 1,
    "comments": 1,
    "shares": 0,
@@ -124,10 +124,10 @@
   },
   {
    "video": "iCzu_z1C2L8",
-   "views": 1157,
+   "views": 1158,
    "estimatedMinutesWatched": 174,
    "averageViewDuration": 16,
-   "averageViewPercentage": 59.760000000000005,
+   "averageViewPercentage": 59.699999999999996,
    "likes": 4,
    "comments": 0,
    "shares": 0,
@@ -137,7 +137,7 @@
   },
   {
    "video": "aVXhd4EwuWQ",
-   "views": 1145,
+   "views": 1146,
    "estimatedMinutesWatched": 164,
    "averageViewDuration": 16,
    "averageViewPercentage": 82.76,
@@ -150,23 +150,36 @@
   },
   {
    "video": "UZIXrQsbl_A",
-   "views": 1078,
-   "estimatedMinutesWatched": 198,
+   "views": 1090,
+   "estimatedMinutesWatched": 202,
    "averageViewDuration": 21,
-   "averageViewPercentage": 57.59000000000001,
-   "likes": 1,
+   "averageViewPercentage": 57.72999999999999,
+   "likes": 2,
    "comments": 1,
    "shares": 4,
-   "subscribersGained": 1,
+   "subscribersGained": 2,
    "subscribersLost": 0,
    "title": "8÷2×4是1還是16？ #國中數學"
   },
   {
+   "video": "_qLQ7nyJNFQ",
+   "views": 1083,
+   "estimatedMinutesWatched": 107,
+   "averageViewDuration": 10,
+   "averageViewPercentage": 38.81,
+   "likes": 3,
+   "comments": 1,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "解答只寫B？你選的C錯在哪，一步一步告訴你｜全對學習"
+  },
+  {
    "video": "4J30GsLgcYc",
-   "views": 1076,
+   "views": 1079,
    "estimatedMinutesWatched": 131,
    "averageViewDuration": 20,
-   "averageViewPercentage": 60.370000000000005,
+   "averageViewPercentage": 60.02000000000001,
    "likes": 9,
    "comments": 0,
    "shares": 1,
@@ -176,10 +189,10 @@
   },
   {
    "video": "U65d-PCWjIc",
-   "views": 1073,
-   "estimatedMinutesWatched": 160,
+   "views": 1077,
+   "estimatedMinutesWatched": 161,
    "averageViewDuration": 20,
-   "averageViewPercentage": 82.54,
+   "averageViewPercentage": 82.56,
    "likes": 10,
    "comments": 0,
    "shares": 4,
@@ -215,7 +228,7 @@
   },
   {
    "video": "3vhQNlB7HLg",
-   "views": 1053,
+   "views": 1051,
    "estimatedMinutesWatched": 157,
    "averageViewDuration": 17,
    "averageViewPercentage": 73.96,
@@ -240,24 +253,24 @@
    "title": "速度一樣，哥哥追得上弟弟嗎？#國中數學"
   },
   {
-   "video": "_qLQ7nyJNFQ",
-   "views": 1050,
-   "estimatedMinutesWatched": 104,
-   "averageViewDuration": 10,
-   "averageViewPercentage": 38.7,
-   "likes": 3,
+   "video": "9Ru41bkvBSE",
+   "views": 1046,
+   "estimatedMinutesWatched": 253,
+   "averageViewDuration": 28,
+   "averageViewPercentage": 66.17,
+   "likes": 5,
    "comments": 1,
-   "shares": 0,
+   "shares": 1,
    "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "解答只寫B？你選的C錯在哪，一步一步告訴你｜全對學習"
+   "title": "5÷0等於0還是不能算？ #國中數學"
   },
   {
    "video": "8_w-XPOMOnc",
-   "views": 1040,
-   "estimatedMinutesWatched": 125,
+   "views": 1042,
+   "estimatedMinutesWatched": 126,
    "averageViewDuration": 16,
-   "averageViewPercentage": 48.38,
+   "averageViewPercentage": 48.42,
    "likes": 4,
    "comments": 1,
    "shares": 2,
@@ -279,6 +292,19 @@
    "title": "(−3)²和−3²一樣嗎？很多人算錯 #國中數學"
   },
   {
+   "video": "B_vjU5XCLZ4",
+   "views": 1038,
+   "estimatedMinutesWatched": 131,
+   "averageViewDuration": 13,
+   "averageViewPercentage": 60.67,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "糖水喝一半，濃度會變嗎？#國中理化"
+  },
+  {
    "video": "h_QDOSRbnbo",
    "views": 1038,
    "estimatedMinutesWatched": 151,
@@ -292,17 +318,30 @@
    "title": "國一數學｜(2+3)² 等於 2²+3²？少掉的 12 在哪"
   },
   {
-   "video": "B_vjU5XCLZ4",
+   "video": "B1hwwbmSckc",
    "views": 1037,
-   "estimatedMinutesWatched": 131,
-   "averageViewDuration": 13,
-   "averageViewPercentage": 60.67,
+   "estimatedMinutesWatched": 146,
+   "averageViewDuration": 20,
+   "averageViewPercentage": 59.38,
    "likes": 2,
+   "comments": 1,
+   "shares": 0,
+   "subscribersGained": 1,
+   "subscribersLost": 0,
+   "title": "三個連續整數和48，最大的是16嗎？#國中數學"
+  },
+  {
+   "video": "n5Xo4kSxv9Y",
+   "views": 1037,
+   "estimatedMinutesWatched": 126,
+   "averageViewDuration": 18,
+   "averageViewPercentage": 50.12,
+   "likes": 4,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "糖水喝一半，濃度會變嗎？#國中理化"
+   "title": "分糖果，有12位學生嗎？#國中數學"
   },
   {
    "video": "DgMxra4yFHI",
@@ -318,37 +357,24 @@
    "title": "舉一個例子成立就算證明嗎？ #國中數學"
   },
   {
-   "video": "n5Xo4kSxv9Y",
+   "video": "_hYDN-Judj8",
    "views": 1034,
-   "estimatedMinutesWatched": 125,
-   "averageViewDuration": 18,
-   "averageViewPercentage": 49.8,
+   "estimatedMinutesWatched": 123,
+   "averageViewDuration": 16,
+   "averageViewPercentage": 46.27,
    "likes": 4,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "分糖果，有12位學生嗎？#國中數學"
-  },
-  {
-   "video": "B1hwwbmSckc",
-   "views": 1033,
-   "estimatedMinutesWatched": 146,
-   "averageViewDuration": 20,
-   "averageViewPercentage": 59.38,
-   "likes": 2,
-   "comments": 1,
-   "shares": 0,
-   "subscribersGained": 1,
-   "subscribersLost": 0,
-   "title": "三個連續整數和48，最大的是16嗎？#國中數學"
+   "title": "四次平均80分，想平均82，第五次考82夠嗎？#國中數學"
   },
   {
    "video": "wxrHndRh7WI",
-   "views": 1031,
+   "views": 1033,
    "estimatedMinutesWatched": 116,
    "averageViewDuration": 15,
-   "averageViewPercentage": 58.47,
+   "averageViewPercentage": 58.21000000000001,
    "likes": 5,
    "comments": 2,
    "shares": 3,
@@ -357,17 +383,17 @@
    "title": "(x+3)²等於x²+9嗎？#國中數學"
   },
   {
-   "video": "_hYDN-Judj8",
-   "views": 1027,
-   "estimatedMinutesWatched": 122,
-   "averageViewDuration": 16,
-   "averageViewPercentage": 46.48,
-   "likes": 4,
-   "comments": 0,
+   "video": "VtA201GfAj8",
+   "views": 1030,
+   "estimatedMinutesWatched": 264,
+   "averageViewDuration": 26,
+   "averageViewPercentage": 53.5,
+   "likes": 5,
+   "comments": 1,
    "shares": 0,
    "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "四次平均80分，想平均82，第五次考82夠嗎？#國中數學"
+   "title": "同時丟2枚硬幣，一正一反的機率是1/3還是1/2？ #國中數學"
   },
   {
    "video": "xqUltHvPBwg",
@@ -383,17 +409,56 @@
    "title": "√9等於±3嗎？#國中數學"
   },
   {
+   "video": "L3dhy1pZ9A4",
+   "views": 1024,
+   "estimatedMinutesWatched": 166,
+   "averageViewDuration": 23,
+   "averageViewPercentage": 51.41,
+   "likes": 6,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "五邊形的內角和，是540°還是900°？ #國中數學"
+  },
+  {
+   "video": "zvRcU499s1M",
+   "views": 1024,
+   "estimatedMinutesWatched": 160,
+   "averageViewDuration": 26,
+   "averageViewPercentage": 53.29999999999999,
+   "likes": 5,
+   "comments": 1,
+   "shares": 0,
+   "subscribersGained": 1,
+   "subscribersLost": 0,
+   "title": "2025²−2024×2026是1還是−1？不用計算機 #國中數學"
+  },
+  {
    "video": "qdeLTcDq6o0",
-   "views": 1020,
+   "views": 1023,
    "estimatedMinutesWatched": 108,
    "averageViewDuration": 19,
-   "averageViewPercentage": 57.98,
+   "averageViewPercentage": 57.92,
    "likes": 3,
    "comments": 1,
    "shares": 3,
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "200克10%糖水加100克水，會變5%嗎？#國中數學"
+  },
+  {
+   "video": "tR4YFiQzKRA",
+   "views": 1023,
+   "estimatedMinutesWatched": 202,
+   "averageViewDuration": 31,
+   "averageViewPercentage": 45.91,
+   "likes": 7,
+   "comments": 1,
+   "shares": 0,
+   "subscribersGained": 1,
+   "subscribersLost": 0,
+   "title": "1/(1×2)+…+1/(99×100)是98/99還是99/100？ #國中數學"
   },
   {
    "video": "-xbB7QJtiK0",
@@ -410,10 +475,10 @@
   },
   {
    "video": "6Z1Zhv94wJM",
-   "views": 1014,
+   "views": 1018,
    "estimatedMinutesWatched": 133,
    "averageViewDuration": 17,
-   "averageViewPercentage": 52.05,
+   "averageViewPercentage": 52.06000000000001,
    "likes": 4,
    "comments": 0,
    "shares": 1,
@@ -436,7 +501,7 @@
   },
   {
    "video": "445XsV_Niwc",
-   "views": 1009,
+   "views": 1011,
    "estimatedMinutesWatched": 71,
    "averageViewDuration": 15,
    "averageViewPercentage": 44.09,
@@ -446,6 +511,19 @@
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "長方形周長40、長比寬多4，寬是10嗎？#國中數學"
+  },
+  {
+   "video": "oZOFcwNwslU",
+   "views": 995,
+   "estimatedMinutesWatched": 138,
+   "averageViewDuration": 17,
+   "averageViewPercentage": 47.44,
+   "likes": 1,
+   "comments": 0,
+   "shares": 1,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "大人票100、小孩票60，10人付760，大人5位嗎？#國中數學"
   },
   {
    "video": "OsSpFw6bj9o",
@@ -459,32 +537,6 @@
    "subscribersGained": 4,
    "subscribersLost": 0,
    "title": "桌巾一秒抽走碗盤為什麼不倒？慣性 #國中理化"
-  },
-  {
-   "video": "oZOFcwNwslU",
-   "views": 993,
-   "estimatedMinutesWatched": 137,
-   "averageViewDuration": 17,
-   "averageViewPercentage": 47.57,
-   "likes": 1,
-   "comments": 0,
-   "shares": 1,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "大人票100、小孩票60，10人付760，大人5位嗎？#國中數學"
-  },
-  {
-   "video": "zvRcU499s1M",
-   "views": 986,
-   "estimatedMinutesWatched": 152,
-   "averageViewDuration": 26,
-   "averageViewPercentage": 53.37,
-   "likes": 5,
-   "comments": 1,
-   "shares": 0,
-   "subscribersGained": 1,
-   "subscribersLost": 0,
-   "title": "2025²−2024×2026是1還是−1？不用計算機 #國中數學"
   },
   {
    "video": "pbfFstiJlJg",
@@ -501,10 +553,10 @@
   },
   {
    "video": "FYJfmgpwHT0",
-   "views": 975,
+   "views": 976,
    "estimatedMinutesWatched": 148,
    "averageViewDuration": 15,
-   "averageViewPercentage": 63.28,
+   "averageViewPercentage": 63.32,
    "likes": 3,
    "comments": 0,
    "shares": 2,
@@ -527,10 +579,10 @@
   },
   {
    "video": "5Gjc3q8a1C8",
-   "views": 949,
-   "estimatedMinutesWatched": 122,
+   "views": 952,
+   "estimatedMinutesWatched": 123,
    "averageViewDuration": 20,
-   "averageViewPercentage": 60.64000000000001,
+   "averageViewPercentage": 60.56,
    "likes": 0,
    "comments": 0,
    "shares": 0,
@@ -540,7 +592,7 @@
   },
   {
    "video": "aPzctCVwqAI",
-   "views": 947,
+   "views": 948,
    "estimatedMinutesWatched": 116,
    "averageViewDuration": 14,
    "averageViewPercentage": 67.57,
@@ -566,14 +618,14 @@
   },
   {
    "video": "e4imIG9LvOA",
-   "views": 925,
-   "estimatedMinutesWatched": 117,
+   "views": 928,
+   "estimatedMinutesWatched": 118,
    "averageViewDuration": 20,
-   "averageViewPercentage": 48.78,
+   "averageViewPercentage": 48.66,
    "likes": 3,
    "comments": 0,
    "shares": 0,
-   "subscribersGained": 0,
+   "subscribersGained": 1,
    "subscribersLost": 0,
    "title": "3點40分，時針和分針夾120°還是130°？ #國中數學"
   },
@@ -589,19 +641,6 @@
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "0.00023 是 10 的負幾次方？一秒判斷法 #國中數學"
-  },
-  {
-   "video": "tR4YFiQzKRA",
-   "views": 916,
-   "estimatedMinutesWatched": 181,
-   "averageViewDuration": 31,
-   "averageViewPercentage": 45.72,
-   "likes": 4,
-   "comments": 1,
-   "shares": 0,
-   "subscribersGained": 1,
-   "subscribersLost": 0,
-   "title": "1/(1×2)+…+1/(99×100)是98/99還是99/100？ #國中數學"
   },
   {
    "video": "jYc7bKqTk3Y",
@@ -656,19 +695,6 @@
    "title": "(−2)³等於−6嗎？#國中數學"
   },
   {
-   "video": "L3dhy1pZ9A4",
-   "views": 844,
-   "estimatedMinutesWatched": 129,
-   "averageViewDuration": 23,
-   "averageViewPercentage": 50.44,
-   "likes": 5,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "五邊形的內角和，是540°還是900°？ #國中數學"
-  },
-  {
    "video": "SUhJjiySbqY",
    "views": 821,
    "estimatedMinutesWatched": 135,
@@ -721,30 +747,30 @@
    "title": "內心到三個頂點一樣遠？錯！ #國中數學"
   },
   {
-   "video": "VtA201GfAj8",
-   "views": 633,
-   "estimatedMinutesWatched": 164,
-   "averageViewDuration": 26,
-   "averageViewPercentage": 52.019999999999996,
-   "likes": 2,
-   "comments": 1,
-   "shares": 0,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "同時丟2枚硬幣，一正一反的機率是1/3還是1/2？ #國中數學"
-  },
-  {
    "video": "Ss6SK_S4lmQ",
-   "views": 568,
-   "estimatedMinutesWatched": 49,
+   "views": 572,
+   "estimatedMinutesWatched": 50,
    "averageViewDuration": 13,
-   "averageViewPercentage": 84.3,
+   "averageViewPercentage": 84.87,
    "likes": 2,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 2,
    "subscribersLost": 0,
    "title": "外心會跑到三角形外面嗎？ #國中數學"
+  },
+  {
+   "video": "QgYaLpHy698",
+   "views": 535,
+   "estimatedMinutesWatched": 103,
+   "averageViewDuration": 23,
+   "averageViewPercentage": 52.64,
+   "likes": 4,
+   "comments": 0,
+   "shares": 1,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "從第5頁讀到第20頁，共讀15頁還是16頁？ #國中數學"
   },
   {
    "video": "rrD2nQGKcgM",
@@ -761,7 +787,7 @@
   },
   {
    "video": "FxKE__Jm_Pc",
-   "views": 499,
+   "views": 500,
    "estimatedMinutesWatched": 621,
    "averageViewDuration": 144,
    "averageViewPercentage": 32.07,
@@ -787,10 +813,10 @@
   },
   {
    "video": "I0MxxguJ6QQ",
-   "views": 426,
+   "views": 427,
    "estimatedMinutesWatched": 38,
    "averageViewDuration": 15,
-   "averageViewPercentage": 83.66,
+   "averageViewPercentage": 83.75,
    "likes": 1,
    "comments": 0,
    "shares": 0,
@@ -799,24 +825,11 @@
    "title": "重心把中線切成幾比幾？一半的人寫反 #國中數學"
   },
   {
-   "video": "QgYaLpHy698",
-   "views": 426,
-   "estimatedMinutesWatched": 79,
-   "averageViewDuration": 22,
-   "averageViewPercentage": 50.83,
-   "likes": 3,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "從第5頁讀到第20頁，共讀15頁還是16頁？ #國中數學"
-  },
-  {
    "video": "cEYspbCjg3M",
-   "views": 407,
+   "views": 410,
    "estimatedMinutesWatched": 38,
    "averageViewDuration": 13,
-   "averageViewPercentage": 63.33,
+   "averageViewPercentage": 63.580000000000005,
    "likes": 1,
    "comments": 0,
    "shares": 0,
@@ -838,11 +851,24 @@
    "title": "水燒開，火開大會更熱嗎？#國中理化"
   },
   {
+   "video": "3vtrQbBgO5M",
+   "views": 337,
+   "estimatedMinutesWatched": 53,
+   "averageViewDuration": 21,
+   "averageViewPercentage": 42.56,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "12分和18分一班的車，幾分鐘後再同時發車？36還是216？ #國中數學"
+  },
+  {
    "video": "e91zQYQxcp8",
-   "views": 278,
-   "estimatedMinutesWatched": 24,
+   "views": 280,
+   "estimatedMinutesWatched": 25,
    "averageViewDuration": 18,
-   "averageViewPercentage": 102.22,
+   "averageViewPercentage": 103.38000000000001,
    "likes": 2,
    "comments": 0,
    "shares": 0,
@@ -852,10 +878,10 @@
   },
   {
    "video": "SDosp8WYARQ",
-   "views": 272,
-   "estimatedMinutesWatched": 15,
+   "views": 277,
+   "estimatedMinutesWatched": 16,
    "averageViewDuration": 11,
-   "averageViewPercentage": 43.32,
+   "averageViewPercentage": 43.44,
    "likes": 0,
    "comments": 0,
    "shares": 0,
@@ -865,7 +891,7 @@
   },
   {
    "video": "JwSRIC35zQ0",
-   "views": 270,
+   "views": 271,
    "estimatedMinutesWatched": 216,
    "averageViewDuration": 123,
    "averageViewPercentage": 28.249999999999996,
@@ -877,17 +903,17 @@
    "title": "補習有用嗎？58% 的人說有用，但研究結果不太一樣"
   },
   {
-   "video": "y5IXOPdQKU4",
-   "views": 229,
-   "estimatedMinutesWatched": 30,
-   "averageViewDuration": 20,
-   "averageViewPercentage": 83.93,
+   "video": "0qW6jBx3HW0",
+   "views": 250,
+   "estimatedMinutesWatched": 21,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 38.83,
    "likes": 2,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "國三數學｜平行線截比例線段 一次搞懂"
+   "title": "點(3,−2)到x軸的距離是3還是2？ #國中數學"
   },
   {
    "video": "BukPNh4wFho",
@@ -901,6 +927,19 @@
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "鐵塊切一半，密度會變嗎？#國中理化"
+  },
+  {
+   "video": "y5IXOPdQKU4",
+   "views": 220,
+   "estimatedMinutesWatched": 30,
+   "averageViewDuration": 21,
+   "averageViewPercentage": 84.1,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "國三數學｜平行線截比例線段 一次搞懂"
   },
   {
    "video": "cW3fm2Ht7Is",
@@ -917,10 +956,10 @@
   },
   {
    "video": "2v4UUJ0PjXU",
-   "views": 98,
-   "estimatedMinutesWatched": 10,
-   "averageViewDuration": 16,
-   "averageViewPercentage": 54.7,
+   "views": 86,
+   "estimatedMinutesWatched": 9,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 51.27,
    "likes": 2,
    "comments": 0,
    "shares": 1,
@@ -943,8 +982,8 @@
   },
   {
    "video": "T4qoguB93hw",
-   "views": 33,
-   "estimatedMinutesWatched": 10,
+   "views": 31,
+   "estimatedMinutesWatched": 9,
    "averageViewDuration": 30,
    "averageViewPercentage": 57.85,
    "likes": 0,
@@ -956,7 +995,7 @@
   },
   {
    "video": "kO4hJye9gU0",
-   "views": 33,
+   "views": 31,
    "estimatedMinutesWatched": 5,
    "averageViewDuration": 25,
    "averageViewPercentage": 74.22,
@@ -982,10 +1021,10 @@
   },
   {
    "video": "vTGAVidzfzY",
-   "views": 26,
+   "views": 27,
    "estimatedMinutesWatched": 2,
    "averageViewDuration": 12,
-   "averageViewPercentage": 62.029999999999994,
+   "averageViewPercentage": 62.94,
    "likes": 0,
    "comments": 0,
    "shares": 0,
@@ -1034,12 +1073,12 @@
   },
   {
    "video": "LRhLFqODutk",
-   "views": 1,
-   "estimatedMinutesWatched": 0,
-   "averageViewDuration": 57,
-   "averageViewPercentage": 6.619999999999999,
+   "views": 12,
+   "estimatedMinutesWatched": 8,
+   "averageViewDuration": 70,
+   "averageViewPercentage": 8.08,
    "likes": 0,
-   "comments": 0,
+   "comments": 1,
    "shares": 0,
    "subscribersGained": 0,
    "subscribersLost": 0,
@@ -1047,12 +1086,6 @@
   }
  ],
  "daily": [
-  {
-   "day": "2026-11-22",
-   "views": 37,
-   "estimatedMinutesWatched": 3,
-   "subscribersGained": 0
-  },
   {
    "day": "2026-11-23",
    "views": 5484,
@@ -1199,8 +1232,8 @@
   },
   {
    "day": "2026-12-17",
-   "views": 3208,
-   "estimatedMinutesWatched": 496,
+   "views": 3194,
+   "estimatedMinutesWatched": 495,
    "subscribersGained": 2
   },
   {
@@ -1208,6 +1241,12 @@
    "views": 4115,
    "estimatedMinutesWatched": 713,
    "subscribersGained": 3
+  },
+  {
+   "day": "2026-12-19",
+   "views": 2614,
+   "estimatedMinutesWatched": 545,
+   "subscribersGained": 2
   }
  ]
 }

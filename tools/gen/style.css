@@ -1,0 +1,41 @@
+/* 紅筆考卷・判決開場版。畫布 1080×1920；內容只放在 y=180～1500（上下是 IG/YT 介面會蓋住的地方）。 */
+:root{
+  --ink:#1d1d1f; --blue:#1f3f95; --red:#d8281b; --hl:#ffe14d; --green:#168a4a; --paper:#fbf8f0; --rule:#dfe6f1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--paper)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Noto Sans TC',sans-serif;color:var(--ink)}
+#paper{position:absolute;left:0;top:0}
+#rules{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 117px,var(--rule) 117px,var(--rule) 120px)}
+#margin{position:absolute;left:58px;top:0;width:3px;height:1920px;background:#f0b9b4}
+#tags{position:absolute;left:84px;top:186px;display:flex;gap:18px;align-items:center}
+.chip{font-weight:900;font-size:50px;line-height:1;padding:14px 22px 17px;border-radius:12px;letter-spacing:1px}
+.chip.series{background:var(--red);color:#fff;transform:rotate(-1.2deg)}
+.chip.grade{background:#fff;border:4px solid var(--ink);color:var(--ink)}
+#scenes{position:absolute;inset:0}
+.scene{position:absolute;inset:0}
+.abs{position:absolute}
+.hand{font-family:'LXGW WenKai TC','Noto Sans TC',serif;font-weight:700;white-space:nowrap;word-spacing:-0.12em}
+.blue{color:var(--blue)} .red{color:var(--red)} .ink{color:var(--ink)}
+.hl{background:linear-gradient(to bottom,transparent 52%,var(--hl) 52%,var(--hl) 94%,transparent 94%);padding:0 6px;margin:0 -2px}
+.redtxt{color:var(--red)}
+.headline{left:84px;top:302px;font-weight:900;font-size:78px;line-height:1.2;letter-spacing:1px;white-space:nowrap}
+.title{left:84px;top:300px;font-weight:900;font-size:76px;line-height:1.2;padding:6px 26px 12px;border-radius:14px;color:#fff}
+.title.blue{background:var(--blue);color:#fff} .title.red{background:var(--red);color:#fff} .title.ink{background:var(--ink);color:#fff}
+.card{background:#fff;border:4px solid var(--ink);border-radius:18px;box-shadow:10px 12px 0 rgba(29,29,31,.13)}
+.qlabel{font-weight:700;font-size:50px;color:#555}
+.katex{font-size:1em}
+.tex{white-space:nowrap;line-height:1}
+svg.ov{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible;pointer-events:none}
+svg.ov path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pen{position:absolute;width:150px;height:150px;left:0;top:0;transform-origin:0 0;pointer-events:none}
+#subwrap{position:absolute;left:0;top:1352px;width:1080px;height:128px;display:flex;justify-content:center;align-items:center}
+#sub{background:#19191c;color:#fff;font-weight:700;font-size:60px;line-height:1;padding:26px 38px 30px;border-radius:20px;white-space:nowrap;letter-spacing:1px;box-shadow:0 8px 0 rgba(0,0,0,.14)}
+#sub b{color:var(--hl);font-weight:900}
+.note{font-weight:700;font-size:64px;line-height:1;color:#4b5160;white-space:nowrap;background:#eceff4;border:3px solid #b9c0cc;border-radius:14px;padding:22px 24px 26px}
+.tick{position:absolute;width:5px;background:var(--ink)}
+.nlabel{font-weight:900;font-size:72px;white-space:nowrap;transform:translateX(-50%)}
+.bub{background:#fff;border:5px solid var(--red);border-radius:18px;padding:14px 26px 18px;font-size:84px;color:var(--red);white-space:nowrap;transform:translateX(-50%);box-shadow:8px 9px 0 rgba(216,40,27,.16)}
+.rulebox{left:70px;width:940px;text-align:center}
+.cta{left:0;width:1080px;text-align:center;font-weight:900;font-size:108px;line-height:1.32}
+.foot{left:0;width:1080px;text-align:center;font-weight:700;font-size:50px;color:#444}

@@ -14,9 +14,12 @@ def get(path, **p):
 
 METRICS = ["views", "reach", "likes", "comments", "shares", "saved", "total_interactions",
            "ig_reels_avg_watch_time", "ig_reels_video_view_total_time"]
+# 2025-12 起 API 提供：前 3 秒滑走率（估計值）、轉發數。另外單獨抓，抓不到就留空，不影響上面那一批。
+EXTRA = ["reels_skip_rate", "reposts"]
 media = get(f"{UID}/media", fields="id,caption,timestamp,media_product_type,permalink,like_count,comments_count", limit=50)
 if "error" in media: print("media list failed:", media["error"]); sys.exit(0)
 rows = []
+extra_ok = None   # None＝還沒試過；False＝第一支就兩個指標都抓不到，後面不再逐個試
 for m in media.get("data", []):
     row = {"id": m["id"], "time": m["timestamp"], "title": (m.get("caption") or "").split("\n")[0][:30],
            "like_count": m.get("like_count"), "comments_count": m.get("comments_count"), "permalink": m.get("permalink")}
@@ -29,6 +32,17 @@ for m in media.get("data", []):
             else: row[k] = one["data"][0]["values"][0]["value"] if one.get("data") else None
     else:
         for d in r.get("data", []): row[d["name"]] = d["values"][0]["value"]
+    e = get(f"{m['id']}/insights", metric=",".join(EXTRA))
+    if "error" in e and extra_ok is not False:   # 合併請求失敗才逐個試；兩個都不支援就整批跳過，省呼叫次數
+        e = {"data": []}
+        for k in EXTRA:
+            one = get(f"{m['id']}/insights", metric=k)
+            if "error" not in one: e["data"] += one.get("data", [])
+            else: row.setdefault("errors", {})[k] = one["error"][:200]
+        if extra_ok is None: extra_ok = bool(e["data"])
+    for d in (e.get("data") or []):
+        row[d["name"]] = (d.get("values") or [{}])[0].get("value") if d.get("values") else (d.get("total_value") or {}).get("value")
+        extra_ok = True
     rows.append(row)
 acct = get(f"{UID}", fields="followers_count,follows_count,media_count")
 out = {"fetched_at": datetime.datetime.utcnow().isoformat() + "Z", "account": acct, "media": rows}
@@ -42,12 +56,19 @@ for x in rows:
 import csv
 hist = os.path.join(HERE, "insights_history.csv")
 new = not os.path.exists(hist)
+HDR = ["fetched_at", "followers", "media_id", "posted_at", "title", "views", "reach", "likes", "comments", "shares", "saved", "avg_watch_ms",
+       "skip_rate", "reposts"]
+if not new:   # 舊檔只有 12 欄：把第一行換成 14 欄的表頭，舊資料列不動（新兩欄讀出來是空的）
+    with open(hist, encoding="utf-8", newline="") as f: head, _, rest = f.read().partition("\n")
+    if "skip_rate" not in head:
+        with open(hist, "w", encoding="utf-8", newline="") as f: f.write(",".join(HDR) + "\r\n" + rest)
 with open(hist, "a", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
-    if new: w.writerow(["fetched_at", "followers", "media_id", "posted_at", "title", "views", "reach", "likes", "comments", "shares", "saved", "avg_watch_ms"])
+    if new: w.writerow(HDR)
     for x in rows:
         w.writerow([out["fetched_at"], (acct or {}).get("followers_count"), x["id"], x["time"], x["title"], x.get("views"), x.get("reach"), x.get("likes"),
-                    x.get("comments"), x.get("shares"), x.get("saved"), x.get("ig_reels_avg_watch_time")])
+                    x.get("comments"), x.get("shares"), x.get("saved"), x.get("ig_reels_avg_watch_time"),
+                    x.get("reels_skip_rate"), x.get("reposts")])
 print("history rows appended:", len(rows))
 
 # ---- 帳號層級：前一天（台灣時間）的個人檔案連結點擊等，寫到 acct_history.csv ----

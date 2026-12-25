@@ -1,0 +1,5 @@
+node_modules
+out/
+models/
+__pycache__/
+out_*.tts.log

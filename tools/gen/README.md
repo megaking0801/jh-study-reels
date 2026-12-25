@@ -31,29 +31,29 @@
 - **已知缺點**：聽起來是大陸口音、語調偏平、像機器唸稿。這是這支樣片最弱的地方，正式發片建議換掉。
 - 響度已調到 −14.2 LUFS、最大峰值 −1.7 dBTP。沒有加音效，也沒有背景音樂。
 
-### 之後要換成 ElevenLabs（或任何別的配音）怎麼做
+### 正式配音（ElevenLabs，12/25 起的做法）
 
-動畫的時間是「從每一句音檔的實際長度」算出來的，所以換配音不用改動畫，只要換音檔再重跑：
+聲音 Tiffy（`1AKkSX7KMPHIWuz76m0n`）、模型 `eleven_v4`，用 ElevenLabs 連接器在雲端產生，不用金鑰。一支約 110 點。
 
-1. 打開 `specs/sq16.json`，裡面 `narration` 有 14 句旁白（代號 L1、L2、…、L13，還有一句 L7b），每句的 `text` 就是要唸的字。
-2. 在 ElevenLabs 把這 14 句**一句一個檔**唸出來，存成 wav，檔名用代號：`L1.wav`、`L2.wav`、…、`L7b.wav`、…、`L13.wav`。
-3. 把這些檔案放進 `out/sq16/audio/`，蓋掉原本的。
-4. 執行 `./make.sh specs/sq16.json --reuse`。程式會：沿用你放的音檔 → 用語音辨識再聽一次核對數字 → 重新算時間 → 重新調響度 → 重新出片。
-5. 看終端機最後一行「ASR 不符句數」。不是 0 的話，上面會用 `XX` 標出哪一句的數字唸錯，重唸那一句就好。
+1. 把 `narration` 每句的 `tts` 依序貼成一整段（句子之間空一行），產生 **1 份**（`generations_count` 預設是 2，會扣兩份）。
+2. 下載 mp3：用執行結果裡的 `fallback_download_url`（storage.googleapis.com），另一個網址在雲端會被擋。
+3. `python3 split_voice.py specs/<id>.json 整支.mp3`：切成一句一個檔並加速 1.2 倍。
+4. `python3 tts.py specs/<id>.json --reuse`：逐句語音辨識回聽、算時間、調響度。有 `XX` 就看是真的念錯，還是辨識把數字黏在一起。
+5. `./batch.sh full <id>` 出 IG、YouTube 兩版，再跑 `python3 check_video.py out/<id>/*.mp4`。
 
-ElevenLabs 是付費服務，這次沒有申請、沒有花任何錢；要不要用、選哪個方案，等你看過價格再決定。我沒有實際接過它的 API，所以這裡只提供「手動放音檔」這條一定能用的路。
+配音稿的英文字母用大寫；連續字母中間留空白（`角 B I C`），不然會念糊。`split_voice.py` 需要 `pip install opencc-python-reimplemented`。
 
 ## 怎麼做下一支（一題一個設定檔，一條指令出片）
 
 ```
 cd tools/gen
-./make.sh specs/sq16.json
+./make.sh specs/107_sq16.json
 ```
 
-- 做新題目：複製 `specs/sq16.json` 改名，改裡面的旁白和場景，再跑同一條指令。成片會在 `out/<代號>/<代號>.mp4`。
+- 做新題目：複製 `specs/107_sq16.json` 改名，改裡面的旁白和場景，再跑同一條指令。成片會在 `out/<代號>/<代號>.mp4`。
 - 這支片實測：配音合成加核對約 1 分鐘，1,283 格畫面截圖約 26 秒，加上壓成影片合計約 45 秒。整支從零到成片不到 2 分鐘。
-- 只想先看版面、不想等全片：`node render.js specs/sq16.json --sheet`，會出一張總覽圖 `out/sq16/sheet.jpg`。
-- 只改了某一段：`node render.js specs/sq16.json --from 18 --to 24` 只重畫第 18～24 秒的畫面。
+- 只想先看版面、不想等全片：`node render.js specs/107_sq16.json --sheet`，會出一張總覽圖 `out/107_sq16/sheet.jpg`。
+- 只改了某一段：`node render.js specs/107_sq16.json --from 18 --to 24` 只重畫第 18～24 秒的畫面。
 
 ### 設定檔（spec）裡有什麼
 

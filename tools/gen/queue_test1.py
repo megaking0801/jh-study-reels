@@ -43,9 +43,9 @@ V = [
 def item(v):
     i, d, t, title, ask, ans, share, tags, yt, yt_tags = v
     return {'date': d, 'time': t, 'title': title, 'video_url': f'https://megaking0801.github.io/jh-study-reels/videos/{i}.mp4',
-            'caption': f'{AD_IG}\n\n{ask}\n\n先別往下滑👇 留言你選 A 還是 B\n\n.\n.\n.\n解答：{ans}\n\n{share}\n追蹤我，每天一題陷阱題 📚\n\n{tags}',
+            'caption': f'{AD_IG}\n\n{ask}\n\n先別往下滑👇 留言你的答案\n\n.\n.\n.\n解答：{ans}\n\n{share}\n追蹤我，每天一題陷阱題 📚\n\n{tags}',
             'status': 'pending', 'video_file': f'videos/{i}_yt.mp4', 'yt_status': 'pending', 'yt_title': yt,
-            'yt_description': f'{ask}\n\n先在留言寫你選 A 還是 B。\n\n解答：{ans}\n\n訂閱頻道，每天一題陷阱題。\n\n{tags}\n\n{AD_YT}', 'yt_tags': yt_tags}
+            'yt_description': f'{ask}\n\n先在留言寫下你的答案。\n\n解答：{ans}\n\n訂閱頻道，每天一題陷阱題。\n\n{tags}\n\n{AD_YT}', 'yt_tags': yt_tags}
 def main():
     p = os.path.join(ROOT, 'queue.json'); raw = open(p, encoding='utf8').read(); q = json.loads(raw); have = {x['video_url'] for x in q}
     new = [item(v) for v in V]; slots = {(x['date'], x.get('time', '18:00')) for x in q}

@@ -79,7 +79,7 @@ const COL={ink:'#1d1d1f',blue:'#1f3f95',red:'#d8281b',green:'#168a4a',gray:'#8a8
 function drawPrims(S,list,t0){const R=rng(31+list.length);const base=svgOv(S);const penR=penEl(S,'#d8281b');
   const unit=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;return [dx/L,dy/L]};
   list.forEach(q=>{const col=COL[q.color]||q.color||COL.ink,w=q.w||8;const tin=(q.at===undefined||q.at===null)?null:at(q.at);
-    const sv=tin===null?base:svgOv(S);let paths=null,node=null,anim=q.anim;
+    const sv=tin===null?base:svgOv(S);if(q.fill&&tin!==null)sv.style.mixBlendMode='multiply';let paths=null,node=null,anim=q.anim;
     const P=(d,c,ww)=>{const pa=path(sv,d,c||col,ww||w);if(q.fill)pa.style.fill=COL[q.fill]||q.fill;if(q.opacity)pa.style.opacity=q.opacity;return pa};
     if(q.k==='line'){paths=[P(q.rough?roughLine(R,q.p[0],q.p[1],q.p[2],q.p[3],q.bow||0):`M ${q.p[0]} ${q.p[1]} L ${q.p[2]} ${q.p[3]}`)]}
     else if(q.k==='circle'){const [cx,cy]=q.c,r=q.r;paths=[P(`M ${cx-r} ${cy} A ${r} ${r} 0 1 1 ${cx+r} ${cy} A ${r} ${r} 0 1 1 ${cx-r} ${cy}`)]}

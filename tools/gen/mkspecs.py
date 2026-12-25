@@ -186,7 +186,7 @@ SPECS.append(spec("111_cs", "國二｜第三次段考", "sympy: solve(x**2+8*x-9
     N("L12", "口訣：配方補多少，兩邊都要補。", "口訣：配方補多少，[[兩邊都要補]]", gap=0.75),
     N("L13", "段考計算題常考，先收藏，考前再看一次！", "段考常考，[[先收藏]]，考前再看一次！", gap=0.6),
 ], [
-    {"type": "verdict", "from": "L1", "headline": "配方只配[[一邊]]？", "label": "配方法", "question": "x^{2}+8x=9", "answer": "(x＋4)<sup>2</sup> = 9", "aSize": 150,
+    {"type": "verdict", "from": "L1", "headline": "配方只配[[一邊]]？", "label": "配方法", "question": "x^{2}+8x=9", "answer": "(x＋4)<sup>2</sup> = 9", "aSize": 132,
      "xAt": 0.3, "emphAt": ["L2", 0.6], "hint": {"text": HINT, "at": ["L3", 0.5]}},
     {"type": "work", "from": "L4", "title": "很多人這樣配", "tone": "blue", "handSize": 108, "markSize": 124, "markLeft": 380, "lines": [
         {"parts": [{"tex": "x^{2}+8x=9"}]},
@@ -311,7 +311,7 @@ SPECS.append(spec("114_tangent", "國三｜圓與切線", "PT = sqrt(13**2-5**2)
     N("L12", "口訣：看到切線，連圓心和切點。", "口訣：看到切線，[[連圓心和切點]]", gap=0.75),
     N("L13", "段考常考，先收藏，考前再看一次！", "段考常考，[[先收藏]]，考前再看一次！", gap=0.6),
 ], [
-    {"type": "verdict", "from": "L1", "headline": "切線段長是 [[8]]？", "label": "單位：公分", "cardH": 500, "fig": tan_base(GV), "answer": "13 − 5 = 8", "aSize": 124,
+    {"type": "verdict", "from": "L1", "headline": "切線段長是 [[8]]？", "label": "單位：公分", "cardH": 500, "fig": tan_base(GV), "answer": "8 公分", "aSize": 150,
      "xAt": 0.3, "emphAt": ["L2", 0.45], "hint": {"text": HINT, "at": ["L3b", 0.45]}},
     {"type": "figure", "from": "L4", "title": "8 是哪一段？", "prims": tan_base(G) + [
         L("label", hand="13 − 5 = 8", p=[540, 1030], size=120, at=["L4", 0.35]),
@@ -367,7 +367,7 @@ SPECS.append(spec("115_incenter", "國三｜第三次段考", "座標斷言：�
     N("L12", "口訣：看到內心，先畫角平分線。", "口訣：看到內心，[[先畫角平分線]]", gap=0.75),
     N("L13", "傳給那個分不清內心外心的同學！", "傳給那個分不清[[內心外心]]的同學！", gap=0.6),
 ], [
-    {"type": "verdict", "from": "L1", "headline": "∠BIC 是 [[80°]]？", "label": "三角形的內心", "cardH": 500, "fig": inc_base(*TV), "answer": "40° × 2 = 80°", "aSize": 124,
+    {"type": "verdict", "from": "L1", "headline": "∠BIC 是 [[80°]]？", "label": "三角形的內心", "cardH": 500, "fig": inc_base(*TV), "answer": "80°", "aSize": 160, "penalty": "−2", "penaltyAt": ["L2", 0.7],
      "xAt": 0.3, "emphAt": ["L2", 0.5], "hint": {"text": HINT, "at": ["L3b", 0.45]}},
     {"type": "work", "from": "L4", "title": "很多人這樣記", "tone": "blue", "handSize": 104, "markSize": 124, "markLeft": 380, "lines": [
         {"parts": [{"hand": "∠BIC = 2 × ∠A", "at": ["L4", 0.2]}]},
@@ -411,7 +411,7 @@ SPECS.append(spec("116_iso", "國二｜畢氏定理", "高 = sqrt(5**2-3**2) = 4
     N("L11", "口訣：不垂直底邊，就不是高。", "口訣：不垂直底邊，[[就不是高]]", gap=0.75),
     N("L12", "傳給那個看到數字就直接乘的同學！", "傳給那個看到數字[[就直接乘]]的同學！", gap=0.6),
 ], [
-    {"type": "verdict", "from": "L1", "headline": "面積是 [[15]]？", "label": "等腰三角形", "cardH": 500, "fig": iso_base(VA, VB, VC), "answer": "6 × 5 ÷ 2 = 15", "aSize": 104,
+    {"type": "verdict", "from": "L1", "headline": "面積是 [[15]]？", "label": "等腰三角形", "cardH": 500, "fig": iso_base(VA, VB, VC), "answer": "15", "aSize": 160, "penalty": "−2", "penaltyAt": ["L2", 0.7],
      "xAt": 0.3, "emphAt": ["L2", 0.45], "hint": {"text": HINT, "at": ["L3b", 0.45]}},
     {"type": "figure", "from": "L4", "title": "5 是高嗎？", "prims": iso_base(IA, IB, IC) + [
         L("label", hand="6 × 5 ÷ 2 = 15", p=[540, 1085], size=112, at=["L4", 0.4]),

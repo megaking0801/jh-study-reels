@@ -174,8 +174,13 @@
      "size": 64
     }
    ],
-   "answer": "6 × 5 ÷ 2 = 15",
-   "aSize": 104,
+   "answer": "15",
+   "aSize": 160,
+   "penalty": "−2",
+   "penaltyAt": [
+    "L2",
+    0.7
+   ],
    "xAt": 0.3,
    "emphAt": [
     "L2",

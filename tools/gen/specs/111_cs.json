@@ -138,7 +138,7 @@
    "label": "配方法",
    "question": "x^{2}+8x=9",
    "answer": "(x＋4)<sup>2</sup> = 9",
-   "aSize": 150,
+   "aSize": 132,
    "xAt": 0.3,
    "emphAt": [
     "L2",

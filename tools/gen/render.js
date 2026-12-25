@@ -55,7 +55,7 @@ async function shot(page, t, file) { await page.evaluate(tt => window.renderAt(t
   for (let f = 0; f < nFrames; f++) if (!fs.existsSync(path.join(framesDir, pad(f) + '.jpg'))) { console.error('缺格', f, '（先不帶 --from/--to 跑一次整支）'); process.exit(1); }
   const mp4 = path.join(out, spec.id + SUF + '.mp4');
   const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(framesDir, '%05d.jpg'), '-i', path.join(out, 'voice.wav'),
-    '-frames:v', String(nFrames), '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
+    '-frames:v', String(nFrames), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
     '-c:a', 'aac', '-b:a', '192k', '-af', 'apad', '-t', (nFrames / FPS).toFixed(3), '-movflags', '+faststart', mp4], { stdio: 'inherit' });
   if (r.status !== 0) process.exit(1);
   console.log('done', mp4, (nFrames / FPS).toFixed(2) + 's');

@@ -262,8 +262,13 @@
      "color": "red"
     }
    ],
-   "answer": "40° × 2 = 80°",
-   "aSize": 124,
+   "answer": "80°",
+   "aSize": 160,
+   "penalty": "−2",
+   "penaltyAt": [
+    "L2",
+    0.7
+   ],
    "xAt": 0.3,
    "emphAt": [
     "L2",

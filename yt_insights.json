@@ -1,16 +1,16 @@
 {
- "fetched_at": "2026-12-24T21:18:54+00:00",
+ "fetched_at": "2026-12-25T21:19:14+00:00",
  "range": [
-  "2026-11-26",
-  "2026-12-24"
+  "2026-11-27",
+  "2026-12-25"
  ],
  "videos": [
   {
    "video": "utjY79ZDYKw",
-   "views": 1305,
+   "views": 1306,
    "estimatedMinutesWatched": 403,
    "averageViewDuration": 44,
-   "averageViewPercentage": 177.55,
+   "averageViewPercentage": 177.26,
    "likes": 17,
    "comments": 0,
    "shares": 3,
@@ -46,29 +46,16 @@
   },
   {
    "video": "iCzu_z1C2L8",
-   "views": 1161,
+   "views": 1162,
    "estimatedMinutesWatched": 175,
    "averageViewDuration": 16,
-   "averageViewPercentage": 59.68,
+   "averageViewPercentage": 59.58,
    "likes": 4,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 1,
    "subscribersLost": 0,
    "title": "追趕題速度要相加嗎？#國中數學"
-  },
-  {
-   "video": "EzBAkLNzRzU",
-   "views": 1119,
-   "estimatedMinutesWatched": 189,
-   "averageViewDuration": 19,
-   "averageViewPercentage": 82.68,
-   "likes": 10,
-   "comments": 0,
-   "shares": 5,
-   "subscribersGained": 1,
-   "subscribersLost": 0,
-   "title": "國三數學｜圓內接四邊形對角互補（180°）"
   },
   {
    "video": "UZIXrQsbl_A",
@@ -85,16 +72,29 @@
   },
   {
    "video": "_qLQ7nyJNFQ",
-   "views": 1093,
+   "views": 1096,
    "estimatedMinutesWatched": 108,
    "averageViewDuration": 10,
-   "averageViewPercentage": 38.96,
+   "averageViewPercentage": 39.03,
    "likes": 3,
    "comments": 1,
    "shares": 0,
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "解答只寫B？你選的C錯在哪，一步一步告訴你｜全對學習"
+  },
+  {
+   "video": "9Ru41bkvBSE",
+   "views": 1084,
+   "estimatedMinutesWatched": 266,
+   "averageViewDuration": 28,
+   "averageViewPercentage": 66.11,
+   "likes": 6,
+   "comments": 1,
+   "shares": 1,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "5÷0等於0還是不能算？ #國中數學"
   },
   {
    "video": "4J30GsLgcYc",
@@ -108,19 +108,6 @@
    "subscribersGained": 2,
    "subscribersLost": 0,
    "title": "甲8天、乙24天，一起做16天嗎？#國中數學"
-  },
-  {
-   "video": "9Ru41bkvBSE",
-   "views": 1083,
-   "estimatedMinutesWatched": 266,
-   "averageViewDuration": 28,
-   "averageViewPercentage": 66.2,
-   "likes": 6,
-   "comments": 1,
-   "shares": 1,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "5÷0等於0還是不能算？ #國中數學"
   },
   {
    "video": "lrWxc_OWsns",
@@ -162,21 +149,8 @@
    "title": "速度一樣，哥哥追得上弟弟嗎？#國中數學"
   },
   {
-   "video": "3vhQNlB7HLg",
-   "views": 1053,
-   "estimatedMinutesWatched": 157,
-   "averageViewDuration": 17,
-   "averageViewPercentage": 73.96,
-   "likes": 7,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 3,
-   "subscribersLost": 0,
-   "title": "國三數學｜扇形周長別忘了加兩條半徑"
-  },
-  {
    "video": "tR4YFiQzKRA",
-   "views": 1051,
+   "views": 1050,
    "estimatedMinutesWatched": 207,
    "averageViewDuration": 31,
    "averageViewPercentage": 45.55,
@@ -228,7 +202,7 @@
   },
   {
    "video": "B_vjU5XCLZ4",
-   "views": 1041,
+   "views": 1042,
    "estimatedMinutesWatched": 131,
    "averageViewDuration": 13,
    "averageViewPercentage": 60.53000000000001,
@@ -266,6 +240,19 @@
    "title": "分糖果，有12位學生嗎？#國中數學"
   },
   {
+   "video": "wxrHndRh7WI",
+   "views": 1038,
+   "estimatedMinutesWatched": 116,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 58.11999999999999,
+   "likes": 5,
+   "comments": 2,
+   "shares": 3,
+   "subscribersGained": 1,
+   "subscribersLost": 0,
+   "title": "(x+3)²等於x²+9嗎？#國中數學"
+  },
+  {
    "video": "DgMxra4yFHI",
    "views": 1037,
    "estimatedMinutesWatched": 123,
@@ -279,17 +266,17 @@
    "title": "舉一個例子成立就算證明嗎？ #國中數學"
   },
   {
-   "video": "wxrHndRh7WI",
-   "views": 1037,
-   "estimatedMinutesWatched": 116,
-   "averageViewDuration": 15,
-   "averageViewPercentage": 58.11999999999999,
-   "likes": 5,
-   "comments": 2,
-   "shares": 3,
-   "subscribersGained": 1,
+   "video": "L3dhy1pZ9A4",
+   "views": 1034,
+   "estimatedMinutesWatched": 169,
+   "averageViewDuration": 23,
+   "averageViewPercentage": 51.62,
+   "likes": 6,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "(x+3)²等於x²+9嗎？#國中數學"
+   "title": "五邊形的內角和，是540°還是900°？ #國中數學"
   },
   {
    "video": "zvRcU499s1M",
@@ -303,19 +290,6 @@
    "subscribersGained": 1,
    "subscribersLost": 0,
    "title": "2025²−2024×2026是1還是−1？不用計算機 #國中數學"
-  },
-  {
-   "video": "L3dhy1pZ9A4",
-   "views": 1032,
-   "estimatedMinutesWatched": 169,
-   "averageViewDuration": 23,
-   "averageViewPercentage": 51.65,
-   "likes": 6,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "五邊形的內角和，是540°還是900°？ #國中數學"
   },
   {
    "video": "6Z1Zhv94wJM",
@@ -371,10 +345,10 @@
   },
   {
    "video": "GSpYme4g9Ew",
-   "views": 1020,
+   "views": 1019,
    "estimatedMinutesWatched": 164,
    "averageViewDuration": 25,
-   "averageViewPercentage": 55.8,
+   "averageViewPercentage": 55.83,
    "likes": 4,
    "comments": 1,
    "shares": 0,
@@ -394,19 +368,6 @@
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "長方形周長40、長比寬多4，寬是10嗎？#國中數學"
-  },
-  {
-   "video": "KWQk1gpWNBo",
-   "views": 1012,
-   "estimatedMinutesWatched": 147,
-   "averageViewDuration": 20,
-   "averageViewPercentage": 82.67,
-   "likes": 5,
-   "comments": 1,
-   "shares": 2,
-   "subscribersGained": 1,
-   "subscribersLost": 0,
-   "title": "先漲10%再跌10%，會回到原價嗎？#國中數學"
   },
   {
    "video": "oZOFcwNwslU",
@@ -501,10 +462,10 @@
   },
   {
    "video": "NmPIpGTFR-0",
-   "views": 926,
+   "views": 927,
    "estimatedMinutesWatched": 103,
    "averageViewDuration": 14,
-   "averageViewPercentage": 63.88,
+   "averageViewPercentage": 63.78,
    "likes": 6,
    "comments": 0,
    "shares": 3,
@@ -539,19 +500,6 @@
    "title": "5x+3等於8x嗎？#國中數學"
   },
   {
-   "video": "_iPPyIIoXtI",
-   "views": 901,
-   "estimatedMinutesWatched": 108,
-   "averageViewDuration": 14,
-   "averageViewPercentage": 70.1,
-   "likes": 5,
-   "comments": 0,
-   "shares": 1,
-   "subscribersGained": 1,
-   "subscribersLost": 0,
-   "title": "−a 一定是負數嗎？不一定！ #國中數學"
-  },
-  {
    "video": "wiv1hrZpJpg",
    "views": 864,
    "estimatedMinutesWatched": 100,
@@ -563,6 +511,32 @@
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "(−2)³等於−6嗎？#國中數學"
+  },
+  {
+   "video": "_iPPyIIoXtI",
+   "views": 843,
+   "estimatedMinutesWatched": 101,
+   "averageViewDuration": 13,
+   "averageViewPercentage": 68.84,
+   "likes": 4,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 1,
+   "subscribersLost": 0,
+   "title": "−a 一定是負數嗎？不一定！ #國中數學"
+  },
+  {
+   "video": "3E5EulaK7rU",
+   "views": 837,
+   "estimatedMinutesWatched": 133,
+   "averageViewDuration": 27,
+   "averageViewPercentage": 47.62,
+   "likes": 7,
+   "comments": 1,
+   "shares": 3,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "三角形外角115°、內角45°，另一個是20°還是70°？ #國中數學"
   },
   {
    "video": "SUhJjiySbqY",
@@ -578,24 +552,11 @@
    "title": "3(x+1) 等於 3x+1 嗎？分配律別漏項 #國中數學"
   },
   {
-   "video": "U65d-PCWjIc",
-   "views": 725,
-   "estimatedMinutesWatched": 113,
-   "averageViewDuration": 19,
-   "averageViewPercentage": 79.49,
-   "likes": 6,
-   "comments": 0,
-   "shares": 2,
-   "subscribersGained": 1,
-   "subscribersLost": 0,
-   "title": "國二數學｜兩邊都有 x 別直接約掉（會漏一個解）"
-  },
-  {
    "video": "cd5PjNmeqTA",
-   "views": 678,
-   "estimatedMinutesWatched": 150,
+   "views": 677,
+   "estimatedMinutesWatched": 149,
    "averageViewDuration": 23,
-   "averageViewPercentage": 60.19,
+   "averageViewPercentage": 60.17,
    "likes": 3,
    "comments": 0,
    "shares": 0,
@@ -605,10 +566,10 @@
   },
   {
    "video": "FImFx-bbVcI",
-   "views": 669,
+   "views": 670,
    "estimatedMinutesWatched": 75,
    "averageViewDuration": 19,
-   "averageViewPercentage": 100.87000000000002,
+   "averageViewPercentage": 100.76,
    "likes": 2,
    "comments": 0,
    "shares": 1,
@@ -643,6 +604,19 @@
    "title": "內心到三個頂點一樣遠？錯！ #國中數學"
   },
   {
+   "video": "4qwobmi1ALE",
+   "views": 640,
+   "estimatedMinutesWatched": 86,
+   "averageViewDuration": 18,
+   "averageViewPercentage": 37.45,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "(2³)²是2⁶還是2⁵？ #國中數學"
+  },
+  {
    "video": "Ss6SK_S4lmQ",
    "views": 582,
    "estimatedMinutesWatched": 51,
@@ -657,7 +631,7 @@
   },
   {
    "video": "0qW6jBx3HW0",
-   "views": 581,
+   "views": 580,
    "estimatedMinutesWatched": 108,
    "averageViewDuration": 30,
    "averageViewPercentage": 74.62,
@@ -669,17 +643,17 @@
    "title": "點(3,−2)到x軸的距離是3還是2？ #國中數學"
   },
   {
-   "video": "4qwobmi1ALE",
-   "views": 580,
-   "estimatedMinutesWatched": 72,
-   "averageViewDuration": 17,
-   "averageViewPercentage": 35.74,
-   "likes": 1,
-   "comments": 0,
-   "shares": 0,
+   "video": "21FchSgRkg4",
+   "views": 559,
+   "estimatedMinutesWatched": 84,
+   "averageViewDuration": 19,
+   "averageViewPercentage": 45.28,
+   "likes": 2,
+   "comments": 1,
+   "shares": 1,
    "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "(2³)²是2⁶還是2⁵？ #國中數學"
+   "title": "骰子點數大於4的機率是½還是⅓？ #國中數學"
   },
   {
    "video": "QgYaLpHy698",
@@ -695,21 +669,34 @@
    "title": "從第5頁讀到第20頁，共讀15頁還是16頁？ #國中數學"
   },
   {
-   "video": "21FchSgRkg4",
-   "views": 544,
-   "estimatedMinutesWatched": 80,
-   "averageViewDuration": 19,
-   "averageViewPercentage": 45.39,
-   "likes": 2,
+   "video": "UtYdTWQDi3Y",
+   "views": 543,
+   "estimatedMinutesWatched": 98,
+   "averageViewDuration": 22,
+   "averageViewPercentage": 43.15,
+   "likes": 1,
    "comments": 1,
    "shares": 1,
    "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "骰子點數大於4的機率是½還是⅓？ #國中數學"
+   "title": "32×10⁴是不是科學記號？ #國中數學"
+  },
+  {
+   "video": "ymZjM0Yzyy0",
+   "views": 535,
+   "estimatedMinutesWatched": 99,
+   "averageViewDuration": 21,
+   "averageViewPercentage": 49.42,
+   "likes": 1,
+   "comments": 0,
+   "shares": 1,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "6÷½是3還是12？ #國中數學"
   },
   {
    "video": "naknAWg0xZc",
-   "views": 531,
+   "views": 529,
    "estimatedMinutesWatched": 27,
    "averageViewDuration": 9,
    "averageViewPercentage": 42.38,
@@ -719,19 +706,6 @@
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "想練數學又不想註冊？每日5題免註冊｜全對學習"
-  },
-  {
-   "video": "ymZjM0Yzyy0",
-   "views": 528,
-   "estimatedMinutesWatched": 98,
-   "averageViewDuration": 21,
-   "averageViewPercentage": 49.46,
-   "likes": 1,
-   "comments": 0,
-   "shares": 1,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "6÷½是3還是12？ #國中數學"
   },
   {
    "video": "rrD2nQGKcgM",
@@ -747,34 +721,8 @@
    "title": "2a=3b，a:b 是 2:3？剛好相反 #國中數學"
   },
   {
-   "video": "UtYdTWQDi3Y",
-   "views": 494,
-   "estimatedMinutesWatched": 88,
-   "averageViewDuration": 22,
-   "averageViewPercentage": 43.33,
-   "likes": 1,
-   "comments": 1,
-   "shares": 1,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "32×10⁴是不是科學記號？ #國中數學"
-  },
-  {
-   "video": "VMbWGAjNrko",
-   "views": 480,
-   "estimatedMinutesWatched": 237,
-   "averageViewDuration": 59,
-   "averageViewPercentage": 205.57,
-   "likes": 4,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 1,
-   "subscribersLost": 0,
-   "title": "國二數學｜√2+√3 等於 √5？按計算機打臉"
-  },
-  {
    "video": "unPw3kQEA3s",
-   "views": 473,
+   "views": 466,
    "estimatedMinutesWatched": 65,
    "averageViewDuration": 16,
    "averageViewPercentage": 42.13,
@@ -800,10 +748,10 @@
   },
   {
    "video": "I0MxxguJ6QQ",
-   "views": 431,
+   "views": 434,
    "estimatedMinutesWatched": 39,
    "averageViewDuration": 15,
-   "averageViewPercentage": 83.91,
+   "averageViewPercentage": 83.56,
    "likes": 1,
    "comments": 0,
    "shares": 0,
@@ -813,10 +761,10 @@
   },
   {
    "video": "cEYspbCjg3M",
-   "views": 414,
+   "views": 417,
    "estimatedMinutesWatched": 39,
    "averageViewDuration": 14,
-   "averageViewPercentage": 63.65,
+   "averageViewPercentage": 63.79,
    "likes": 1,
    "comments": 0,
    "shares": 0,
@@ -839,16 +787,29 @@
   },
   {
    "video": "3vtrQbBgO5M",
-   "views": 395,
+   "views": 396,
    "estimatedMinutesWatched": 69,
    "averageViewDuration": 23,
-   "averageViewPercentage": 45.63,
+   "averageViewPercentage": 45.51,
    "likes": 2,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "12分和18分一班的車，幾分鐘後再同時發車？36還是216？ #國中數學"
+  },
+  {
+   "video": "3vhQNlB7HLg",
+   "views": 345,
+   "estimatedMinutesWatched": 46,
+   "averageViewDuration": 14,
+   "averageViewPercentage": 62.33,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 1,
+   "subscribersLost": 0,
+   "title": "國三數學｜扇形周長別忘了加兩條半徑"
   },
   {
    "video": "SDosp8WYARQ",
@@ -864,6 +825,19 @@
    "title": "訂正完又錯一樣的？錯的題一鍵再練｜全對學習"
   },
   {
+   "video": "u5c6OSt5hXE",
+   "views": 284,
+   "estimatedMinutesWatched": 14,
+   "averageViewDuration": 8,
+   "averageViewPercentage": 42.23,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "又錯了？原來錯在這一步｜全對學習 國中數學每日5題"
+  },
+  {
    "video": "e91zQYQxcp8",
    "views": 283,
    "estimatedMinutesWatched": 25,
@@ -877,50 +851,37 @@
    "title": "外心是什麼？到三個頂點一樣遠 #國中數學"
   },
   {
-   "video": "FxKE__Jm_Pc",
-   "views": 275,
-   "estimatedMinutesWatched": 298,
-   "averageViewDuration": 172,
-   "averageViewPercentage": 38.27,
-   "likes": 2,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 2,
-   "subscribersLost": 0,
-   "title": "讀高職就沒前途？用教育部數字拆穿 3 個迷思｜高中高職五專怎麼選（2027 入學）"
-  },
-  {
    "video": "JwSRIC35zQ0",
-   "views": 274,
-   "estimatedMinutesWatched": 217,
-   "averageViewDuration": 123,
-   "averageViewPercentage": 28.16,
+   "views": 278,
+   "estimatedMinutesWatched": 225,
+   "averageViewDuration": 124,
+   "averageViewPercentage": 28.33,
    "likes": 1,
    "comments": 1,
-   "shares": 0,
+   "shares": 1,
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "補習有用嗎？58% 的人說有用，但研究結果不太一樣"
   },
   {
-   "video": "u5c6OSt5hXE",
-   "views": 256,
-   "estimatedMinutesWatched": 13,
-   "averageViewDuration": 8,
-   "averageViewPercentage": 42.94,
+   "video": "KWQk1gpWNBo",
+   "views": 264,
+   "estimatedMinutesWatched": 40,
+   "averageViewDuration": 19,
+   "averageViewPercentage": 77.74,
    "likes": 1,
-   "comments": 0,
-   "shares": 0,
+   "comments": 1,
+   "shares": 1,
    "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "又錯了？原來錯在這一步｜全對學習 國中數學每日5題"
+   "title": "先漲10%再跌10%，會回到原價嗎？#國中數學"
   },
   {
    "video": "GsVRPXN2BV0",
-   "views": 242,
-   "estimatedMinutesWatched": 18,
+   "views": 249,
+   "estimatedMinutesWatched": 19,
    "averageViewDuration": 9,
-   "averageViewPercentage": 50.34,
+   "averageViewPercentage": 52.42,
    "likes": 0,
    "comments": 0,
    "shares": 0,
@@ -929,8 +890,21 @@
    "title": "錯題魔王出現了！選錯也能打倒它｜全對學習 國中數學每日5題"
   },
   {
+   "video": "uGun1TMNePU",
+   "views": 231,
+   "estimatedMinutesWatched": 38,
+   "averageViewDuration": 24,
+   "averageViewPercentage": 45.45,
+   "likes": 1,
+   "comments": 1,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "348的質因數分解是2²×3×29還是2²×87？ #國中數學"
+  },
+  {
    "video": "BukPNh4wFho",
-   "views": 226,
+   "views": 227,
    "estimatedMinutesWatched": 27,
    "averageViewDuration": 13,
    "averageViewPercentage": 60.57,
@@ -942,34 +916,34 @@
    "title": "鐵塊切一半，密度會變嗎？#國中理化"
   },
   {
-   "video": "uGun1TMNePU",
-   "views": 210,
-   "estimatedMinutesWatched": 31,
-   "averageViewDuration": 23,
-   "averageViewPercentage": 42.07,
-   "likes": 1,
-   "comments": 1,
-   "shares": 0,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "348的質因數分解是2²×3×29還是2²×87？ #國中數學"
-  },
-  {
-   "video": "qqEoI4ptDY0",
-   "views": 208,
-   "estimatedMinutesWatched": 39,
-   "averageViewDuration": 21,
-   "averageViewPercentage": 90.85,
-   "likes": 3,
-   "comments": 2,
+   "video": "EzBAkLNzRzU",
+   "views": 222,
+   "estimatedMinutesWatched": 33,
+   "averageViewDuration": 20,
+   "averageViewPercentage": 87.07,
+   "likes": 2,
+   "comments": 0,
    "shares": 2,
    "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "0.999…真的等於1？兩種算法看懂 #國中數學"
+   "title": "國三數學｜圓內接四邊形對角互補（180°）"
+  },
+  {
+   "video": "FxKE__Jm_Pc",
+   "views": 210,
+   "estimatedMinutesWatched": 222,
+   "averageViewDuration": 164,
+   "averageViewPercentage": 36.37,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 1,
+   "subscribersLost": 0,
+   "title": "讀高職就沒前途？用教育部數字拆穿 3 個迷思｜高中高職五專怎麼選（2027 入學）"
   },
   {
    "video": "cW3fm2Ht7Is",
-   "views": 204,
+   "views": 205,
    "estimatedMinutesWatched": 32,
    "averageViewDuration": 22,
    "averageViewPercentage": 85.91,
@@ -981,11 +955,24 @@
    "title": "去程30回程60，平均是45嗎？#國中數學"
   },
   {
+   "video": "Wib7XYUSOOU",
+   "views": 165,
+   "estimatedMinutesWatched": 28,
+   "averageViewDuration": 24,
+   "averageViewPercentage": 40.26,
+   "likes": 0,
+   "comments": 0,
+   "shares": 2,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "x²−x−6因式分解是哪個？ #國中數學"
+  },
+  {
    "video": "BBKm9HGyWG4",
-   "views": 164,
-   "estimatedMinutesWatched": 32,
-   "averageViewDuration": 21,
-   "averageViewPercentage": 90.15,
+   "views": 149,
+   "estimatedMinutesWatched": 27,
+   "averageViewDuration": 18,
+   "averageViewPercentage": 78.26,
    "likes": 2,
    "comments": 0,
    "shares": 0,
@@ -994,11 +981,24 @@
    "title": "國三數學｜圓的切線題卡住？先連半徑"
   },
   {
-   "video": "VCPNK2dHDfY",
-   "views": 144,
+   "video": "U65d-PCWjIc",
+   "views": 138,
    "estimatedMinutesWatched": 23,
-   "averageViewDuration": 20,
-   "averageViewPercentage": 92.67,
+   "averageViewDuration": 22,
+   "averageViewPercentage": 89.09,
+   "likes": 1,
+   "comments": 0,
+   "shares": 2,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "國二數學｜兩邊都有 x 別直接約掉（會漏一個解）"
+  },
+  {
+   "video": "VCPNK2dHDfY",
+   "views": 123,
+   "estimatedMinutesWatched": 19,
+   "averageViewDuration": 19,
+   "averageViewPercentage": 88.82,
    "likes": 1,
    "comments": 0,
    "shares": 0,
@@ -1008,10 +1008,10 @@
   },
   {
    "video": "aVXhd4EwuWQ",
-   "views": 116,
-   "estimatedMinutesWatched": 17,
+   "views": 102,
+   "estimatedMinutesWatched": 14,
    "averageViewDuration": 15,
-   "averageViewPercentage": 78.8,
+   "averageViewPercentage": 76.74,
    "likes": 1,
    "comments": 0,
    "shares": 0,
@@ -1021,10 +1021,10 @@
   },
   {
    "video": "y5IXOPdQKU4",
-   "views": 97,
-   "estimatedMinutesWatched": 16,
-   "averageViewDuration": 26,
-   "averageViewPercentage": 104.05,
+   "views": 88,
+   "estimatedMinutesWatched": 15,
+   "averageViewDuration": 27,
+   "averageViewPercentage": 111.94,
    "likes": 2,
    "comments": 0,
    "shares": 0,
@@ -1033,37 +1033,11 @@
    "title": "國三數學｜平行線截比例線段 一次搞懂"
   },
   {
-   "video": "h_QDOSRbnbo",
-   "views": 86,
-   "estimatedMinutesWatched": 11,
-   "averageViewDuration": 20,
-   "averageViewPercentage": 86.57,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "國一數學｜(2+3)² 等於 2²+3²？少掉的 12 在哪"
-  },
-  {
-   "video": "54GZCVSlEOw",
-   "views": 83,
-   "estimatedMinutesWatched": 13,
-   "averageViewDuration": 20,
-   "averageViewPercentage": 86.52,
-   "likes": 0,
-   "comments": 0,
-   "shares": 1,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "國三數學｜圓周角是圓心角的一半（÷2）"
-  },
-  {
    "video": "XSvaq0kPsXI",
-   "views": 80,
-   "estimatedMinutesWatched": 49,
-   "averageViewDuration": 77,
-   "averageViewPercentage": 34.47,
+   "views": 86,
+   "estimatedMinutesWatched": 56,
+   "averageViewDuration": 80,
+   "averageViewPercentage": 35.85,
    "likes": 0,
    "comments": 2,
    "shares": 2,
@@ -1072,24 +1046,50 @@
    "title": "國一上第三次段考必錯｜代入負數、追趕題、濃度題 你中了幾個？"
   },
   {
-   "video": "dhrQqAQOrD8",
-   "views": 78,
-   "estimatedMinutesWatched": 11,
+   "video": "qqEoI4ptDY0",
+   "views": 83,
+   "estimatedMinutesWatched": 15,
    "averageViewDuration": 20,
-   "averageViewPercentage": 83.46,
+   "averageViewPercentage": 86.77,
+   "likes": 1,
+   "comments": 1,
+   "shares": 2,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "0.999…真的等於1？兩種算法看懂 #國中數學"
+  },
+  {
+   "video": "VMbWGAjNrko",
+   "views": 62,
+   "estimatedMinutesWatched": 11,
+   "averageViewDuration": 17,
+   "averageViewPercentage": 61.6,
    "likes": 0,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "60分鐘影片開1.5倍速要看幾分鐘？很多人答錯 #國中數學"
+   "title": "國二數學｜√2+√3 等於 √5？按計算機打臉"
+  },
+  {
+   "video": "54GZCVSlEOw",
+   "views": 61,
+   "estimatedMinutesWatched": 9,
+   "averageViewDuration": 20,
+   "averageViewPercentage": 86.68,
+   "likes": 0,
+   "comments": 0,
+   "shares": 1,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "國三數學｜圓周角是圓心角的一半（÷2）"
   },
   {
    "video": "2v4UUJ0PjXU",
-   "views": 57,
-   "estimatedMinutesWatched": 6,
-   "averageViewDuration": 16,
-   "averageViewPercentage": 54.96,
+   "views": 51,
+   "estimatedMinutesWatched": 5,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 51.99,
    "likes": 1,
    "comments": 0,
    "shares": 1,
@@ -1098,21 +1098,34 @@
    "title": "國三數學｜三角形相似判定 AA、SAS、SSS 一次記"
   },
   {
-   "video": "rM0pSJ87HeE",
-   "views": 40,
-   "estimatedMinutesWatched": 3,
-   "averageViewDuration": 13,
-   "averageViewPercentage": 66.34,
-   "likes": -1,
+   "video": "dhrQqAQOrD8",
+   "views": 45,
+   "estimatedMinutesWatched": 7,
+   "averageViewDuration": 21,
+   "averageViewPercentage": 88.72,
+   "likes": 0,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "(−3)²和−3²一樣嗎？很多人算錯 #國中數學"
+   "title": "60分鐘影片開1.5倍速要看幾分鐘？很多人答錯 #國中數學"
+  },
+  {
+   "video": "h_QDOSRbnbo",
+   "views": 40,
+   "estimatedMinutesWatched": 3,
+   "averageViewDuration": 16,
+   "averageViewPercentage": 68.65,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "國一數學｜(2+3)² 等於 2²+3²？少掉的 12 在哪"
   },
   {
    "video": "vTGAVidzfzY",
-   "views": 33,
+   "views": 34,
    "estimatedMinutesWatched": 3,
    "averageViewDuration": 12,
    "averageViewPercentage": 61.79,
@@ -1138,10 +1151,10 @@
   },
   {
    "video": "XnOIOdH4iaw",
-   "views": 26,
+   "views": 28,
    "estimatedMinutesWatched": 3,
-   "averageViewDuration": 16,
-   "averageViewPercentage": 70.72,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 65.92,
    "likes": 1,
    "comments": 2,
    "shares": 0,
@@ -1150,47 +1163,34 @@
    "title": "(x−1)(x−2)=6能令x−1=2嗎？#國中數學"
   },
   {
-   "video": "OsSpFw6bj9o",
-   "views": 23,
+   "video": "bssnM1LXI08",
+   "views": 25,
    "estimatedMinutesWatched": 2,
    "averageViewDuration": 10,
-   "averageViewPercentage": 60.27,
-   "likes": 1,
-   "comments": 0,
-   "shares": 0,
-   "subscribersGained": 0,
-   "subscribersLost": 0,
-   "title": "桌巾一秒抽走碗盤為什麼不倒？慣性 #國中理化"
-  },
-  {
-   "video": "T4qoguB93hw",
-   "views": 18,
-   "estimatedMinutesWatched": 5,
-   "averageViewDuration": 30,
-   "averageViewPercentage": 59.13,
+   "averageViewPercentage": 45.21,
    "likes": 0,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "國三數學｜用影子算樹高，比例式別寫反！"
+   "title": "每個錯誤，都藏著線索｜全對學習 國中數學每日5題"
   },
   {
-   "video": "PwgF_UlHxdE",
-   "views": 17,
-   "estimatedMinutesWatched": 5,
-   "averageViewDuration": 49,
-   "averageViewPercentage": 117.06,
-   "likes": 0,
+   "video": "rM0pSJ87HeE",
+   "views": 19,
+   "estimatedMinutesWatched": 2,
+   "averageViewDuration": 19,
+   "averageViewPercentage": 93.03,
+   "likes": -1,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "國三數學｜邊長變 2 倍，面積是幾倍？"
+   "title": "(−3)²和−3²一樣嗎？很多人算錯 #國中數學"
   },
   {
    "video": "LRhLFqODutk",
-   "views": 16,
+   "views": 18,
    "estimatedMinutesWatched": 37,
    "averageViewDuration": 251,
    "averageViewPercentage": 28.77,
@@ -1202,17 +1202,30 @@
    "title": "學渣逆襲！靠 13 句口訣考 96 分｜國一數學一元一次方程式"
   },
   {
-   "video": "kO4hJye9gU0",
-   "views": 15,
+   "video": "OsSpFw6bj9o",
+   "views": 17,
    "estimatedMinutesWatched": 2,
-   "averageViewDuration": 16,
-   "averageViewPercentage": 49.39,
+   "averageViewDuration": 10,
+   "averageViewPercentage": 62.14999999999999,
    "likes": 1,
    "comments": 0,
    "shares": 0,
    "subscribersGained": 0,
    "subscribersLost": 0,
-   "title": "國三數學｜長方形、菱形一定相似嗎？別只看角"
+   "title": "桌巾一秒抽走碗盤為什麼不倒？慣性 #國中理化"
+  },
+  {
+   "video": "T4qoguB93hw",
+   "views": 15,
+   "estimatedMinutesWatched": 4,
+   "averageViewDuration": 30,
+   "averageViewPercentage": 59.5,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "國三數學｜用影子算樹高，比例式別寫反！"
   },
   {
    "video": "qKCI0hDNHOI",
@@ -1226,15 +1239,35 @@
    "subscribersGained": 0,
    "subscribersLost": 0,
    "title": "兩邊一角相等一定全等嗎？#國中數學"
+  },
+  {
+   "video": "PwgF_UlHxdE",
+   "views": 13,
+   "estimatedMinutesWatched": 4,
+   "averageViewDuration": 44,
+   "averageViewPercentage": 105.61,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "國三數學｜邊長變 2 倍，面積是幾倍？"
+  },
+  {
+   "video": "kO4hJye9gU0",
+   "views": 13,
+   "estimatedMinutesWatched": 2,
+   "averageViewDuration": 20,
+   "averageViewPercentage": 60.12,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "subscribersGained": 0,
+   "subscribersLost": 0,
+   "title": "國三數學｜長方形、菱形一定相似嗎？別只看角"
   }
  ],
  "daily": [
-  {
-   "day": "2026-11-26",
-   "views": 3832,
-   "estimatedMinutesWatched": 844,
-   "subscribersGained": 11
-  },
   {
    "day": "2026-11-27",
    "views": 2341,
@@ -1381,7 +1414,7 @@
   },
   {
    "day": "2026-12-21",
-   "views": 1842,
+   "views": 1840,
    "estimatedMinutesWatched": 336,
    "subscribersGained": 1
   },
@@ -1389,6 +1422,12 @@
    "day": "2026-12-22",
    "views": 1731,
    "estimatedMinutesWatched": 280,
+   "subscribersGained": 0
+  },
+  {
+   "day": "2026-12-23",
+   "views": 1278,
+   "estimatedMinutesWatched": 230,
    "subscribersGained": 0
   }
  ]

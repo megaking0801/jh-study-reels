@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 out/
 models/
 __pycache__/

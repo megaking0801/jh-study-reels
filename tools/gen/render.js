@@ -8,9 +8,12 @@ const fs = require('fs'), path = require('path'), { execFileSync, spawnSync } = 
 const FPS = 30, HERE = __dirname;
 const args = process.argv.slice(2); const specPath = args[0];
 const flag = n => args.includes('--' + n); const opt = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : d; };
-const spec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
+const VARIANT = opt('variant', 'ig');   // ig 或 yt：spec 裡寫成 {"ig":…,"yt":…} 的欄位會依這個挑一個
+const pick = v => Array.isArray(v) ? v.map(pick) : (v && typeof v === 'object') ? (('ig' in v && 'yt' in v && Object.keys(v).length === 2) ? pick(v[VARIANT]) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, pick(x)]))) : v;
+const spec = pick(JSON.parse(fs.readFileSync(specPath, 'utf8')));
 const out = path.join(HERE, 'out', spec.id); const nar = JSON.parse(fs.readFileSync(path.join(out, 'narration.json'), 'utf8'));
-const framesDir = path.join(out, 'frames'); fs.mkdirSync(framesDir, { recursive: true });
+const SUF = VARIANT === 'ig' ? '' : '_' + VARIANT;
+const framesDir = path.join(out, 'frames' + SUF); fs.mkdirSync(framesDir, { recursive: true });
 const pad = n => String(n).padStart(5, '0');
 
 async function openPage(browser) {
@@ -37,14 +40,20 @@ async function shot(page, t, file) { await page.evaluate(tt => window.renderAt(t
     console.log('sheet times:', list.join(' ')); console.log('events:', first.info.events.join(' '));
     await browser.close(); return;
   }
-  const f0 = Math.max(0, Math.floor(parseFloat(opt('from', '0')) * FPS)), f1 = Math.min(nFrames, Math.ceil(parseFloat(opt('to', String(total))) * FPS));
+  let f0 = Math.max(0, Math.floor(parseFloat(opt('from', '0')) * FPS)); const f1 = Math.min(nFrames, Math.ceil(parseFloat(opt('to', String(total))) * FPS));
+  // --share <秒>：yt 版只重畫這個秒數之後的格子，前面的格子直接連到 ig 版（兩版只有片尾不同，省一半時間）
+  const share = opt('share', null);
+  if (share !== null && SUF) { const igDir = path.join(out, 'frames'); const n = Math.min(nFrames, Math.floor(parseFloat(share) * FPS));
+    for (let f = 0; f < n; f++) { const dst = path.join(framesDir, pad(f) + '.jpg'); fs.rmSync(dst, { force: true }); fs.linkSync(path.join(igDir, pad(f) + '.jpg'), dst); } }
+  const shareF = (share !== null && SUF) ? Math.min(nFrames, Math.floor(parseFloat(share) * FPS)) : 0;
   const jobs = parseInt(opt('jobs', '4')); const pages = [first.page]; for (let i = 1; i < jobs; i++) pages.push((await openPage(browser)).page);
+  f0 = Math.max(f0, shareF);
   const t0 = Date.now(); let next = f0;
   await Promise.all(pages.map(async page => { while (true) { const f = next++; if (f >= f1) break; await shot(page, f / FPS, path.join(framesDir, pad(f) + '.jpg')); } }));
   await browser.close();
   console.log(`frames ${f0}-${f1 - 1} of ${nFrames} rendered in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   for (let f = 0; f < nFrames; f++) if (!fs.existsSync(path.join(framesDir, pad(f) + '.jpg'))) { console.error('缺格', f, '（先不帶 --from/--to 跑一次整支）'); process.exit(1); }
-  const mp4 = path.join(out, spec.id + '.mp4');
+  const mp4 = path.join(out, spec.id + SUF + '.mp4');
   const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(framesDir, '%05d.jpg'), '-i', path.join(out, 'voice.wav'),
     '-frames:v', String(nFrames), '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
     '-c:a', 'aac', '-b:a', '192k', '-af', 'apad', '-t', (nFrames / FPS).toFixed(3), '-movflags', '+faststart', mp4], { stdio: 'inherit' });

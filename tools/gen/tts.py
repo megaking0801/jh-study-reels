@@ -25,18 +25,31 @@ if not reuse:
     from tts_lib import kokoro
     tts = kokoro()
     for n in spec['narration']:
+        if n.get('silent'): continue
         g = tts.generate(n['tts'], sid=v.get('sid', 21), speed=n.get('speed', v.get('speed', 1.2)))
         a = trim(np.array(g.samples, dtype='float32'), g.sample_rate)
         sf.write(os.path.join(ad, n['id'] + '.wav'), resample(a, g.sample_rate), SR)
 CN = {'零':0,'一':1,'二':2,'兩':2,'两':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10}
+def big(m):   # 一百七十五 → 175、兩千零四十八 → 2048
+    t = m.group(0); v = 0; cur = 0
+    for ch in t:
+        if ch in CN and ch != '十': cur = CN[ch]
+        elif ch == '十': v += (cur or 1) * 10; cur = 0
+        elif ch == '百': v += cur * 100; cur = 0
+        elif ch == '千': v += cur * 1000; cur = 0
+    return str(v + cur)
 def nums(s):
     s = s.replace('負', '-').replace('负', '-').replace('−', '-')
+    s = re.sub(r'[零一二兩两三四五六七八九十百千]*[百千][零一二兩两三四五六七八九十百千]*', big, s)
     s = re.sub(r'十([一二三四五六七八九])', lambda m: str(10 + CN[m.group(1)]), s)
     s = re.sub(r'十(\d)', r'1\1', s)
     s = re.sub(r'[零一二兩两三四五六七八九十]', lambda m: str(CN[m.group(0)]), s)
     return re.findall(r'-?\d+', s)
 rec = asr(); t = v.get('lead', 0.12); lines = []; chunks = [np.zeros(int(t*SR), dtype='float32')]; bad = 0
 for n in spec['narration']:
+    if n.get('silent'):   # 沒有旁白的畫面（例如片尾網站卡）：只佔時間
+        d = float(n['silent']); lines.append({'id': n['id'], 'tts': '', 'sub': n['sub'], 'file': None, 'start': round(t, 3), 'end': round(t + d, 3), 'asr': '', 'expect': [], 'asr_ok': True})
+        chunks.append(np.zeros(int(d*SR), dtype='float32')); t += d; continue
     f = os.path.join(ad, n['id'] + '.wav'); a, sr = sf.read(f, dtype='float32')
     if a.ndim > 1: a = a[:, 0]
     a = trim(resample(a, sr), SR); d = len(a) / SR

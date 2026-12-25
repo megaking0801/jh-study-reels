@@ -50,25 +50,64 @@ function paper(){const c=document.getElementById('paper'),g=c.getContext('2d'),R
 function titleChip(sc,S,text,tone){return el('div','abs title '+(tone||'ink'),text,S)}
 
 function buildVerdict(sc,S,t0){const R=rng(11);
-  const h=el('div','abs headline',mark(sc.headline).replace(/<b>/g,'<span class="redtxt">').replace(/<\/b>/g,'</span>'),S);
-  const card=el('div','abs card',null,S,{left:'66px',top:'440px',width:'948px',height:'420px',transform:'rotate(-0.8deg)'});
+  const h=el('div','abs headline',mark(sc.headline).replace(/<b>/g,'<span class="redtxt">').replace(/<\/b>/g,'</span>'),S);if(sc.headSize)h.style.fontSize=sc.headSize+'px';
+  const cardH=sc.cardH||420,aSize=sc.aSize||200,ansTop=440+cardH+(sc.aGap??55);
+  const card=el('div','abs card',null,S,{left:'66px',top:'440px',width:'948px',height:cardH+'px',transform:sc.fig?'none':'rotate(-0.8deg)'});
   el('div','abs qlabel',sc.label||'',card,{left:'38px',top:'26px'});
-  el('div','abs tex',tex(sc.question),card,{left:'0',top:'160px',width:'100%',textAlign:'center',fontSize:(sc.qSize||146)+'px'});
-  el('div','abs','答：',S,{left:'96px',top:'1000px',fontWeight:'900',fontSize:'84px'});
-  const ans=el('div','abs hand blue',sc.answer,S,{left:'300px',top:'915px',fontSize:(sc.aSize||200)+'px',lineHeight:'1.25',transform:'rotate(-3deg)',transformOrigin:'left center'});
-  const pen=el('div','abs hand red',sc.penalty||'',S,{left:'800px',top:'905px',fontSize:'150px',lineHeight:'1.1',transform:'rotate(-7deg)'});
-  let hint=null;if(sc.hint){hint=el('div','abs hand red',sc.hint.text,S,{left:'0',width:'1080px',textAlign:'center',top:'1200px',fontSize:'100px',lineHeight:'1.2',transform:'rotate(-2deg)'})}
+  if(sc.question) el('div','abs tex',tex(sc.question),card,{left:'0',top:(sc.qTop||160)+'px',width:'100%',textAlign:'center',fontSize:(sc.qSize||146)+'px'});
+  if(sc.qText){const w=el('div','abs',null,card,{left:'44px',top:(sc.qTop||112)+'px',width:'860px',fontWeight:'900',fontSize:(sc.qSize||66)+'px',lineHeight:'1.42'});sc.qText.forEach(l=>el('div',null,mark(l).replace(/<b>/g,'<span class="hl">').replace(/<\/b>/g,'</span>'),w))}
+  if(sc.fig) drawPrims(S,sc.fig,t0);
+  el('div','abs','答：',S,{left:'96px',top:(ansTop+aSize*0.425)+'px',fontWeight:'900',fontSize:'84px'});
+  const ans=el('div','abs hand blue',sc.answer,S,{left:(sc.aLeft||300)+'px',top:ansTop+'px',fontSize:aSize+'px',lineHeight:'1.25',transform:'rotate(-3deg)',transformOrigin:'left center'});
+  const pen=sc.penalty?el('div','abs hand red',sc.penalty,S,{left:(sc.penLeft||800)+'px',top:(ansTop-10)+'px',fontSize:'150px',lineHeight:'1.1',transform:'rotate(-7deg)'}):null;
+  let hint=null;if(sc.hint){hint=el('div','abs hand red',sc.hint.text,S,{left:'0',width:'1080px',textAlign:'center',top:(sc.hint.top||Math.min(1215,ansTop+aSize*1.25+24))+'px',fontSize:(sc.hint.size||100)+'px',lineHeight:'1.2',transform:'rotate(-2deg)'})}
   const sv=svgOv(S),p=penEl(S,'#d8281b');
   return function layout(){
     const b=box(ans);const x1=b.x-14,x2=b.r+14,y1=b.y+b.h*0.14,y2=b.b-b.h*0.1;
     const a=path(sv,roughLine(R,x1,y1,x2,y2,-14),'#d8281b',22),c=path(sv,roughLine(R,x2-6,y1+8,x1+4,y2+6,12),'#d8281b',22);
     add(sv,t0+(sc.xAt??0.3),{anim:'draw',paths:[a,c],dur:0.5,pen:p});
-    const pt=at(sc.penaltyAt,t0+0.85);add(pen,pt,{anim:'wipe',dur:0.3});
-    const pb=box(pen);const s3=svgOv(S);const pc=path(s3,roughEllipse(R,pb.cx,pb.cy+6,pb.w/2+26,pb.h/2-6),'#d8281b',9);add(s3,pt+0.3,{anim:'draw',paths:[pc],dur:0.4,quiet:true});
+    if(pen){const pt=at(sc.penaltyAt,t0+0.85);add(pen,pt,{anim:'wipe',dur:0.3});
+      const pb=box(pen);const s3=svgOv(S);const pc=path(s3,roughEllipse(R,pb.cx,pb.cy+6,pb.w/2+26,pb.h/2-6),'#d8281b',9);add(s3,pt+0.3,{anim:'draw',paths:[pc],dur:0.4,quiet:true})}
     const sp=h.querySelector('.redtxt');if(sp&&sc.emphAt){const hb=box(sp);const sv2=svgOv(S);const u1=path(sv2,roughLine(R,hb.x-6,hb.b+6,hb.r+8,hb.b,4),'#d8281b',10),u2=path(sv2,roughLine(R,hb.x+10,hb.b+22,hb.r-4,hb.b+17,-3),'#d8281b',8);
       add(sv2,at(sc.emphAt),{anim:'draw',paths:[u1,u2],dur:0.45})}
     if(hint) add(hint,at(sc.hint.at,t0+5),{anim:'wipe',dur:0.5});
   }}
+
+// ---------- 圖形元件：線、圓、多邊形、長條、標籤、直角記號、角弧、圈、叉、勾 ----------
+// 座標都是 1080×1920 畫面上的像素。沒有 at 的元件一進場就在；有 at 的到時間才畫出來。
+const COL={ink:'#1d1d1f',blue:'#1f3f95',red:'#d8281b',green:'#168a4a',gray:'#8a8f99',yellow:'#ffe14d'};
+function drawPrims(S,list,t0){const R=rng(31+list.length);const base=svgOv(S);const penR=penEl(S,'#d8281b');
+  const unit=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;return [dx/L,dy/L]};
+  list.forEach(q=>{const col=COL[q.color]||q.color||COL.ink,w=q.w||8;const tin=(q.at===undefined||q.at===null)?null:at(q.at);
+    const sv=tin===null?base:svgOv(S);let paths=null,node=null,anim=q.anim;
+    const P=(d,c,ww)=>{const pa=path(sv,d,c||col,ww||w);if(q.fill)pa.style.fill=COL[q.fill]||q.fill;if(q.opacity)pa.style.opacity=q.opacity;return pa};
+    if(q.k==='line'){paths=[P(q.rough?roughLine(R,q.p[0],q.p[1],q.p[2],q.p[3],q.bow||0):`M ${q.p[0]} ${q.p[1]} L ${q.p[2]} ${q.p[3]}`)]}
+    else if(q.k==='circle'){const [cx,cy]=q.c,r=q.r;paths=[P(`M ${cx-r} ${cy} A ${r} ${r} 0 1 1 ${cx+r} ${cy} A ${r} ${r} 0 1 1 ${cx-r} ${cy}`)]}
+    else if(q.k==='poly'){paths=[P('M '+q.pts.map(p=>p[0]+' '+p[1]).join(' L ')+' Z')]}
+    else if(q.k==='right'){const s=q.s||34,ua=unit(q.v,q.a),ub=unit(q.v,q.b);paths=[P(`M ${q.v[0]+ua[0]*s} ${q.v[1]+ua[1]*s} L ${q.v[0]+(ua[0]+ub[0])*s} ${q.v[1]+(ua[1]+ub[1])*s} L ${q.v[0]+ub[0]*s} ${q.v[1]+ub[1]*s}`,null,q.w||6)]}
+    else if(q.k==='arc'){const r=q.r||60,ua=unit(q.v,q.a),ub=unit(q.v,q.b);const cr=ua[0]*ub[1]-ua[1]*ub[0];paths=[P(`M ${q.v[0]+ua[0]*r} ${q.v[1]+ua[1]*r} A ${r} ${r} 0 0 ${cr>0?1:0} ${q.v[0]+ub[0]*r} ${q.v[1]+ub[1]*r}`,null,q.w||6)]}
+    else if(q.k==='ring'){paths=[P(roughEllipse(R,q.c[0],q.c[1],q.rx,q.ry),COL[q.color]||COL.red,q.w||11)]}
+    else if(q.k==='cross'){const [x1,y1,x2,y2]=q.p;paths=[P(roughLine(R,x1,y1,x2,y2,-10),COL.red,q.w||18),P(roughLine(R,x2,y1,x1,y2,8),COL.red,q.w||18)]}
+    else if(q.k==='check'){const [x,y]=q.p,z=(q.s||1);paths=[P(smooth([[x,y+6*z],[x+48*z,y+62*z],[x+70*z,y+40*z],[x+170*z,y-86*z]]),COL.green,q.w||24)]}
+    else if(q.k==='rect'){node=el('div','abs',q.text?mark(q.text):null,S,{left:q.x+'px',top:q.y+'px',width:q.wd+'px',height:q.h+'px',background:COL[q.fill]||q.fill||'#fff',border:`${q.bw??5}px solid ${COL[q.color]||COL.ink}`,borderRadius:(q.rad??12)+'px',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:'900',fontSize:(q.size||64)+'px',color:COL[q.tc]||q.tc||COL.ink,whiteSpace:'nowrap'});anim=anim||'growx'}
+    else if(q.k==='dot'){const r=q.r||16;node=el('div','abs',null,S,{left:(q.c[0]-r)+'px',top:(q.c[1]-r)+'px',width:2*r+'px',height:2*r+'px',borderRadius:'50%',background:col,border:q.bw?`${q.bw}px solid ${COL.ink}`:'none'});anim=anim||'pop'}
+    else if(q.k==='label'){const cls=q.hand?('hand '+(q.color||'blue')):(q.tex?'tex':'');const html=q.tex?tex(q.tex):mark(q.hand||q.text||'');
+      node=el('div','abs '+cls,html,S,{left:q.p[0]+'px',top:q.p[1]+'px',fontSize:(q.size||64)+'px',lineHeight:'1.15',whiteSpace:'nowrap',fontWeight:q.hand?'700':'900'});
+      if(!q.hand)node.style.color=col;const an=q.anchor||'c';node.style.translate=(an==='l'?'0':an==='r'?'-100%':'-50%')+' -50%';if(q.rot)node.style.rotate=q.rot+'deg';
+      if(q.bg){node.style.background=COL[q.bg]||q.bg;node.style.padding='6px 18px 10px';node.style.borderRadius='12px'}anim=anim||(q.hand?'wipe':'pop')}
+    if(q.dash&&paths){paths.forEach(pa=>pa.setAttribute('stroke-dasharray',q.dash===true?'20 16':q.dash));anim=anim||'fade'}
+    if(tin!==null){if(paths){if((anim||'draw')==='draw'){const o={anim:'draw',paths:paths,dur:q.dur||0.45,quiet:!!q.quiet};if(q.pen)o.pen=penR;add(sv,tin,o)}else add(sv,tin,{anim:anim,dur:q.dur||0.3,quiet:!!q.quiet})}
+      else if(node) add(node,tin,{anim:anim,dur:q.dur||(anim==='wipe'?0.4:0.26),quiet:!!q.quiet})}
+  })}
+
+function buildFigure(sc,S,t0){if(sc.title)titleChip(sc,S,sc.title,sc.tone||'ink');drawPrims(S,sc.prims,t0);return function(){}}
+
+function buildSite(sc,S,t0){
+  el('div','abs hand red',sc.top||'同類題，網站上練得到 ↓',S,{left:'0',width:'1080px',textAlign:'center',top:'560px',fontSize:'76px'});
+  const u=el('div','abs',`<span class="hl">${sc.url||'allcorrectlearn.com'}</span>`,S,{left:'0',width:'1080px',textAlign:'center',top:'705px',fontWeight:'900',fontSize:'94px'});
+  el('div','abs',sc.sub||'全對學習｜每日 5 題・不用註冊',S,{left:'0',width:'1080px',textAlign:'center',top:'880px',fontWeight:'700',fontSize:'54px',color:'#444'});
+  el('div','abs',sc.where||'',S,{left:'0',width:'1080px',textAlign:'center',top:'990px',fontWeight:'900',fontSize:'58px',color:COL.blue});
+  return function(){}}
 
 function buildWork(sc,S,t0){const R=rng(23+sc.lines.length);
   titleChip(sc,S,sc.title,sc.tone);const rows=[],todo=[];
@@ -94,7 +133,7 @@ function buildWork(sc,S,t0){const R=rng(23+sc.lines.length);
     if(td.kind==='circle'){const b=box(td.e);const s2=svgOv(S);const c=path(s2,roughEllipse(R,b.cx,b.cy+4,b.w/2+20,b.h/2),'#d8281b',11);add(s2,td.tin,{anim:'draw',paths:[c],dur:0.5,pen:p})}
     if(td.kind==='mark'){const b=box(td.row);const s2=svgOv(S);const c=path(s2,roughEllipse(R,b.cx,b.cy+4,b.w/2+36,b.h/2+2),'#d8281b',12);
       const lastRow=rows[rows.length-1].getBoundingClientRect();const ty=Math.max(lastRow.bottom+34,b.b+40);
-      const tx=el('div','abs hand red',td.text,S,{left:'440px',top:ty+'px',fontSize:'136px',lineHeight:'1.15',transform:'rotate(-4deg)'});
+      const tx=el('div','abs hand red',td.text,S,{left:(sc.markLeft||440)+'px',top:ty+'px',fontSize:(sc.markSize||136)+'px',lineHeight:'1.15',transform:'rotate(-4deg)'});
       const tb=box(tx);const Sx=tb.x+90,Sy=tb.y+6,Ex=b.r-30,Ey=b.b+30,Cx=Math.max(Sx,Ex)+90,Cy=(Sy+Ey)/2;
       const s3=svgOv(S);const ar=path(s3,`M ${Sx} ${Sy} Q ${Cx} ${Cy} ${Ex} ${Ey}`,'#d8281b',10);
       let dx=Ex-Cx,dy=Ey-Cy;const L=Math.hypot(dx,dy);dx/=L;dy/=L;const rot=(a)=>[dx*Math.cos(a)-dy*Math.sin(a),dx*Math.sin(a)+dy*Math.cos(a)];const w1=rot(0.5),w2=rot(-0.5);
@@ -125,9 +164,12 @@ function buildNumberline(sc,S,t0){
 
 function buildSteps(sc,S,t0){
   titleChip(sc,S,sc.title,'ink');const sv=svgOv(S);const R=rng(5);const todo=[];
-  sc.items.forEach((it,i)=>{const e=el('div','abs tex',tex(it.tex),S,{left:(sc.left||110)+'px',top:((sc.top||500)+i*(sc.gap||250))+'px',fontSize:(sc.size||160)+'px'});
-    const tin=at(it.at,t0);add(e,tin,{anim:'pop'});if(it.check)todo.push({e:e,tin:tin+0.3})});
-  return function layout(){todo.forEach(td=>{const b=box(td.e);const x=b.r+70,yy=b.cy;const c=path(sv,smooth([[x,yy+6],[x+48,yy+62],[x+70,yy+40],[x+170,yy-86]]),'#168a4a',26);const s2=svgOv(S);s2.appendChild(c);add(s2,td.tin,{anim:'draw',paths:[c],dur:0.35})})}}
+  sc.items.forEach((it,i)=>{const e=el('div','abs tex',tex(it.tex),S,{left:(sc.left||110)+'px',top:((sc.top||500)+i*(sc.gap||250))+'px',fontSize:(it.size||sc.size||160)+'px'});if(it.color)e.style.color=COL[it.color]||it.color;
+    const tin=at(it.at,t0);add(e,tin,{anim:'pop'});if(it.check)todo.push({e:e,tin:tin+0.3});if(it.cross)todo.push({e:e,tin:tin+0.3,cross:true})});
+  return function layout(){todo.forEach(td=>{const b=box(td.e);const z=Math.min(1,(sc.size||160)/160+0.15);const x=Math.min(b.r+50,1080-70-170*z),yy=b.cy;const s2=svgOv(S);let ps;
+    if(td.cross){const k=60*z;ps=[path(s2,roughLine(R,x+10,yy-k,x+10+2*k,yy+k,-6),'#d8281b',20),path(s2,roughLine(R,x+10+2*k,yy-k,x+10,yy+k,6),'#d8281b',20)]}
+    else ps=[path(s2,smooth([[x,yy+6*z],[x+48*z,yy+62*z],[x+70*z,yy+40*z],[x+170*z,yy-86*z]]),'#168a4a',26*z)];
+    add(s2,td.tin,{anim:'draw',paths:ps,dur:0.35})})}}
 
 function buildRule(sc,S,t0){
   titleChip(sc,S,sc.label||'口訣','red');
@@ -148,7 +190,7 @@ function buildCta(sc,S,t0){
   if(sc.foot){const f=el('div','abs foot',sc.foot,S,{top:(sc.footTop||1220)+'px'});add(f,at(sc.footAt,t0+1.3),{anim:'pop'})}
   return function(){}}
 
-const BUILD={verdict:buildVerdict,work:buildWork,numberline:buildNumberline,steps:buildSteps,rule:buildRule,cta:buildCta};
+const BUILD={verdict:buildVerdict,work:buildWork,numberline:buildNumberline,steps:buildSteps,rule:buildRule,cta:buildCta,figure:buildFigure,site:buildSite};
 
 // ---------- 建立 ----------
 window.init=async function(spec,nar){SPEC=spec;NAR=nar;TOTAL=nar.total;nar.lines.forEach(l=>LINES[l.id]=l);
@@ -180,6 +222,8 @@ window.renderAt=function(t){
     if(it.anim==='pop'){const k=0.72+0.28*easeBack(p);e.style.scale=k}
     else if(it.anim==='grow'){e.style.transformOrigin='50% 100%';e.style.scale='1 '+easeOut(p)}
     else if(it.anim==='wipe'){e.style.clipPath=`inset(-20% ${(1-p)*100}% -20% -10%)`}
+    else if(it.anim==='fade'){e.style.opacity=p}
+    else if(it.anim==='growx'){e.style.transformOrigin='0 50%';e.style.scale=easeOut(p)+' 1'}
     else if(it.anim==='hl'){e.style.backgroundSize=(easeOut(p)*100)+'% 42%'}
     else if(it.anim==='draw'){const tot=it.paths.reduce((a,q)=>a+q._len,0);let rem=p*tot,tip=null;
       it.paths.forEach(q=>{const d=clamp(rem/q._len);q.style.strokeDashoffset=q._len*(1-d);q.style.visibility=d>0?'inherit':'hidden';if(d>0&&d<1)tip=q.getPointAtLength(q._len*d);rem-=q._len});

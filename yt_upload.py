@@ -67,7 +67,8 @@ def main():
         print("YouTube OK:", [c["snippet"]["title"] for c in r.get("items", [])]); return
     q = json.load(open(QUEUE))
     if TEST:
-        r = upload(yt(), q[0], "unlisted")
+        it = next(x for x in q if os.path.exists(os.path.join(HERE, x.get("video_file", "-"))))  # 舊片檔清掉後，q[0] 可能已經沒有檔案
+        r = upload(yt(), it, "unlisted")
         print("測試網址： https://youtube.com/shorts/" + r["id"]); return
     now = datetime.datetime.now(TZ).replace(tzinfo=None)
     due = lambda x: now >= datetime.datetime.fromisoformat(x["date"] + "T" + x.get("time", "18:00"))

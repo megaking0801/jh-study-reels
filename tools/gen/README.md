@@ -82,6 +82,14 @@ cd tools/gen
 
 在這個資料夾執行 `./setup.sh`。它會裝 KaTeX、Noto Sans TC、霞鶩文楷三個字型套件，並從 sherpa-onnx 的 GitHub 發布頁下載暫代配音（kokoro-multi-lang-v1_1）和語音辨識（SenseVoice）兩個模型到 `models/`，約 1.7GB，都免費。另外需要 Node.js、Playwright（含 Chromium）和 ffmpeg。模型放別處的話，把環境變數 `TTS_DIR` 指到那個資料夾。
 
+### 選用：Manim（面積、幾何、函數圖形的動畫）
+
+平常出片用不到，要做這類畫面時才裝。執行 `./setup_manim.sh`，約 1 分半鐘，會裝系統套件、LaTeX 和 Manim（`manim/venv`，約 405 MB）。免費、不用帳號。
+
+- 範例：`cd manim && venv/bin/manim square_area.py SquareArea`，做出 6 秒、1080×1920 的無聲動畫，放在 `manim/media/`。
+- 中文用 `Text`，算式用 `MathTex`。`MathTex` 裡不要放中文。
+- 目前是獨立做一段動畫，還沒有接進 `render.js`，要放進成片得另外用 ffmpeg 合成。
+
 ## 我自己檢查過、已經修掉的問題
 
 - 暫代配音第一個聲音把「四」唸成「自」、「負四的」唸成「五似的」：試了 8 個聲音 × 2 種語速，改用全部句子都辨識正確的那一組，並把一句長句拆成兩句。

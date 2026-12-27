@@ -20,7 +20,7 @@ class SquareArea(Scene):
         ab_1, ab_2 = rect(b, a, RED, a / 2, b / 2), rect(a, b, RED, -b / 2, -a / 2)
         tags = [MathTex(t, font_size=72).move_to(r) for t, r in
                 [("a^2", sq_a), ("b^2", sq_b), ("ab", ab_1), ("ab", ab_2)]]
-        rule = MathTex(r"(a+b)^2=a^2+", r"2ab", r"+b^2", font_size=80).shift(DOWN * 4.5)
+        rule = MathTex(r"(a+b)^2=a^2+", r"2ab", r"+b^2", font_size=68).shift(DOWN * 4.5)
         rule[1].set_color(YELLOW)
 
         self.play(Write(title))

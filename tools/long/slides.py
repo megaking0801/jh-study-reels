@@ -1,0 +1,88 @@
+"""投影片式出片：一句話一張圖，慢慢放大、淡入淡出，下面放字幕，數字疊在圖上。
+用法：python3 slides.py 設定.py 輸出.mp4 [--still 秒,秒 輸出前綴]
+設定檔要有 SLIDES = [dict(img=路徑, lines=[句子], view=((cx,cy,放大),(cx,cy,放大)), marks=[(第幾句, 圖層函式)], hold=秒)]，NOTE = 角落小字。"""
+import re, runpy, subprocess, sys
+import cv2, numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+from kit import font
+
+W, H, FPS, FADE, CPS = 1920, 1080, 30, .5, 4.0
+
+
+def dur(s): return max(1.5, len(re.findall(r'[\u4e00-\u9fffA-Za-z0-9]', s)) / CPS + .35)
+
+
+def number(im, xy, big, small='', col=(255, 226, 140), size=150, anchor='mm'):
+    """直接寫在畫面裡的數字：大字加柔邊陰影，小字在上面。"""
+    lay = Image.new('L', im.size, 0); d = ImageDraw.Draw(lay)
+    f, g = font(size, 900, True), font(int(size * .36), 700)
+    d.text(xy, big, font=f, fill=255, anchor=anchor)
+    if small: d.text((xy[0], xy[1] - size * .85), small, font=g, fill=255, anchor=anchor)
+    sh = lay.filter(ImageFilter.GaussianBlur(14)).point(lambda v: min(255, v * 2))
+    im.paste((12, 10, 8), (0, 4), sh); im.paste(col, (0, 0), lay)
+    return im
+
+
+def caption(t):
+    f = font(50, 700); w = int(f.getlength(t)) + 70
+    im = Image.new('RGBA', (w, 86), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, 85), 10, fill=(0, 0, 0, 165))
+    d.text((w / 2, 43), t, font=f, fill=(255, 255, 255, 255), anchor='mm')
+    return np.array(im)
+
+
+def paste(fr, im, x, y, k=1.0):
+    h, w = im.shape[:2]; a = (im[..., 3:].astype(np.uint16) * int(k * 255) // 255); r = fr[y:y + h, x:x + w]
+    r[:] = ((r * (255 - a) + im[..., :3] * a) // 255).astype(np.uint8)
+
+
+def build(slides):
+    out, t = [], 0.0
+    for s in slides:
+        L = [(x, dur(x)) for x in s['lines']]; n = sum(d for _, d in L) + s.get('hold', .3)
+        base = Image.open(s['img']).convert('RGB').resize((W, H), Image.LANCZOS); states = [(0.0, np.array(base))]
+        starts = [sum(d for _, d in L[:i]) for i in range(len(L))]
+        for i, fn in s.get('marks', []):
+            base = fn(base.copy()); states.append((starts[i] + .3 if i else .8, np.array(base)))
+        caps = [(a, a + d, caption(x)) for (x, d), a in zip(L, starts)]
+        out.append(dict(t0=t, n=n, states=states, caps=caps, view=s.get('view', ((960, 540, 1.0), (960, 540, 1.06))), tag=s.get('tag')))
+        t += n
+    return out, t
+
+
+def pic(s, u):
+    src = s['states'][0][1]
+    for a, im in s['states'][1:]:
+        if u >= a + .5: src = im
+        elif u > a: src = cv2.addWeighted(im, (u - a) / .5, src, 1 - (u - a) / .5, 0)
+    p = min(1, max(0, u / (s['n'] + FADE))); (x0, y0, z0), (x1, y1, z1) = s['view']
+    z = z0 + (z1 - z0) * p; cx, cy = x0 + (x1 - x0) * p, y0 + (y1 - y0) * p
+    cx, cy = min(max(cx, W / 2 / z), W - W / 2 / z), min(max(cy, H / 2 / z), H - H / 2 / z)
+    M = np.float32([[z, 0, W / 2 - cx * z], [0, z, H / 2 - cy * z]])
+    return cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+
+def frame(S, t, note):
+    i = max(k for k, s in enumerate(S) if s['t0'] <= t + 1e-6); s = S[i]; u = t - s['t0']; fr = pic(s, u)
+    if i and u < FADE: q = S[i - 1]; fr = cv2.addWeighted(fr, u / FADE, pic(q, q['n'] + u), 1 - u / FADE, 0)
+    fr = fr.copy()
+    for a, b, c in s['caps']:
+        if a <= u < b: paste(fr, c, (W - c.shape[1]) // 2, 950)
+    if note is not None: paste(fr, note, 30, 24)
+    return fr
+
+
+def small(t):
+    f = font(26, 600); w = int(f.getlength(t)) + 28; im = Image.new('RGBA', (w, 44), (0, 0, 0, 120))
+    ImageDraw.Draw(im).text((w / 2, 22), t, font=f, fill=(235, 235, 235, 255), anchor='mm'); return np.array(im)
+
+
+if __name__ == '__main__':
+    cfg = runpy.run_path(sys.argv[1]); S, T = build(cfg['SLIDES']); note = small(cfg['NOTE']) if cfg.get('NOTE') else None
+    if '--still' in sys.argv:
+        k = sys.argv.index('--still')
+        for x in sys.argv[k + 1].split(','): Image.fromarray(frame(S, float(x), note)).save(f'{sys.argv[k + 2]}_{x}.jpg', quality=88)
+        print([round(s['t0'], 1) for s in S], round(T, 1)); sys.exit()
+    ff = subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p -movflags +faststart'.split() + [sys.argv[2]], stdin=subprocess.PIPE)
+    for i in range(int(T * FPS)): ff.stdin.write(frame(S, i / FPS, note).tobytes())
+    ff.stdin.close(); print('done', round(T, 1), ff.wait())

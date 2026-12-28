@@ -1,6 +1,6 @@
 """投影片式出片：一句話一張圖，慢慢放大、淡入淡出，下面放字幕，數字疊在圖上。
 用法：python3 slides.py 設定.py 輸出.mp4 [--still 秒,秒 輸出前綴]
-設定檔要有 SLIDES = [dict(img=路徑, lines=[句子], view=((cx,cy,放大),(cx,cy,放大)), marks=[(第幾句, 圖層函式)], hold=秒)]，NOTE = 角落小字。"""
+設定檔要有 SLIDES = [dict(img=路徑, lines=[句子], view=((cx,cy,放大),(cx,cy,放大)), marks=[(第幾句, 圖層函式)], hold=秒, pre=先修圖的函式)]，NOTE = 角落小字。"""
 import re, runpy, subprocess, sys
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -40,7 +40,7 @@ def build(slides):
     out, t = [], 0.0
     for s in slides:
         L = [(x, dur(x)) for x in s['lines']]; n = sum(d for _, d in L) + s.get('hold', .3)
-        base = Image.open(s['img']).convert('RGB').resize((W, H), Image.LANCZOS); states = [(0.0, np.array(base))]
+        base = Image.open(s['img']).convert('RGB').resize((W, H), Image.LANCZOS); base = s.get('pre', lambda m: m)(base); states = [(0.0, np.array(base))]
         starts = [sum(d for _, d in L[:i]) for i in range(len(L))]
         for i, fn in s.get('marks', []):
             base = fn(base.copy()); states.append((starts[i] + .3 if i else .8, np.array(base)))

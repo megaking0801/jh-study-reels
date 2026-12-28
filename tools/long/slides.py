@@ -40,7 +40,7 @@ def build(slides):
     out, t = [], 0.0
     for s in slides:
         L = [(x, dur(x)) for x in s['lines']]; n = sum(d for _, d in L) + s.get('hold', .3)
-        base = Image.open(s['img']).convert('RGB').resize((W, H), Image.LANCZOS); base = s.get('pre', lambda m: m)(base); states = [(0.0, np.array(base))]
+        src = s['img'] if isinstance(s['img'], Image.Image) else Image.open(s['img']); base = src.convert('RGB').resize((W, H), Image.LANCZOS); base = s.get('pre', lambda m: m)(base); states = [(0.0, np.array(base))]
         starts = [sum(d for _, d in L[:i]) for i in range(len(L))]
         for i, fn in s.get('marks', []):
             base = fn(base.copy()); states.append((starts[i] + .3 if i else .8, np.array(base)))
@@ -70,6 +70,32 @@ def frame(S, t, note):
         if a <= u < b: paste(fr, c, (W - c.shape[1]) // 2, 950)
     if note is not None: paste(fr, note, 30, 24)
     return fr
+
+
+def split(t, n=21):
+    """一句太長就照標點切成幾段字幕，每段最多 n 個字左右。"""
+    out = []
+    for q in re.findall(r'.+?(?:[。？！][」]?|$)', t):
+        if not q: continue
+        if len(q) <= n: out.append(q); continue
+        cur = ''
+        for w in re.findall(r'[^，：；]+(?:[，：；]|$)', q):
+            if cur and len(cur) + len(w) > n: out.append(cur); cur = ''
+            cur += w
+        if cur: out.append(cur)
+    r = []
+    for q in out:
+        if r and len(r[-1]) + len(q) <= 13: r[-1] += q
+        else: r.append(q)
+    return r
+
+
+def blank(name, what):
+    """圖還沒到的佔位畫面。"""
+    im = Image.new('RGB', (W, H), (58, 60, 66)); d = ImageDraw.Draw(im)
+    d.text((W / 2, 400), f'圖還沒好：{name}', font=font(64, 800), fill=(200, 205, 215), anchor='mm')
+    for i, k in enumerate(range(0, len(what), 30)): d.text((W / 2, 520 + i * 60), what[k:k + 30], font=font(42, 500), fill=(170, 176, 188), anchor='mm')
+    return im
 
 
 def small(t):

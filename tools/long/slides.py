@@ -1,11 +1,12 @@
 """投影片式出片：一句話一張圖，慢慢放大、淡入淡出，下面放字幕，數字疊在圖上。
 用法：python3 slides.py 設定.py 輸出.mp4 [--still 秒,秒 輸出前綴]
 設定檔要有 SLIDES = [dict(img=路徑, lines=[句子], view=((cx,cy,放大),(cx,cy,放大)), marks=[(第幾句, 圖層函式)], hold=秒, pre=先修圖的函式)]，NOTE = 角落小字。"""
-import re, runpy, subprocess, sys
+import multiprocessing, os, re, runpy, subprocess, sys
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from kit import font
 
+cv2.setNumThreads(1)  # 之後要 fork，OpenCV 自己不能先開執行緒
 W, H, FPS, FADE, CPS = 1920, 1080, 30, .5, 4.0
 
 
@@ -111,6 +112,19 @@ if __name__ == '__main__':
         k = sys.argv.index('--still')
         for x in sys.argv[k + 1].split(','): Image.fromarray(frame(S, float(x), note, intro)).save(f'{sys.argv[k + 2]}_{x}.jpg', quality=88)
         print([round(s['t0'], 1) for s in S], round(T, 1)); sys.exit()
-    ff = subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p -movflags +faststart'.split() + [sys.argv[2]], stdin=subprocess.PIPE)
-    for i in range(int(T * FPS)): ff.stdin.write(frame(S, i / FPS, note, intro).tobytes())
-    ff.stdin.close(); print('done', round(T, 1), ff.wait())
+    # 分段同時出，再無縫接起來（畫面只跟時間有關，切在哪都一樣）
+    N, J, out = int(T * FPS), min(os.cpu_count() or 1, 8), sys.argv[2]; cut = [N * k // J for k in range(J + 1)]
+
+    def part(k):
+        cv2.setNumThreads(1)
+        ff = subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p -threads 1'.split() + [f'{out}.{k}.mp4'], stdin=subprocess.PIPE)
+        for i in range(cut[k], cut[k + 1]): ff.stdin.write(frame(S, i / FPS, note, intro).tobytes())
+        ff.stdin.close(); sys.exit(ff.wait())
+    ps = [multiprocessing.get_context('fork').Process(target=part, args=(k,)) for k in range(J)]
+    for x in ps: x.start()
+    for x in ps: x.join()
+    if any(x.exitcode for x in ps): sys.exit('有一段沒出好')
+    with open(out + '.txt', 'w') as f: f.writelines(f"file '{os.path.abspath(out)}.{k}.mp4'\n" for k in range(J))
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', out + '.txt', '-c', 'copy', '-movflags', '+faststart', out], check=True)
+    for k in range(J): os.remove(f'{out}.{k}.mp4')
+    os.remove(out + '.txt'); print('done', round(T, 1))

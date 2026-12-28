@@ -40,7 +40,7 @@ def paste(fr, im, x, y, k=1.0):
 def build(slides):
     out, t = [], 0.0
     for s in slides:
-        L = [(x, dur(x)) for x in s['lines']]; n = sum(d for _, d in L) + s.get('hold', .3)
+        L = list(zip(s['lines'], s.get('durs') or map(dur, s['lines']))); n = sum(d for _, d in L) + s.get('hold', .3)
         src = s['img'] if isinstance(s['img'], Image.Image) else Image.open(s['img']); base = src.convert('RGB').resize((W, H), Image.LANCZOS); base = s.get('pre', lambda m: m)(base); states = [(0.0, np.array(base))]
         starts = [sum(d for _, d in L[:i]) for i in range(len(L))]
         for i, fn in s.get('marks', []):

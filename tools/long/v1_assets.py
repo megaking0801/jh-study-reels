@@ -29,6 +29,17 @@ def img(n):
         for i, ch in enumerate('五金行'): d.text((845 + i * 58, 791), ch, font=f, fill=(240, 228, 205), anchor='mm')
         a = np.array(im)
     return a
+_V = {}
+def clip(n, t, rate=1.0):
+    """會動的畫面（已補幀的 片1_*_動_順.mp4）第 t 秒的那一格，超過就停在最後一格。"""
+    if n not in _V:
+        v = cv2.VideoCapture(f'{IMGS}/片1_{n}_動_順.mp4'); _V[n] = [v, -1, None, v.get(cv2.CAP_PROP_FPS), int(v.get(cv2.CAP_PROP_FRAME_COUNT))]
+    c = _V[n]; i = min(c[4] - 3, max(0, round(t * rate * c[3])))
+    if i < c[1] or i > c[1] + 12: c[0].set(cv2.CAP_PROP_POS_FRAMES, i); c[1] = i - 1
+    while c[1] < i:
+        ok, f = c[0].read(); c[1] += 1
+        if ok: c[2] = cv2.cvtColor(f, cv2.COLOR_BGR2RGB)
+    return c[2]
 def has(n): return n == 'J3x' or n in PICK
 
 # ---- 五層樓的燈 ----

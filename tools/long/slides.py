@@ -9,7 +9,7 @@ from kit import font
 W, H, FPS, FADE, CPS = 1920, 1080, 30, .5, 4.0
 
 
-def dur(s): return max(1.5, len(re.findall(r'[\u4e00-\u9fffA-Za-z0-9]', s)) / CPS + .35)
+def dur(s): return max(1.3, len(re.findall(r'[\u4e00-\u9fffA-Za-z0-9]', s)) / CPS + .12)
 
 
 def number(im, xy, big, small='', col=(255, 226, 140), size=150, anchor='mm'):
@@ -62,13 +62,15 @@ def pic(s, u):
     return cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
 
-def frame(S, t, note):
+def frame(S, t, note, intro=None):
     i = max(k for k, s in enumerate(S) if s['t0'] <= t + 1e-6); s = S[i]; u = t - s['t0']; fr = pic(s, u)
     if i and u < FADE: q = S[i - 1]; fr = cv2.addWeighted(fr, u / FADE, pic(q, q['n'] + u), 1 - u / FADE, 0)
     fr = fr.copy()
     for a, b, c in s['caps']:
         if a <= u < b: paste(fr, c, (W - c.shape[1]) // 2, 950)
     if note is not None: paste(fr, note, 30, 24)
+    if intro is not None and .4 < t < 6.4:  # 片頭免責聲明：淡入、慢慢往左飄、淡出
+        paste(fr, intro, int((W - intro.shape[1]) / 2 + 60 - 20 * (t - .4)), 36, min(1, (t - .4) / .6, (6.4 - t) / .6))
     return fr
 
 
@@ -98,17 +100,17 @@ def blank(name, what):
     return im
 
 
-def small(t):
-    f = font(26, 600); w = int(f.getlength(t)) + 28; im = Image.new('RGBA', (w, 44), (0, 0, 0, 120))
-    ImageDraw.Draw(im).text((w / 2, 22), t, font=f, fill=(235, 235, 235, 255), anchor='mm'); return np.array(im)
+def small(t, size=26):
+    f = font(size, 600); w = int(f.getlength(t)) + 28; h = int(size * 1.7); im = Image.new('RGBA', (w, h), (0, 0, 0, 120))
+    ImageDraw.Draw(im).text((w / 2, h / 2), t, font=f, fill=(235, 235, 235, 255), anchor='mm'); return np.array(im)
 
 
 if __name__ == '__main__':
-    cfg = runpy.run_path(sys.argv[1]); S, T = build(cfg['SLIDES']); note = small(cfg['NOTE']) if cfg.get('NOTE') else None
+    cfg = runpy.run_path(sys.argv[1]); S, T = build(cfg['SLIDES']); note = small(cfg['NOTE']) if cfg.get('NOTE') else None; intro = small(cfg['INTRO'], 36) if cfg.get('INTRO') else None
     if '--still' in sys.argv:
         k = sys.argv.index('--still')
-        for x in sys.argv[k + 1].split(','): Image.fromarray(frame(S, float(x), note)).save(f'{sys.argv[k + 2]}_{x}.jpg', quality=88)
+        for x in sys.argv[k + 1].split(','): Image.fromarray(frame(S, float(x), note, intro)).save(f'{sys.argv[k + 2]}_{x}.jpg', quality=88)
         print([round(s['t0'], 1) for s in S], round(T, 1)); sys.exit()
     ff = subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p -movflags +faststart'.split() + [sys.argv[2]], stdin=subprocess.PIPE)
-    for i in range(int(T * FPS)): ff.stdin.write(frame(S, i / FPS, note).tobytes())
+    for i in range(int(T * FPS)): ff.stdin.write(frame(S, i / FPS, note, intro).tobytes())
     ff.stdin.close(); print('done', round(T, 1), ff.wait())

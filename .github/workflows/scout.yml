@@ -4,9 +4,6 @@ on:
   schedule:
     - cron: "43 17 * * 0,3"   # 台灣週一、週四 01:43，排在每日數據快照之後
   workflow_dispatch:
-  push:
-    branches: ["claude/project-thread-ull96x"]
-    paths: ["loop.py", ".github/workflows/scout.yml"]
 concurrency: scout
 permissions:
   contents: write

@@ -2,7 +2,7 @@
 """一鍵工具（Windows、Mac、Linux 都能跑，只需要 Python 3.10 以上）。
   python factory.py machine                 換一台電腦：裝好出片需要的東西（可重複跑，斷線會接著下載）
   python factory.py doctor                  健康檢查：工具、GitHub、金鑰、佇列還剩幾天
-  python factory.py new <資料夾> --handle my.account --name "帳號名" --repo 我的帳號/repo名 [--slots 18:00,21:00]
+  python factory.py new <資料夾> --handle my.account --name "帳號名" --repo 我的帳號/repo名 [--slots 18:00,21:00] [--rivals 同類1,同類2]
                                             從這個專案複製出一個全新帳號（不帶舊影片、舊佇列、舊數據、舊金鑰）
                                             預設用 Buffer 發片（只要一把金鑰）；加 --direct 改用自己的 Meta／Google 應用程式
   python factory.py golive                  在新帳號資料夾跑：開 GitHub repo、問你金鑰、測試連線
@@ -114,7 +114,7 @@ def doctor(a):
 
 # ---------- 開新帳號 ----------
 DIRECT = ["publish_reel.py", "yt_upload.py", "insights.py", "yt_insights.py", ".github/workflows/publish.yml", ".github/workflows/insights-daily.yml", "tools/clean_videos.py"]
-COPY = ["account.py", "factory.py", "publish_buffer.py", "tools/publish_buffer.yml", ".gitignore"] + ["tools/gen/" + f for f in ("README.md", ".gitignore", "engine.js", "render.js", "style.css", "template.html", "view.py", "tts.py", "tts_lib.py", "split_voice.py", "check_video.py", "package.json", "package-lock.json")]
+COPY = ["account.py", "factory.py", "loop.py", ".github/workflows/scout.yml", "publish_buffer.py", "tools/publish_buffer.yml", ".gitignore"] + ["tools/gen/" + f for f in ("README.md", ".gitignore", "engine.js", "render.js", "style.css", "template.html", "view.py", "tts.py", "tts_lib.py", "split_voice.py", "check_video.py", "package.json", "package-lock.json")]
 def cron_for(slots):
     """每個時段在 7 分和 37 分各跑一次（避開整點、第二次當保險），轉成 UTC"""
     t = [datetime.datetime(2000, 1, 2, *map(int, s.split(":"))) - datetime.timedelta(hours=8) for s in slots]
@@ -132,12 +132,13 @@ def new(a):
         os.makedirs(os.path.dirname(os.path.join(dst, f)), exist_ok=True); shutil.copy2(os.path.join(HERE, f), os.path.join(dst, f))
     owner, name = a.repo.split("/"); site = a.site or ""
     A = {"handle": a.handle, "name": a.name, "repo": a.repo, "pages_base": f"https://{owner.lower()}.github.io/{name}", "ig_user_id": "", "fb_page_name": a.fb_page or a.name, "youtube": not a.no_youtube,
-         "slots": slots, "bio_phrase": "連結在個人檔案", "fb_link": site and f"https://{site}/?utm_source=fb&utm_medium=post&utm_content={{tag}}", "yt_default_tags": a.tags.split(",") if a.tags else [a.name],
+         "rivals": [x.strip().lstrip("@") for x in (a.rivals or "").split(",") if x.strip()], "slots": slots, "bio_phrase": "連結在個人檔案", "fb_link": site and f"https://{site}/?utm_source=fb&utm_medium=post&utm_content={{tag}}", "yt_default_tags": a.tags.split(",") if a.tags else [a.name],
          "voice": old["voice"], "audio_bitrate": "128k", "foot": {"ig": f"追蹤 @{a.handle}", "yt": "訂閱頻道"}, "site_card": {"url": site, "sub": a.name} if site else {},
          "ad_ig": f"📌 {site}：連結在個人檔案" if site else "", "ad_yt": f"📌 {site}" if site else "",
          "caption_ig": "{ask}\n\n先別往下滑👇 留言你的答案\n\n.\n.\n.\n解答：{ans}\n\n{share}\n追蹤我，每天一題\n\n{ad_ig}\n\n{tags}", "caption_yt": "{ask}\n\n先在留言寫下你的答案。\n\n解答：{ans}\n\n{tags}\n\n{ad_yt}"}
     if not a.direct: A.update({"via": "buffer", "services": a.services.split(","), "caption_short": "{ask}\n\n留言你的答案"}); [A.pop(k) for k in ("ig_user_id", "fb_page_name", "fb_link")]
     w = lambda f, s: (os.makedirs(os.path.dirname(os.path.join(dst, f)) or dst, exist_ok=True), open(os.path.join(dst, f), "w", encoding="utf-8", newline="\n").write(s))
+    w("loop/patterns.json", json.dumps({**{k: v for k, v in json.load(open(os.path.join(HERE, "loop", "patterns.json"), encoding="utf-8")).items() if k != "videos"}, "formats": {"判決開場": {"note": "第一格就是被打叉的錯答，後面才給答案"}}, "videos": {}}, ensure_ascii=False, indent=1) + "\n")
     w("account.json", json.dumps(A, ensure_ascii=False, indent=1) + "\n"); w("queue.json", "[]\n"); w("videos/.gitkeep", "")
     w("index.html", f'<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><title>{a.name}</title><h1>{a.name}</h1><p>Instagram：<a href="https://www.instagram.com/{a.handle}/">@{a.handle}</a></p></html>\n')
     w("README.md", f"# {a.name}（@{a.handle}）\n\n帳號設定都在 `account.json`，操作都用 `python factory.py`（不加參數會列出說明）。\n")
@@ -149,7 +150,7 @@ def new(a):
     # 留一支當範例：拿掉寫死的舊帳號片尾，改由 account.json 帶
     ex = json.load(open(os.path.join(GEN, "specs", "110_catdog.json"), encoding="utf-8")); ex["id"] = "001_example"
     ex["scenes"] = [{k: v for k, v in x.items() if k not in ("foot", "footAt")} for x in ex["scenes"] if x["type"] != "site"]; ex["narration"] = [n for n in ex["narration"] if n["id"] != "LS"]
-    ex["verify"] = ["6 == 3*2", "3*6 != 2"]
+    ex["pattern"] = {"topic": "應用題", "format": "判決開場"}; ex["verify"] = ["6 == 3*2", "3*6 != 2"]
     ex["post"] = {"title": "範例：貓是狗的3倍", "ask": "貓有 x 隻、狗有 y 隻，貓的數量是狗的 3 倍。列式是 3x＝y，還是 x＝3y？", "ans": "x＝3y。代一組數字檢查：狗 2 隻，貓就是 6 隻。", "share": "拿去考你爸媽 📤",
                   "tags": "#數學 #應用題", "yt_title": "貓是狗的3倍，寫成3x=y？錯！", "yt_tags": ["數學", "應用題"]}
     w("tools/gen/specs/001_example.json", json.dumps(ex, ensure_ascii=False, indent=1) + "\n")
@@ -167,6 +168,7 @@ def golive(_):
         pub = A.get("via") != "buffer"; print(f"要開一個{'公開' if pub else '私人'}的 GitHub repo：{repo}" + ("\n（公開是因為 IG 要從公開網址抓影片，免費帳號的 Pages 也只能用公開 repo。影片和文案別人看得到，金鑰看不到。）" if pub else ""))
         if input("輸入 y 繼續：").strip().lower() != "y": raise SystemExit("沒有開 repo。")
         run(["gh", "repo", "create", repo, "--public" if pub else "--private"])
+    print("想讓新帳號也會自動找爆款：把舊帳號那把 IG 權杖也存成這個 repo 的 IG_TOKEN（只用來讀同類帳號的公開數字）。沒有也能發片。") if A.get("via") == "buffer" else None
     have = json.loads(out(["gh", "secret", "list", "--repo", repo, "--json", "name", "--jq", "[.[].name]"]) or "[]")
     for n, label, must in [("BUFFER_API_KEY", "Buffer 金鑰（publish.buffer.com/settings/api）", True)] if A.get("via") == "buffer" else SECRETS:     # 先放金鑰再推程式，排程才不會一開始就失敗
         if n in have: print("  已有", n); continue
@@ -252,6 +254,7 @@ def make(a):
     if a.queue:     # 會被擋下的事先檢查，不要等片子算完才說
         if not a.voice and not a.reuse: raise SystemExit("內建配音只能當草稿，不能發。用 --voice 給正式配音檔。")
         if not n: raise SystemExit("要排片的 spec 一定要有 verify 驗算式。")
+        if spec.get("imitates"): run([sys.executable, os.path.join(HERE, "loop.py"), "check", path])     # 仿做的片，先確認沒有照抄原片
         if "post" not in spec: raise SystemExit("spec 少了 post（文案、標籤、YT 標題）。")
         if any(x["video_url"].endswith(f"/{sid}.mp4") or x["title"] == spec["post"]["title"] for x in q): raise SystemExit("這支已經在佇列裡（同檔名或同標題）。")
         build_item(A, sid, spec["post"], "2000-01-01", "18:00")
@@ -273,7 +276,8 @@ def make(a):
     date, slot = next(free_slots(q, A["slots"], datetime.datetime.now(TW).replace(tzinfo=None)))
     os.makedirs(os.path.join(HERE, "videos"), exist_ok=True)
     for f in mp4: shutil.copy2(f, os.path.join(HERE, "videos"))
-    q.append(build_item(A, sid, spec["post"], date, slot)); q.sort(key=slot_dt)
+    it = build_item(A, sid, spec["post"], date, slot); it.update({k: spec[k] for k in ("pattern", "variant_of", "imitates") if spec.get(k)})     # loop.py learn 靠這些算哪種做法有效
+    q.append(it); q.sort(key=slot_dt)
     with open(qf + ".tmp", "w", encoding="utf-8", newline="\n") as f: json.dump(q, f, ensure_ascii=False, indent=1)
     os.replace(qf + ".tmp", qf); print(f"已排進 {date} {slot}。git commit、push 之後才會生效。")
 
@@ -283,7 +287,7 @@ def main():
     d = s.add_parser("doctor"); d.add_argument("--json", action="store_true"); d.set_defaults(f=doctor)
     n = s.add_parser("new"); n.add_argument("folder"); n.set_defaults(f=new)
     for k in ("handle", "name", "repo"): n.add_argument("--" + k, required=True)
-    n.add_argument("--slots", default="18:00,21:00"); n.add_argument("--site", help="導流網站，例如 example.com"); n.add_argument("--fb-page"); n.add_argument("--tags", help="YT 預設標籤，逗號分開"); n.add_argument("--no-youtube", action="store_true"); n.add_argument("--direct", action="store_true"); n.add_argument("--services", default="instagram,tiktok,youtube", help="Buffer 免費方案最多 3 個；可選 instagram,tiktok,youtube,threads,facebook,twitter")
+    n.add_argument("--slots", default="18:00,21:00"); n.add_argument("--site", help="導流網站，例如 example.com"); n.add_argument("--fb-page"); n.add_argument("--rivals", help="同類帳號，逗號分開，找爆款用"); n.add_argument("--tags", help="YT 預設標籤，逗號分開"); n.add_argument("--no-youtube", action="store_true"); n.add_argument("--direct", action="store_true"); n.add_argument("--services", default="instagram,tiktok,youtube", help="Buffer 免費方案最多 3 個；可選 instagram,tiktok,youtube,threads,facebook,twitter")
     m = s.add_parser("make"); m.add_argument("spec"); m.add_argument("--voice"); m.add_argument("--reuse", action="store_true", help="用 out/ 裡已切好的配音"); m.add_argument("--queue", action="store_true"); m.add_argument("--heard", action="store_true"); m.set_defaults(f=make)
     a = p.parse_args(); a.f(a) if a.c else p.print_help()
 if __name__ == "__main__": main()

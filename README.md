@@ -19,4 +19,13 @@ Secrets：`YT_CLIENT_ID`、`YT_CLIENT_SECRET`、`YT_REFRESH_TOKEN`。佇列欄�
 - **上線**：在新資料夾跑 `python factory.py golive`，或手動建 repo、加金鑰，再到 Actions 用 `check` 模式跑一次。
 - **做片並排進佇列**：`python factory.py make tools/gen/specs/<題>.json --voice 配音.mp3 --queue`。沒有驗算式、驗算不成立、草稿配音、機器檢查沒過，都不會排進去。
 
+## 爆款循環（loop.py）
+只讀數據、只給建議，不會發片，也不會改佇列。GitHub 每週一、四自動跑 `scout`、`learn`、`plan`，結果在 `loop/`。
+1. **找**：`scout` 用 IG 官方 API 讀 `account.json` 裡同類帳號的公開 Reels，觀看數超過該帳號中位數 3 倍的列出來。
+2. **拆**：`python loop.py teardown <短代碼>` 開一張拆解表，看完原片再填。
+3. **仿做**：spec 寫 `imitates`（仿哪支）和 `pattern`（題型、版型），`python loop.py check <spec>` 會擋照抄的數字和句子。
+4. **發**：`factory.py make … --queue`，照原本的檢查。
+5. **看數據**：`learn` 算發片 48 小時觸及 ≥ 3,000 的比例。標準寫死在 `loop.py` 的 `RULES`，要改就在看結果之前改。
+6. **再做**：`plan` 排下一批，七成做有效的變化版（spec 寫 `variant_of`，每支最多 2 個），三成試新的。
+
 @jh.study.tw 照舊用 `publish_reel.py`、`yt_upload.py`，沒有改用 Buffer。

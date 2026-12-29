@@ -25,5 +25,5 @@ jobs:
         run: |
           git config user.name "reel-bot"
           git config user.email "reel-bot@users.noreply.github.com"
-          git add loop/scout.json loop/learn.json loop/plan.json
+          for f in loop/scout.json loop/learn.json loop/plan.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet || (git commit -m "scout: rival outliers and next batch" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME")

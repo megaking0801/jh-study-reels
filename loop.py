@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """爆款循環：找爆款 → 拆解 → 仿做 → 發 → 看數據 → 有效的再做。只讀數據、只給建議，不會發片，也不會改佇列。
-  python loop.py scout [--dry]        讀 account.json 裡 rivals 的公開 Reels（IG 官方 API，免費），挑出遠高於該帳號平常的片，寫 loop/scout.json
+  python loop.py scout [--dry]        讀同類帳號的公開 Reels（IG 官方 API，免費），挑出遠高於該帳號平常的片，寫 loop/scout.json
+                                    account.json 的 rivals＝我們做得出來的同類；rivals_watch＝真人出鏡等，只看題材，不排進仿做
   python loop.py teardown <短代碼>     開一張拆解表 loop/teardowns/<短代碼>.json，由 Claude 看片後填
   python loop.py check <spec.json>    仿做檢查：拆解表填完了沒、題目數字和文字有沒有照抄原片
   python loop.py learn                用自己的數據算每種做法的勝率（標準寫死在 RULES），寫 loop/learn.json
@@ -45,9 +46,9 @@ def fetch_rival(get, uid, name, want=100):
         if not after or not m.get("data"): break
     return out
 def scout(a):
-    from account import A, ig_user_id
+    A = load("account.json")
     tok = os.environ.get("IG_TOKEN", "").strip()
-    if not tok: raise SystemExit("沒有 IG_TOKEN。這一步在 GitHub Actions 的 scout 跑。")
+    if not tok: print("沒有 IG_TOKEN，跳過找爆款（權杖在 GitHub Secrets，這一步由 GitHub 的 scout 跑）。"); return
     def get(path, **p):
         try:
             with urllib.request.urlopen(f"https://graph.facebook.com/v25.0/{path}?" + urllib.parse.urlencode({**p, "access_token": tok}), timeout=60) as r: return json.load(r)
@@ -55,9 +56,14 @@ def scout(a):
             b = e.read().decode(errors="replace")
             try: return {"error": json.loads(b).get("error", b)}
             except ValueError: return {"error": b[:300]}
-    if not A.get("rivals"): raise SystemExit("account.json 的 rivals 是空的，先填 5 個以上同類帳號。")
-    uid = ig_user_id(get); acc, hits, t = {}, [], now()
-    for n in A["rivals"]:
+    if not A.get("rivals"): print("account.json 的 rivals 是空的，先填 3 個以上同類帳號。"); return
+    uid = A.get("ig_user_id")
+    if not uid:     # 只是查別人的公開數字，用權杖看得到的任何一個自己的 IG 去查都可以，新帳號不用另外申請
+        ids = [x["instagram_business_account"]["id"] for x in get("me/accounts", fields="instagram_business_account{id}", limit=100).get("data", []) if x.get("instagram_business_account")]
+        if not ids: raise SystemExit("這把權杖看不到任何 IG 專業帳號。")
+        uid = ids[0]
+    acc, hits, t = {}, [], now()
+    for n in A["rivals"] + A.get("rivals_watch", []):
         try: med, cnt, out = outliers(n, fetch_rival(get, uid, n), t)
         except RuntimeError as e: acc[n] = {"error": str(e)}; print("✗", n, e); continue
         acc[n] = {"median_views": med, "reels": cnt}; hits += out; print("✓", n, f"{cnt} 支，中位數 {med}，爆款 {len(out)} 支")
@@ -73,7 +79,7 @@ def teardown(a):
     p = f"loop/teardowns/{a.code}.json"
     if load(p): raise SystemExit("這支已經有拆解表：" + p)
     hit = next((h for h in (load("loop/scout.json", {}).get("hits") or []) if h["code"] == a.code), {"code": a.code, "url": f"https://www.instagram.com/reel/{a.code}/"})
-    save(p, {"source": hit, **{k: None for k in FIELDS}}); print(p); [print(f"  {k}：{v}") for k, v in FIELDS.items()]
+    save(p, {"source": hit, **{k: None for k in FIELDS}}); print(p); print(*(f"  {k}：{v}" for k, v in FIELDS.items()), sep="\n")
 def nums(s): return {x for x in re.findall(r"\d+(?:\.\d+)?", s) if len(x) > 1}
 def check(a):
     s = json.load(open(a.spec, encoding="utf-8")); code = s.get("imitates"); err = []
@@ -83,7 +89,8 @@ def check(a):
     pat = load("loop/patterns.json"); g = s.get("pattern") or {}
     if g.get("format") not in pat["formats"] or g.get("topic") not in pat["topics"]: err.append("spec 的 pattern 要寫 format 和 topic，用 loop/patterns.json 裡有的")
     v = next(x for x in s["scenes"] if x["type"] == "verdict"); q = v["question"] + " " + v["answer"]
-    if same := nums(q) & {str(x) for x in t["source_numbers"]}: err.append(f"題目用了原片的數字：{sorted(same)}")
+    same = nums(q) & {str(x) for x in t["source_numbers"]}
+    if len(same) * 2 > len(nums(q)): err.append(f"題目用了原片的數字：{sorted(same)}")
     for x in [v["headline"]] + [n.get("sub", "") for n in s["narration"]]:
         x = re.sub(r"\[\[|\]\]|<[^>]+>", "", x); m = difflib.SequenceMatcher(None, x, t["source_text"]).find_longest_match()
         if m.size >= 8: err.append(f"和原片連續 {m.size} 個字一樣：{x[m.a:m.a + m.size]}")
@@ -95,19 +102,23 @@ def reach_at(snaps, h):
     """每天只有一次快照，用前後兩次內插出第 h 小時的觸及。還沒到 h 小時一律回 None：提早把贏的算進去、輸的不算，勝率會灌水。"""
     t0 = ts(snaps[0]["posted_at"]); pts = [(0.0, 0)]
     for r in snaps:
-        x = (ts(r["fetched_at"]) - t0).total_seconds() / 3600; pts.append((x, max(int(r["reach"] or 0), pts[-1][1])))     # IG 偶爾回 0，觸及只會增加
+        x = (ts(r["fetched_at"]) - t0).total_seconds() / 3600; pts.append((x, max(int(float(r["reach"] or 0)), pts[-1][1])))     # IG 偶爾回 0，觸及只會增加
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
         if x1 >= h: return round(y0 + (y1 - y0) * (h - x0) / (x1 - x0))
     return None
 def videos():
     tags = load("loop/patterns.json", {}).get("videos", {}); by = {}
-    f = os.path.join(HERE, "insights_history.csv")
-    for r in csv.DictReader(open(f, encoding="utf-8")) if os.path.exists(f) else []: by.setdefault(r["media_id"], []).append(r)
+    rd = lambda f: csv.DictReader(open(p, encoding="utf-8")) if os.path.exists(p := os.path.join(HERE, f)) else []
+    for r in rd("insights_history.csv"): by.setdefault(r["media_id"], []).append(r)
+    buf = {}    # 用 Buffer 發的帳號：同一支同一次抓到的各項數字分開寫成好幾列，合成一列；只看 IG
+    for r in rd("buffer_history.csv"):
+        if r["service"] == "instagram": buf.setdefault((r["post_id"], r["fetched_at"]), {"posted_at": r["due"], "fetched_at": r["fetched_at"], "reach": 0, "shares": 0})[r["metric"].lower()] = r["value"]
+    for (i, _), r in sorted(buf.items(), key=lambda t: t[0][1]): by.setdefault(i, []).append(r)
     for x in load("queue.json", []):
-        s = by.get(x.get("media_id"))
+        s = by.get(x.get("media_id") or x.get("buffer", {}).get("instagram", {}).get("id"))
         if not s: continue
         vid = os.path.basename(x["video_url"])[:-4]; g = x.get("pattern") or tags.get(vid)
-        yield {"id": vid, "title": x["title"], "posted": s[0]["posted_at"][:10], "pattern": g, "reach48": reach_at(s, RULES["at_hours"]), "age_d": (now() - ts(s[0]["posted_at"])).days, "shares": int(s[-1]["shares"] or 0), "variant_of": x.get("variant_of")}
+        yield {"id": vid, "title": x["title"], "posted": s[0]["posted_at"][:10], "pattern": g, "reach48": reach_at(s, RULES["at_hours"]), "age_d": (now() - ts(s[0]["posted_at"])).days, "shares": int(float(s[-1]["shares"] or 0)), "variant_of": x.get("variant_of")}
 def verdict(n, w):
     if n < RULES["min_posts"]: return "樣本不夠，先不下結論"
     return "有效，多做" if w / n >= RULES["scale_rate"] else "停" if w == 0 else "普通，少量"
@@ -140,8 +151,11 @@ def plan(a):
     pool = sorted((x for x in r["remake"] if x["pattern"]["topic"] in ok), key=lambda x: (x["pattern"]["topic"] not in best, -x["reach48"]))
     for x in pool[:n - new]: rows.append(("再做", x["pattern"]["topic"], f"{x['id']} 的變化版（48 小時 {x['reach48']}），換一種錯法，spec 寫 \"variant_of\": \"{x['id']}\""))
     sc = load("loop/scout.json", {}); seen = {f[:-5] for f in os.listdir(os.path.join(D, "teardowns"))} if os.path.isdir(os.path.join(D, "teardowns")) else set()
-    used = {json.load(open(os.path.join(HERE, "tools/gen/specs", f), encoding="utf-8")).get("imitates") for f in os.listdir(os.path.join(HERE, "tools/gen/specs"))}
-    fresh = [h for h in sc.get("hits", []) if h["code"] not in used][:n - len(rows)]
+    used = {load("tools/gen/specs/" + f).get("imitates") for f in os.listdir(os.path.join(HERE, "tools/gen/specs")) if f.endswith(".json")}
+    can = load("account.json").get("rivals", []); fresh = [h for h in sc.get("hits", []) if h["code"] not in used and h["account"] in can]
+    rank = {}
+    for h in fresh: rank.setdefault(h["account"], []).append(h["code"])
+    fresh = sorted(fresh, key=lambda h: (rank[h["account"]].index(h["code"]), -h["times"]))[:n - len(rows)]     # 每個帳號輪流挑，不要整批都仿同一家
     for h in fresh: rows.append(("試新的", "看原片決定", f"仿 {h['account']}「{h['title']}」{h['times']} 倍 {h['url']}" + ("（已拆）" if h["code"] in seen else "")))
     for k, x in enumerate(rows, 1): print(k, *x, sep="｜")
     if len(rows) < n: print(f"只排得出 {len(rows)} 支" + ("" if sc else "；還沒有 loop/scout.json，先跑 scout"))

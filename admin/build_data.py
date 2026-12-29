@@ -67,4 +67,4 @@ data = {"generated_at": NOW.isoformat(timespec="seconds"), "accounts": [{
     "posts": [p for p in posts if p["at"] >= cut], "manual": M}]}
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "data.json")
 json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-a = data["accounts"][0]; print(out, len(a["posts"]), "則", {k: v[-1] for k, v in a["followers"].items()}, a["runs"])
+a = data["accounts"][0]; print(out, len(a["posts"]), "則", {k: v[-1] for k, v in a["followers"].items() if v}, a["runs"])

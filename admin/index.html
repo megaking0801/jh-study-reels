@@ -1,139 +1,129 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>帳號後台</title>
-<meta name="claude:search" content="社群帳號的私人後台。看每個帳號接下來排了什麼、各平台有沒有發成功、最近影片的觸及和追蹤數變化。只能看，不能改。白底、黃色標出下一支要發的影片。A read-only social media scheduling dashboard.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<meta name="claude:search" content="社群帳號的私人後台，分成總覽、排程、成效、設定四個分頁。總覽列出每個帳號在各平台的狀況，排程可以改時間和平台，設定可以暫停發片。淺灰底、白色圓角卡片、藍色重點。A tabbed social media management dashboard.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5a636d,#9aa5b0);--line:light-dark(#dfe3e7,#2b333b);--soft:light-dark(#f4f5f6,#181e24);--slab:light-dark(#ffd84a,#ffd84a);--blue:light-dark(#257de0,#338ced);--ok:light-dark(#006c10,#53c556);--bad:light-dark(#b8201f,#ff8a80)}
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--fill:light-dark(#e8e8ed,#2c2c2e);--seg:light-dark(#fff,#636366);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#98989d);--line:light-dark(#e3e3e8,#38383a);--blue:light-dark(#0071e3,#0a84ff);--link:light-dark(#0066cc,#409cff);--soft:light-dark(#c9cdd4,#545458);--ok:light-dark(#1b7a34,#30d158);--bad:light-dark(#d70015,#ff6961);--warn:light-dark(#a04a00,#ff9f0a);--bar:light-dark(#f5f5f7cc,#000000b3);--ease:cubic-bezier(.23,1,.32,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-.band{padding:28px max(4vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
-.band+.band{border-top:1px solid var(--line)}
-header.band{padding-block:20px;display:grid;gap:12px}header.band>*{width:100%}header>div{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
-h1{font-size:26px;line-height:1.2;margin:0;font-weight:800}h2{font-size:21px;line-height:1.25;margin:0 0 14px;font-weight:800}h3{font-size:16px;margin:0;font-weight:700}
-p{margin:0}small,.m{color:var(--mute);font-size:14px}a{color:inherit;text-underline-offset:3px}
-a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-#next{background:var(--slab);color:#101418;border-top:0!important}#next>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px 48px;align-items:center}
-#next .t{font-size:clamp(24px,3.6vw,38px);line-height:1.2;font-weight:800;margin:4px 0 6px;text-wrap:balance}
-#al{list-style:none;margin:0;padding:0;display:grid;gap:8px}#al li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-weight:500}
-#al svg{width:20px;height:20px;margin-top:2px}
-#week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-#week section{border-top:3px solid var(--ink);padding-top:10px}
-.p{padding:12px 0;border-bottom:1px solid var(--line)}.p b{display:block;font-weight:700;line-height:1.4;margin:2px 0 6px}
-.ch{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mute)}.ch span{white-space:nowrap}.ch .posted{color:var(--ok)}.ch .failed{color:var(--bad);font-weight:700}
-table{border-collapse:collapse;width:100%}th{text-align:start;font-size:14px;color:var(--mute);font-weight:500;padding:6px 12px 6px 0;border-bottom:1px solid var(--line)}
-td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
-#plat td:first-child{font-weight:700}#plat .n{font-size:22px;font-weight:800;line-height:1.2}
-.bar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 20px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
-.trk{position:relative;height:18px;margin-right:56px}.trk i{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:0 4px 4px 0}.trk em{position:absolute;top:-2px;font:700 14px/22px Manrope;padding-left:6px}
-.trk::after{content:"";position:absolute;top:-6px;bottom:-6px;left:var(--g);border-left:1.5px dashed var(--mute)}
-#charts{display:grid;grid-template-columns:1fr 1fr;gap:40px}#charts svg{display:block;width:100%;height:190px;touch-action:pan-y}
-.cv{font-size:28px;font-weight:800;line-height:1.2}.tip{min-height:22px;font-size:14px;color:var(--mute)}
-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin:0}dt{color:var(--mute);font-size:14px}dd{margin:2px 0 0;font-weight:700}
-button,select,input{font:inherit;font-size:16px;color:inherit}button{min-height:44px;padding:8px 18px;border:1.5px solid var(--ink);border-radius:6px;background:transparent;font-weight:700;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-button.go{background:var(--ink);color:var(--bg)}button:disabled{opacity:.5;cursor:default}.p button{min-height:36px;padding:4px 14px;font-size:14px;margin-top:8px;border-color:var(--line)}
-[hidden]{display:none!important}#back{font-weight:700}
-.ac{padding-block:28px}.ac:first-child{padding-top:0}.ac+.ac{border-top:3px solid var(--ink)}.ac .hd{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:center}.ac .hd h2{margin:0;font-size:24px}.ac .hd a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
-.tag{display:inline-block;border:1.5px solid currentColor;border-radius:4px;padding:0 8px;font-size:14px;margin-left:8px;vertical-align:3px}
-.nx{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px 32px;background:var(--slab);color:#101418;padding:16px 20px;margin:14px 0 4px}.nx b{display:block;font-size:20px;line-height:1.35}.nx ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;align-content:center}.nx li{display:grid;grid-template-columns:20px 1fr;gap:8px;font-weight:700}.nx svg{width:18px;height:18px;margin-top:3px}
-.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 28px}.pf>div{padding:14px 0;border-bottom:1px solid var(--line)}.pf .n{font-size:26px;font-weight:800;line-height:1.25}.pf .no{font-size:17px;font-weight:500;color:var(--mute);line-height:1.9}.pf p{font-size:14px}.pf .g{color:var(--ok)}.pf .b{color:var(--bad);font-weight:700}
-dialog{border:0;border-radius:10px;padding:24px;width:min(440px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}dialog h2{margin-bottom:6px}dialog label{display:block;margin-top:14px;font-weight:700}dialog input:not([type=checkbox]),dialog select{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg)}
-fieldset{border:0;padding:0;margin:14px 0 0}legend{font-weight:700;padding:0}dialog fieldset label{display:flex;gap:10px;align-items:center;min-height:44px;margin:0;font-weight:500}input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
-.act{display:flex;gap:10px;margin-top:20px}#err{color:var(--bad);margin-top:12px;font-weight:700}#msg{background:var(--ink);color:var(--bg);padding-block:12px}#msg:empty{display:none}
-summary{cursor:pointer;padding:10px 0;font-size:14px;color:var(--mute)}
-@media(max-width:900px){#week{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.nx{grid-template-columns:1fr;margin-inline:-16px;padding-inline:16px}.pf{grid-template-columns:1fr 1fr;gap:0 20px}#next>div,#charts,#week,dl{grid-template-columns:1fr}#week{gap:18px}.bar{grid-template-columns:1fr}
-#plat thead{display:none}#plat tr{display:grid;grid-template-columns:7.5em 1fr;border-bottom:1px solid var(--line);padding:10px 0}#plat td{border:0;padding:2px 8px 2px 0}#plat td:nth-child(n+3){grid-column:2}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.12;letter-spacing:-.02em;font-weight:700}h2{font-size:21px;line-height:1.3;letter-spacing:-.01em;font-weight:600}h3{font-size:16px;font-weight:600}
+.m{color:var(--mute)}.s{font-size:14px;line-height:1.45}.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+a{color:var(--link);text-decoration:none}
+@media(hover:hover) and (pointer:fine){a:hover{text-decoration:underline}button.g:hover{background:var(--fill)}}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button,select,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;min-height:44px;transition:transform .14s var(--ease)}button:active{transform:scale(.97)}
+.b{padding:8px 20px;border-radius:99px;background:var(--fill);font-weight:500}.b.go{background:#0071e3;color:#fff}.b.red{background:light-dark(#d70015,#c9252d);color:#fff}.b:disabled{opacity:.5}
+button.g{color:var(--link);padding:6px 12px;border-radius:99px}
+#top{position:sticky;top:0;z-index:5;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+#top>div{max-width:1080px;margin:auto;padding:8px 24px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}#top b{font-weight:600}#upd{text-align:end}
+.seg{display:inline-flex;background:var(--fill);border-radius:10px;padding:2px}.seg button{min-height:36px;padding:4px 18px;border-radius:8px;font-size:15px;font-weight:500;white-space:nowrap}.seg [aria-selected=true],.seg [aria-pressed=true]{background:var(--seg);box-shadow:0 1px 4px #0000001f;font-weight:600}
+#tabs svg{display:none}
+main{max-width:1080px;margin:auto;padding:44px 24px 80px}
+.hd{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between;margin-bottom:28px}.hd p{margin-top:6px;font-size:17px;color:var(--mute)}
+.pick{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start}
+.card{background:var(--card);border-radius:20px;padding:24px}.card+.card,.grid+.card,.gt+.card{margin-top:0}
+.ah{display:flex;gap:14px;align-items:center}.av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-size:20px;font-weight:600}.ah>div{flex:1}
+.nx{margin:20px 0 6px;padding:16px 18px;border-radius:14px;background:var(--bg)}:root .nx{background:light-dark(#f5f5f7,#2c2c2e)}.nx b{display:block;font-size:18px;line-height:1.4;font-weight:600;margin-top:2px}
+.al{margin-top:14px;display:grid;gap:6px}.al li{display:grid;grid-template-columns:20px 1fr;gap:8px}.al svg{width:18px;height:18px;margin-top:3px}
+.rows>li,.rows>div{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}.rows>:last-child{border:0;padding-bottom:0}.rows .r{text-align:end;flex:none}.rows .n{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.more{display:block;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);width:100%;text-align:center;color:var(--link);border-radius:0}
+.gt{font-size:17px;font-weight:600;margin:32px 0 10px;padding-inline:4px}.gt:first-child{margin-top:0}
+main .day,main .card.rows{padding-block:6px}.rows.card>:last-child{padding-bottom:13px}.br a{color:inherit}.day .p{display:grid;grid-template-columns:64px 1fr auto;gap:4px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.day .p:last-child{border:0}.day time{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}.day b{font-weight:500;font-size:17px;line-height:1.4}.pf{display:flex;flex-wrap:wrap;gap:2px 12px}.pf span{white-space:nowrap}
+.big{font-size:40px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-top:4px}.ch svg{display:block;width:100%;height:180px;touch-action:pan-y;margin-top:10px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 28px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}.br:last-child{border:0}.trk{position:relative;height:10px;margin-right:58px;border-radius:5px}.trk i{position:absolute;inset:0 auto 0 0;background:var(--soft);border-radius:5px}.trk i.hit{background:var(--blue)}.trk em{position:absolute;top:-7px;padding-left:8px;font:600 14px/24px inherit;font-style:normal;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.trk::after{content:"";position:absolute;top:-8px;bottom:-8px;left:var(--g);border-left:1.5px dashed var(--mute)}
+summary{cursor:pointer;color:var(--link);font-size:14px;padding:12px 0 4px}table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px 0;border-bottom:1px solid var(--line)}td+td{text-align:end;font-variant-numeric:tabular-nums}
+.sw{flex:none;width:52px;height:44px;min-height:44px;padding:0;position:relative}.sw::before{content:"";position:absolute;inset:6px 0;border-radius:16px;background:var(--soft);transition:background-color .2s}.sw::after{content:"";position:absolute;top:8px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0004;transition:transform .2s var(--ease)}.sw[aria-checked=true]::before{background:light-dark(#34c759,#30d158)}.sw[aria-checked=true]::after{transform:translateX(20px)}
+dialog{border:0;border-radius:22px;padding:28px;width:min(420px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0004;transition:opacity .2s var(--ease),transform .2s var(--ease)}@starting-style{dialog[open]{opacity:0;transform:scale(.96)}}dialog::backdrop{background:#00000059}
+dialog h2{margin-bottom:6px}#db>label{display:block;margin-top:16px;font-size:14px;color:var(--mute)}#db>input,#db>select{display:block;width:100%;min-height:46px;margin-top:6px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:light-dark(#f5f5f7,#2c2c2e);color:var(--ink);font-size:16px}
+fieldset{border:0;padding:0;margin:16px 0 0}legend{font-size:14px;color:var(--mute);padding:0}fieldset label{display:flex;gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--line)}fieldset label:last-child{border:0}input[type=checkbox]{width:20px;height:20px;accent-color:#0071e3}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}#err{color:var(--bad);font-size:14px;margin-top:12px}#err:empty{display:none}
+#msg{position:fixed;left:50%;bottom:32px;z-index:9;translate:-50% 0;max-width:calc(100vw - 32px);width:max-content;padding:12px 22px;border-radius:22px;background:var(--ink);color:var(--bg);font-size:15px}#msg:empty{display:none}
+@media(max-width:700px){#top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}#top>div{grid-template-columns:1fr auto;padding:10px 20px}main{padding:28px 16px calc(110px + env(safe-area-inset-bottom,0px))}.card{padding:20px;border-radius:18px}
+#tabs{position:fixed;inset:auto 0 0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);border-radius:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:light-dark(#f9f9fb,#161617);border-top:1px solid var(--line)}#tabs button{padding:4px;font-size:13px;color:var(--mute);display:grid;justify-items:center;gap:2px}#tabs svg{display:block;width:24px;height:24px}#tabs [aria-selected=true]{background:none;box-shadow:none;color:var(--link)}
+#msg{bottom:96px}.day .p{grid-template-columns:52px 1fr auto;gap:4px 10px}.br{grid-template-columns:1fr}.trk{margin-block:4px 6px}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important}}
 </style></head><body>
-<header class="band"><div><h1 id="nm"></h1><small id="upd"></small></div></header><div class="band" id="msg" role="status"></div>
-<main>
-<section class="band" id="all" hidden></section>
-<div id="one" hidden>
-<section class="band" id="next"><div><div id="nx"></div><ul id="al"></ul></div></section>
-<section class="band"><h2>接下來的排程</h2><div id="week"></div></section>
-<section class="band"><h2>各平台現況</h2><table id="plat"><thead><tr><th>平台</th><th>追蹤數</th><th>最近一次發片</th><th>備註</th></tr></thead><tbody></tbody></table></section>
-<section class="band"><h2>最近 10 支在 IG 觸及多少人</h2><p class="m" id="gn"></p><div id="reach"></div></section>
-<section class="band"><h2>追蹤數變化</h2><div id="charts"></div></section>
-<section class="band"><h2>目前的設定</h2><dl id="set"></dl><div class="act" id="sa"></div></section>
-</div></main><dialog id="dlg" aria-labelledby="dt"><form id="df" novalidate><h2 id="dt"></h2><div id="db"></div><p id="err" role="alert"></p><div class="act"><button class="go" id="dgo"></button><button type="button" id="dno">取消</button></div></form></dialog>
+<header id="top"><div><b>帳號後台</b><nav class="seg" id="tabs" role="tablist" aria-label="分頁"></nav><span class="s m" id="upd"></span></div></header>
+<main id="v" role="tabpanel" tabindex="-1"></main>
+<div id="msg" role="status"></div>
+<dialog id="dlg" aria-labelledby="dt"><form id="df" novalidate><h2 id="dt"></h2><div id="db"></div><p id="err" role="alert"></p><div class="act"><button type="button" class="b" id="dno">取消</button><button class="b go" id="dgo"></button></div></form></dialog>
 <script>{
 const N={instagram:'IG',facebook:'FB',youtube:'YouTube',tiktok:'TikTok',threads:'Threads',twitter:'X'},FULL={...N,instagram:'Instagram',facebook:'Facebook 粉專'};
-const ST={posted:['✓','已發'],pending:['○','待發'],scheduled:['○','已交給 Buffer'],failed:['✕','沒發成功'],paused:['⏸\uFE0E','暫停中'],off:['–','不發']};
+const ST={posted:['ok','已發'],pending:['m','待發'],scheduled:['m','已交給 Buffer'],failed:['bad','沒發成功'],paused:['warn','暫停中'],off:['m','不發']};
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),$=i=>document.getElementById(i),F=n=>n==null?'讀不到':n.toLocaleString('en-US');
 const W='日一二三四五六',P=s=>({d:s.slice(0,10),md:+s.slice(5,7)+'/'+ +s.slice(8,10),t:s.slice(11,16),w:W[new Date(s.slice(0,10)+'T00:00Z').getUTCDay()]}),when=s=>{if(!s)return'還沒有時間';const p=P(s);return`${p.md}（${p.w}）${p.t}`};
 const U=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${E(u)}">${t}</a>`:t;
-const ic={ok:'<path d="M4 10.5l4 4 8-9"/>',bad:'<path d="M10 3v9M10 16v.6"/>'};
-let D,cur=-1,todo;
+const TAB=[['home','總覽','<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>'],['schedule','排程','<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'],['stats','成效','<path d="M5 20v-7M12 20V4M19 20v-11"/>'],['setup','設定','<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>']];
+const mark=(k,t)=>`<li class="${k?'':'warn'}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${k?'<path d="M4 10.5l4 4 8-9"/>':'<path d="M10 2.8L18 17H2zM10 8v4M10 14.4v.1"/>'}</svg><span>${E(t)}</span></li>`;
+let D,cur=0,tab='home',todo,tt;
 const inl=$('data');
 async function load(){if(inl)D=JSON.parse(inl.textContent);else{const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw r.status;D=await r.json()}route()}
-const route=()=>{const m=/^#account-(\d+)$/.exec(location.hash),i=m?m[1]-1:-1;cur=D.accounts[i]?i:-1;$('all').hidden=cur>=0;$('one').hidden=cur<0;cur<0?home():show()};
-addEventListener('hashchange',()=>{if(D){$('msg').textContent='';route();scrollTo(0,0)}});
+const toast=t=>{$('msg').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('msg').textContent='',7000)};
+function route(){const m=/^#(home|schedule|stats|setup)(?:-(\d+))?$/.exec(location.hash);tab=m?m[1]:'home';cur=D.accounts[(m?.[2]||1)-1]?(m?.[2]||1)-1:0;
+$('upd').textContent=`${when(D.generated_at)} 更新`;$('tabs').innerHTML=TAB.map(([k,t,i])=>`<button role="tab" data-t="${k}" aria-selected="${k==tab}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${i}</svg>${t}</button>`).join('');
+({home,schedule,stats,setup})[tab]()}
+const go=(t,i=cur)=>{const h=`#${t}-${i+1}`;if(location.hash!=h)location.hash=h};
+addEventListener('hashchange',()=>{if(D){route();scrollTo(0,0)}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
 const ask=(t,body,go,f)=>{$('dt').textContent=t;$('db').innerHTML=body;$('dgo').textContent=go;$('dgo').disabled=false;$('err').textContent='';todo=f;$('dlg').showModal()};
 $('dno').addEventListener('click',()=>$('dlg').close());
 $('df').addEventListener('submit',async e=>{e.preventDefault();const[u,b]=todo();if(inl){$('err').textContent='這是預覽，沒有真的存。上線後才會改到排程。';return}
-$('dgo').disabled=true;$('err').textContent='';try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...b,repo:D.accounts[cur].repo})}),j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'沒有存進去，可能要重新登入。');$('dlg').close();$('msg').innerHTML=`<p>${E(j.ok)}</p>`;await load()}catch(x){$('err').textContent=x.message||'連不上後台。'}$('dgo').disabled=false});
+$('dgo').disabled=true;$('err').textContent='';try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...b,repo:D.accounts[cur].repo})}),j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'沒有存進去，可能要重新登入。');$('dlg').close();toast(j.ok);await load()}catch(x){$('err').textContent=x.message||'連不上後台。'}$('dgo').disabled=false});
 const box=(n,v,t,on)=>`<label><input type="checkbox" name="${n}" value="${E(v)}" ${on?'checked':''}>${E(t)}</label>`,got=n=>[...document.querySelectorAll(`#db [name=${n}]:checked`)].map(x=>x.value);
 function edit(A,p){const at=P(p.at),buf=A.via=='buffer',off=s=>p.states[s]=='off'||!p.states[s];
 const pl=buf?A.services.map(s=>[s,FULL[s]||s,!off(s)]):[['instagram','Instagram 和 Facebook 粉專（一起發）',!off('instagram')],...(p.states.youtube?[['youtube','YouTube',!off('youtube')]]:[])];
-ask('改這一支',`<p>${E(p.title)}</p><label for="fd">日期</label><input id="fd" type="date" value="${at.d}"><label for="ft">時間</label>${A.times?`<select id="ft">${[...new Set([...A.times,at.t])].sort().map(t=>`<option ${t==at.t?'selected':''}>${t}</option>`).join('')}</select>`:`<input id="ft" type="time" value="${at.t}">`}<fieldset><legend>發到哪裡</legend>${pl.map(x=>box('sv',...x)).join('')}</fieldset>`,'存起來',()=>['/api/post',{key:p.key,was:`${at.d} ${at.t}`,date:$('fd').value,time:$('ft').value,services:got('sv')}])}
+ask('編輯排程',`<p class="m">${E(p.title)}</p><label for="fd">日期</label><input id="fd" type="date" value="${at.d}"><label for="ft">時間</label>${A.times?`<select id="ft">${[...new Set([...A.times,at.t])].sort().map(t=>`<option ${t==at.t?'selected':''}>${t}</option>`).join('')}</select>`:`<input id="ft" type="time" value="${at.t}">`}<fieldset><legend>發到哪裡</legend>${pl.map(x=>box('sv',...x)).join('')}</fieldset>`,'儲存',()=>['/api/post',{key:p.key,was:`${at.d} ${at.t}`,date:$('fd').value,time:$('ft').value,services:got('sv')}])}
+
 function facts(A){
-const now=Date.parse(D.generated_at),T=p=>Date.parse(p.at),M=A.manual?.tiktok;
-const open=p=>Object.values(p.states).some(s=>s=='pending'||s=='scheduled'||s=='paused'),held=p=>Object.values(p.states).includes('paused');
-const up=A.posts.filter(p=>open(p)),past=A.posts.filter(p=>p.ig).reverse(),fail=A.posts.filter(p=>Object.values(p.states).includes('failed')),late=up.filter(p=>!held(p)&&T(p)<now-3*36e5),can=D.can_edit||!!inl;
-const man=(M?.posts||[]).filter(p=>T(p)>now).map(p=>({at:p.at,title:p.title,hand:1}));
-const n=up.find(p=>T(p)>=now&&!held(p));
-const last=up.at(-1),days=last?(T(last)-now)/864e5:0,al=[];if(A.paused)al.push([0,'發片暫停中']);
-al.push(last?[days>=3,`還有 ${up.length} 支排好，最後一支 ${when(last.at)}${days<3?'，不到 3 天就發完':''}`]:[0,'排程是空的']);
-al.push(late.length?[0,`${late.length} 支過了時間還沒發：${late.map(p=>p.title).join('、')}`]:[1,'沒有過時未發的影片']);
-al.push(fail.length?[0,`近 14 天有 ${fail.length} 支在某個平台沒發成功`]:[1,'近 14 天自動發的平台都有發出去']);
-const r=A.runs||{},bad=[['publish.yml','發片程式'],['insights-daily.yml','抓數據程式']].map(([k,t])=>!r[k]?`${t}讀不到狀態`:r[k].ok?'':`${t}上次執行失敗`).filter(Boolean);
-al.push(bad.length?[0,bad.join('、')]:[1,`自動發片程式正常，上次執行 ${when(r['publish.yml'].at)}`]);
-al.sort((a,b)=>a[0]-b[0]);
-const lastOf=s=>A.posts.filter(p=>['posted','failed'].includes(p.states[s])).at(-1),lp=s=>{const p=lastOf(s);return p?`${p.states[s]=='failed'?'沒發成功，':''}`+`${when(p.at)}<br><span class="m">${U(p.links[s],E(p.title))}</span>`:'近 14 天沒有'};
-const fo=s=>{const a=A.followers[s];return a?.length?a.at(-1)[1]:null},wk=s=>{const a=A.followers[s];if(!a?.length)return'';const e=a.at(-1),c=Date.parse(e[0])-6048e5,b=a.filter(x=>Date.parse(x[0])<=c).at(-1);return b?`${P(b[0]).md} 以來 ${e[1]>=b[1]?'+':''}${e[1]-b[1]}`:''};
-const line=(c,t)=>`<p class="${c}">${t}</p>`,sum=s=>{const p=lastOf(s);if(!p)return line('m','近 14 天沒有發');const d=`${P(p.at).md} ${P(p.at).t}`;if(p.states[s]=='failed')return line('b',`✕ ${d} 沒發成功`);
-const v=s=='instagram'&&p.ig?.reach!=null?`觸及 ${F(p.ig.reach)} 人`:s=='youtube'&&p.yt?`觀看 ${F(p.yt.views)} 次`:'這支成效還讀不到';return line('g',`✓ ${d} 已發`)+line('m',v)};
-const R=A.services.map(s=>[FULL[s]||s,fo(s),wk(s),lp(s),{instagram:A.stats_at?`數據 ${when(A.stats_at)} 讀的`:'還沒有數據',youtube:A.yt_stats_at?`數據 ${when(A.yt_stats_at)} 讀的`:'還沒有數據',facebook:'會自動發，目前沒有抓粉專的數據'}[s]||'',sum(s)]);
-if(M){const tp=M.posts.filter(p=>T(p)<=now).at(-1),L=M.live,v=L&&tp&&L.videos.find(v=>v.title.includes(tp.match));R.push(['TikTok',L?L.followers:M.followers,`${P(L?L.at:M.as_of).md} 讀的`,tp?`${when(tp.at)}${v?'':' 排定'}<br><span class="m">${E(tp.title)}</span>`:'',v?`已發出，目前 ${F(v.views)} 次觀看`:L?'公開頁面上還沒看到這支':'這次讀不到 TikTok，確認不了有沒有發出去',tp?v?line('g',`✓ ${P(tp.at).md} ${P(tp.at).t} 已發`)+line('m',`觀看 ${F(v.views)} 次`):line('m',`${P(tp.at).md} 有排，還沒確認發出`):''])}
-if(M)R.push(['Threads',null,'','讀不到','還沒接，發文目前是手動',line('m','還沒接，發文是手動')]);
-return{now,T,up,past,man,can,n,al,R,fo,wk,lastOf}}
-const mark=(k,t)=>`<li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" role="img" aria-label="${k?'正常':'要注意'}">${k?ic.ok:ic.bad}</svg><span>${E(t)}</span></li>`;
-function home(){
-$('nm').textContent='所有帳號';$('upd').textContent=`${D.accounts.length} 個帳號，資料讀到 ${when(D.generated_at)}`;
-$('all').innerHTML=D.accounts.map((A,i)=>{const f=facts(A),w=f.al.filter(a=>!a[0]);
-return`<article class="ac"><div class="hd"><h2>${E(A.name)} @${E(A.handle)}${A.sample?'<span class="tag">範例，不是真的帳號</span>':''}</h2><a href="#account-${i+1}">看排程和設定</a></div>
-<div class="nx"><div>${f.n?`下一支，${when(f.n.at)}<b>${E(f.n.title)}</b>`:`<b>${A.paused?'暫停發片中':'沒有排好的影片'}</b>`}</div><ul>${w.length?w.map(a=>mark(...a)).join(''):mark(1,`一切正常，還有 ${f.up.length} 支排好`)}</ul></div>
-<div class="pf">${f.R.map(r=>`<div><h3>${E(r[0])}</h3><div class="${r[1]==null?'no':'n'}">${r[1]==null?'追蹤數讀不到':F(r[1])}</div><p class="m">${r[1]==null?'&nbsp;':E(r[2])||'&nbsp;'}</p>${r[5]}</div>`).join('')}</div></article>`}).join('')}
-function show(){
-const A=D.accounts[cur],{now,T,up,past,man,can,n,al,R,fo,wk}=facts(A);
-$('nm').textContent=`${A.name} @${A.handle}`+(A.sample?'（範例）':'');$('upd').innerHTML=`<a id="back" href="#all">回所有帳號</a>　資料讀到 ${when(D.generated_at)}`;
-$('nx').innerHTML=n?`<p>下一支</p><p class="t">${E(n.title)}</p><p>${when(n.at)}，發到 ${Object.keys(n.states).filter(s=>n.states[s]!='off').map(s=>N[s]||E(s)).join('、')}</p>`:A.paused?'<p class="t">暫停發片中</p><p>按下面的「恢復發片」才會繼續發。</p>':'<p class="t">沒有排好的影片</p><p>到 Claude 補片，排好就會出現在這裡。</p>';
-$('al').innerHTML=al.map(a=>mark(...a)).join('');
-const g={};[...up,...man].sort((a,b)=>T(a)-T(b)).forEach(p=>(g[p.at.slice(0,10)]??=[]).push(p));
-const chips=p=>p.hand?'<span>○ TikTok 手動排程</span>':Object.entries(p.states).map(([s,v])=>`<span class="${E(v)}">${(ST[v]||ST.pending)[0]} ${N[s]||E(s)} ${(ST[v]||ST.pending)[1]}</span>`).join('');
-$('week').innerHTML=Object.entries(g).map(([d,ps])=>`<section><h3>${P(d).md}（${P(d).w}）${d==D.generated_at.slice(0,10)?' 今天':''}</h3>${ps.map(p=>`<div class="p"><small>${P(p.at).t}</small><b>${E(p.title)}</b><div class="ch">${chips(p)}</div>${can&&!p.hand&&!p.handed&&Object.values(p.states).every(s=>s!='posted'&&s!='failed')?`<button data-k="${A.posts.indexOf(p)}">改</button>`:''}</div>`).join('')}</section>`).join('')||'<p>目前沒有排程。</p>';
-$('plat').tBodies[0].innerHTML=R.map(r=>`<tr><td>${E(r[0])}</td><td><span class="${r[1]==null?'m':'n'}">${F(r[1])}</span> <small>${E(r[2])}</small></td><td>${r[3]}</td><td class="m">${E(r[4])}</td></tr>`).join('');
-const ten=past.slice(0,10),mx=Math.max(A.goal_reach*1.1,...ten.map(p=>p.ig.reach||0)),hit=ten.filter(p=>p.ig.reach>=A.goal_reach).length;
-$('gn').textContent=!ten.length?'還沒有數據。':`虛線是 ${F(A.goal_reach)} 人的目標，目前 ${ten.length} 支裡有 ${hit} 支超過。這是到讀取時為止的累計，正式判定看的是發片後 48 小時。`;
-$('reach').style.setProperty('--g',A.goal_reach/mx*100+'%');
-$('reach').innerHTML=ten.map(p=>`<div class="bar"><div><b>${U(p.links.instagram,E(p.title))}</b><br><small>${when(p.at)}｜收藏 ${F(p.ig.saved)}、分享 ${F(p.ig.shares)}${p.yt?`｜YouTube 觀看 ${F(p.yt.views)}`:''}</small></div><div class="trk"><i style="width:${(p.ig.reach||0)/mx*100}%"></i><em style="left:${(p.ig.reach||0)/mx*100}%">${F(p.ig.reach)}</em></div></div>`).join('');
-const C=['instagram','youtube'].filter(s=>A.followers[s]?.length>1);
-$('charts').innerHTML=!C.length?'<p class="m">還沒有數據。</p>':C.map((s,i)=>`<div><h3>${FULL[s]}${s=='youtube'?'訂閱':'追蹤'}</h3><p class="cv">${F(fo(s))}</p><p class="tip" id="tip${i}"></p><svg id="c${i}" tabindex="0" role="img" aria-label="${FULL[s]} 從 ${A.followers[s][0][1]} 到 ${fo(s)}"></svg><details><summary>看每天的數字</summary><table>${A.followers[s].slice().reverse().map(x=>`<tr><td>${P(x[0]).md}</td><td>${F(x[1])}</td></tr>`).join('')}</table></details></div>`).join('');
-C.forEach((s,i)=>{const a=A.followers[s],svg=$('c'+i),tip=$('tip'+i),x0=Date.parse(a[0][0]),x1=Date.parse(a.at(-1)[0]);let sel=null,X;
+const now=Date.parse(D.generated_at),T=p=>Date.parse(p.at),M=A.manual?.tiktok,has=(p,v)=>Object.values(p.states).includes(v);
+const up=A.posts.filter(p=>has(p,'pending')||has(p,'scheduled')||has(p,'paused')),past=A.posts.filter(p=>p.ig).reverse(),fail=A.posts.filter(p=>has(p,'failed')),late=up.filter(p=>!has(p,'paused')&&T(p)<now-3*36e5);
+const man=(M?.posts||[]).filter(p=>T(p)>now).map(p=>({at:p.at,title:p.title,hand:1})),n=up.find(p=>T(p)>=now&&!has(p,'paused')),last=up.at(-1),days=last?(T(last)-now)/864e5:0,al=[],r=A.runs||{};
+if(A.paused)al.push('發片暫停中');
+if(!last)al.push('排程是空的');else if(days<3)al.push(`只剩 ${up.length} 支，${when(last.at)} 就發完`);
+if(late.length)al.push(`${late.length} 支過了時間還沒發：${late.map(p=>p.title).join('、')}`);
+fail.forEach(p=>al.push(`${P(p.at).md}「${p.title}」在 ${Object.keys(p.states).filter(s=>p.states[s]=='failed').map(s=>N[s]||s).join('、')} 沒發成功`));
+[['publish.yml','發片程式'],['insights-daily.yml','抓數據的程式']].forEach(([k,t])=>{if(!r[k])al.push(`${t}讀不到狀態`);else if(!r[k].ok)al.push(`${t}上次執行失敗`)});
+const fo=s=>A.followers[s]?.at(-1)?.[1]??null,wk=s=>{const a=A.followers[s];if(!a?.length)return'';const e=a.at(-1),c=Date.parse(e[0])-6048e5,b=a.filter(x=>Date.parse(x[0])<=c).at(-1);return b?`${P(b[0]).md} 以來 ${e[1]>=b[1]?'+':''}${e[1]-b[1]}`:''};
+const pf=A.services.map(s=>{const p=A.posts.filter(p=>['posted','failed'].includes(p.states[s])).at(-1),o={name:FULL[s]||s,n:fo(s),sub:wk(s),c:'m',t:'近 14 天沒有發'};if(!p)return o;
+const d=`${P(p.at).md} ${P(p.at).t}`;if(p.states[s]=='failed')return{...o,c:'bad',t:`${d} 沒發成功`};
+return{...o,c:'ok',t:`${d} 已發`,x:s=='instagram'&&p.ig?.reach!=null?`觸及 ${F(p.ig.reach)} 人`:s=='youtube'&&p.yt?`觀看 ${F(p.yt.views)} 次`:'成效還讀不到'}});
+if(M){const p=M.posts.filter(p=>T(p)<=now).at(-1),L=M.live,v=L&&p&&L.videos.find(v=>v.title.includes(p.match)),d=p&&`${P(p.at).md} ${P(p.at).t}`;
+pf.push({name:'TikTok',n:L?L.followers:M.followers,sub:`${P(L?L.at:M.as_of).md} 讀的`,c:v?'ok':'m',t:!p?'還沒有發':v?`${d} 已發`:`${d} 有排，還沒確認發出`,x:v&&`觀看 ${F(v.views)} 次`});pf.push({name:'Threads',n:null,sub:'',c:'m',t:'還沒接，發文是手動'})}
+return{now,T,up,past,man,n,al,pf,fo,wk,r}}
+const head=(t,sub,pick)=>`<div class="hd"><div><h1>${t}</h1><p>${sub}</p></div>${pick&&D.accounts.length>1?`<div class="pick"><div class="seg" id="pk" role="group" aria-label="帳號">${D.accounts.map((a,i)=>`<button data-a="${i}" aria-pressed="${i==cur}">${E(a.name)}${a.sample?'（範例）':''}</button>`).join('')}</div></div>`:''}</div>`;
+const who=A=>`@${E(A.handle)}${A.sample?'，範例資料，不是真的帳號':''}`;
+function home(){const fs=D.accounts.map(facts),bad=fs.filter(f=>f.al.length).length;
+$('v').innerHTML=head('總覽',`${D.accounts.length} 個帳號，${bad?`${bad} 個有事要注意`:'都正常'}`)+`<div class="grid">${D.accounts.map((A,i)=>{const f=fs[i];return`<article class="card"><div class="ah"><span class="av" aria-hidden="true">${E(A.name[0])}</span><div><h2>${E(A.name)}</h2><p class="s m">${who(A)}</p></div></div>
+<div class="nx"><span class="s m">${f.n?`下一支，${when(f.n.at)}`:'下一支'}</span><b>${f.n?E(f.n.title):A.paused?'暫停發片中':'還沒有排'}</b></div>
+<ul class="al s">${f.al.length?f.al.map(t=>mark(0,t)).join(''):mark(1,`一切正常，還有 ${f.up.length} 支排好`)}</ul>
+<ul class="rows">${f.pf.map(p=>`<li><div><h3>${E(p.name)}</h3><p class="s"><span class="${p.c}">${E(p.t)}</span>${p.x?`<span class="m">，${E(p.x)}</span>`:''}</p></div><div class="r"><div class="${p.n==null?'s m':'n'}">${p.n==null?'追蹤數讀不到':F(p.n)}</div>${p.n==null?'':`<p class="s m">${E(p.sub)}</p>`}</div></li>`).join('')}</ul>
+<button class="more" data-go="schedule" data-i="${i}">看排程</button></article>`}).join('')}</div>`}
+function schedule(){const A=D.accounts[cur],f=facts(A),g={};[...f.up,...f.man].sort((a,b)=>f.T(a)-f.T(b)).forEach(p=>(g[p.at.slice(0,10)]??=[]).push(p));
+const today=D.generated_at.slice(0,10),can=p=>(D.can_edit||inl)&&!p.hand&&!p.handed&&Object.values(p.states).every(s=>s!='posted'&&s!='failed');
+const chip=p=>{if(p.hand)return'<span>TikTok，在網頁手動排的</span>';const o={};Object.entries(p.states).forEach(([s,v])=>(o[v]??=[]).push(N[s]||s));return Object.entries(o).map(([v,a])=>`<span class="${(ST[v]||ST.pending)[0]}">${E(a.join('、'))} ${(ST[v]||ST.pending)[1]}</span>`).join('')};
+$('v').innerHTML=head('排程',`${who(A)}，還有 ${f.up.length} 支`,1)+(Object.entries(g).map(([d,ps])=>`<h2 class="gt">${d==today?'今天，':''}${P(d).md}（${P(d).w}）</h2><div class="card day">${ps.map(p=>`<div class="p"><time>${P(p.at).t}</time><div><b>${E(p.title)}</b><div class="pf s m">${chip(p)}</div></div>${can(p)?`<button class="g" data-k="${A.posts.indexOf(p)}" aria-label="編輯 ${E(p.title)}">編輯</button>`:''}</div>`).join('')}</div>`).join('')||'<div class="card"><h2>還沒有排片</h2><p class="m">到 Claude 做好片、排進去，就會出現在這裡。</p></div>')}
+function stats(){const A=D.accounts[cur],f=facts(A),C=['instagram','youtube'].filter(s=>A.followers[s]?.length>1),ten=f.past.slice(0,10),mx=Math.max(A.goal_reach*1.1,...ten.map(p=>p.ig.reach||0)),hit=ten.filter(p=>p.ig.reach>=A.goal_reach).length;
+$('v').innerHTML=head('成效',`${who(A)}，IG 數據 ${when(A.stats_at)} 讀的`,1)+(C.length?`<div class="grid">${C.map((s,i)=>`<section class="card ch"><h3 class="m">${FULL[s]} ${s=='youtube'?'訂閱':'追蹤'}</h3><p class="big">${F(f.fo(s))}</p><p class="s m" id="tip${i}"></p><svg id="c${i}" tabindex="0" role="img" aria-label="${FULL[s]} 從 ${A.followers[s][0][1]} 到 ${f.fo(s)}"></svg><details><summary>看每天的數字</summary><table>${A.followers[s].slice().reverse().map(x=>`<tr><td>${P(x[0]).md}</td><td>${F(x[1])}</td></tr>`).join('')}</table></details></section>`).join('')}</div>`:'')+
+`<h2 class="gt">最近 ${ten.length} 支在 IG 觸及多少人</h2><section class="card" style="--g:${A.goal_reach/mx*100}%">${ten.length?`<p class="s m">虛線是目標 ${F(A.goal_reach)} 人，${hit} 支超過。這是目前的累計，正式判定看發片後 48 小時。</p>`+ten.map(p=>`<div class="br"><div><h3>${U(p.links.instagram,E(p.title))}</h3><p class="s m">${when(p.at)}，收藏 ${F(p.ig.saved)}、分享 ${F(p.ig.shares)}${p.yt?`，YouTube 觀看 ${F(p.yt.views)}`:''}</p></div><div class="trk"><i class="${p.ig.reach>=A.goal_reach?'hit':''}" style="width:${(p.ig.reach||0)/mx*100}%"></i><em style="left:${(p.ig.reach||0)/mx*100}%">${F(p.ig.reach)}</em></div></div>`).join(''):'<p class="m">還沒有數據。</p>'}</section>`;
+C.forEach((s,i)=>chart(A.followers[s],$('c'+i),$('tip'+i),f.wk(s)))}
+function chart(a,svg,tip,idle){const x0=Date.parse(a[0][0]),x1=Date.parse(a.at(-1)[0]);let sel=null,X;
 const top=[50,100,200,250,500,1000,2000,5000,1e4,5e4,1e5,1e6].find(v=>v>=a.at(-1)[1]*1.02)||a.at(-1)[1]*1.1;
-const draw=()=>{const w=svg.clientWidth,h=190,l=44,b=164;if(!w)return;X=d=>l+(w-l-8)*(Date.parse(d)-x0)/(x1-x0);const Y=v=>b-(b-10)*v/top,pt=a.map(d=>X(d[0]).toFixed(1)+','+Y(d[1]).toFixed(1)),k=a[sel??a.length-1];
-svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=[0,.5,1].map(f=>`<path d="M${l} ${Y(top*f)}H${w-8}" stroke="var(--line)"/><text x="${l-8}" y="${Y(top*f)+5}" text-anchor="end" font-size="13" fill="var(--mute)">${F(top*f)}</text>`).join('')+`<path d="M${pt.join('L')}L${w-8},${b}L${l},${b}Z" fill="var(--blue)" opacity=".1"/><path d="M${pt.join('L')}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/>${sel==null?'':`<path d="M${X(k[0])} 10V${b}" stroke="var(--mute)"/>`}<circle cx="${X(k[0])}" cy="${Y(k[1])}" r="5" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/><text x="${l}" y="184" font-size="13" fill="var(--mute)">${P(a[0][0]).md}</text><text x="${w-8}" y="184" text-anchor="end" font-size="13" fill="var(--mute)">${P(a.at(-1)[0]).md}</text>`;
-tip.textContent=sel==null?wk(s):`${P(k[0]).md}：${F(k[1])}`};
-const go=j=>{sel=j;draw()};svg.addEventListener('pointermove',e=>{const x=e.clientX-svg.getBoundingClientRect().left;let b=0;a.forEach((d,j)=>{if(Math.abs(X(d[0])-x)<Math.abs(X(a[b][0])-x))b=j});go(b)});svg.addEventListener('pointerleave',()=>go(null));
-svg.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(Math.max(0,Math.min(a.length-1,(sel??a.length-1)+d)))}});svg.addEventListener('blur',()=>go(null));
-const ro=new ResizeObserver(draw);ro.observe(svg)});
-$('set').innerHTML=[['發片時段',A.slots.join('、')],['自動發的平台',A.services.map(s=>FULL[s]||s).join('、')],['還有幾支待發',up.length+' 支']].map(([a,b])=>`<div><dt>${a}</dt><dd>${E(b)}</dd></div>`).join('');
-$('sa').innerHTML=can?`<button class="go" id="bp">${A.paused?'恢復發片':'暫停發片'}</button>${A.can_slots?'<button id="bs">改時段</button>':''}`:'';
-if(can){$('bp').onclick=()=>A.paused?ask('恢復發片？','<p>停住的影片會照原本的時間發。時間已經過的會繼續停著，要先改時間。</p>','恢復發片',()=>['/api/pause',{on:false}]):ask('暫停發片？',`<p>@${E(A.handle)} 所有還沒發的都會停住，直到你按恢復。${A.via=='buffer'?'已經交給 Buffer 的停不了，要到 Buffer 網站取消。':''}TikTok 網頁上手動排的不受影響。</p>`,'暫停發片',()=>['/api/pause',{on:true}]);
-if(A.can_slots)$('bs').onclick=()=>ask('改時段',`<p>只影響之後新排的片。</p>${A.times?`<fieldset><legend>時段</legend>${A.times.map(t=>box('sl',t,t,A.slots.includes(t))).join('')}</fieldset>`:`<label for="fs">時段，用逗號分開</label><input id="fs" value="${E(A.slots.join(', '))}">`}`,'存起來',()=>['/api/slots',{slots:A.times?got('sl'):$('fs').value.split(/[,，、\s]+/).filter(Boolean)}])}
-}
-$('week').addEventListener('click',e=>{const k=e.target.dataset?.k;if(k!=null){const A=D.accounts[cur];edit(A,A.posts[k])}});
-load().catch(e=>{$('nm').textContent='帳號後台';$('upd').textContent='讀不到資料：'+(e.message||e)});
+const draw=()=>{const w=svg.clientWidth,b=150,r=w-44;if(!w)return;X=d=>6+(r-12)*(Date.parse(d)-x0)/(x1-x0);const Y=v=>b-(b-12)*v/top,pt=a.map(d=>X(d[0]).toFixed(1)+','+Y(d[1]).toFixed(1)),k=a[sel??a.length-1];
+svg.setAttribute('viewBox',`0 0 ${w} 180`);svg.innerHTML=[0,.5,1].map(q=>`<path d="M0 ${Y(top*q)}H${r}" stroke="var(--line)"/><text x="${w}" y="${Y(top*q)+4}" text-anchor="end" font-size="13" fill="var(--mute)">${F(top*q)}</text>`).join('')+`<path d="M${pt.join('L')}L${X(a.at(-1)[0])},${b}L6,${b}Z" fill="var(--blue)" opacity=".1"/><path d="M${pt.join('L')}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${sel==null?'':`<path d="M${X(k[0])} 10V${b}" stroke="var(--mute)"/>`}<circle cx="${X(k[0])}" cy="${Y(k[1])}" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/><text x="0" y="174" font-size="13" fill="var(--mute)">${P(a[0][0]).md}</text><text x="${r}" y="174" text-anchor="end" font-size="13" fill="var(--mute)">${P(a.at(-1)[0]).md}</text>`;
+tip.textContent=sel==null?idle:`${P(k[0]).md}：${F(k[1])}`};
+const set=j=>{sel=j;draw()};svg.addEventListener('pointermove',e=>{const x=e.clientX-svg.getBoundingClientRect().left;let b=0;a.forEach((d,j)=>{if(Math.abs(X(d[0])-x)<Math.abs(X(a[b][0])-x))b=j});set(b)});svg.addEventListener('pointerleave',()=>set(null));svg.addEventListener('blur',()=>set(null));
+svg.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();set(Math.max(0,Math.min(a.length-1,(sel??a.length-1)+d)))}});
+const ro=new ResizeObserver(draw);ro.observe(svg)}
+function setup(){const A=D.accounts[cur],f=facts(A),can=D.can_edit||inl,st=(k,t)=>`<li><div><h3>${t}</h3><p class="s m">${f.r[k]?`上次執行 ${when(f.r[k].at)}`:'讀不到狀態'}</p></div><span class="${f.r[k]?.ok?'ok':'bad'}">${f.r[k]?.ok?'正常':f.r[k]?'失敗':'不明'}</span></li>`;
+$('v').innerHTML=head('設定',who(A),1)+`<h2 class="gt">發片</h2><ul class="card rows"><li><div><h3>自動發片</h3><p class="s m">${A.paused?'暫停中，打開才會繼續發':'關掉會停住所有還沒發的'}</p></div>${can?`<button class="sw" id="bp" role="switch" aria-checked="${!A.paused}" aria-label="自動發片"></button>`:A.paused?'暫停':'開啟'}</li>
+<li><div><h3>每日時段</h3><p class="s m">${E(A.slots.join('、'))}${A.can_slots?'':'，新架構合併後才能改'}</p></div>${can&&A.can_slots?'<button class="g" id="bs">編輯</button>':''}</li><li><div><h3>自動發的平台</h3><p class="s m">${E(A.services.map(s=>FULL[s]||s).join('、'))}</p></div></li></ul>
+<h2 class="gt">運作狀況</h2><ul class="card rows">${st('publish.yml','發片程式')}${st('insights-daily.yml','抓數據的程式')}</ul>`;
+if($('bp'))$('bp').onclick=()=>A.paused?ask('恢復發片？','<p class="m">停住的影片會照原本的時間發。時間已經過的會繼續停著，要先改時間。</p>','恢復發片',()=>['/api/pause',{on:false}]):ask('暫停發片？',`<p class="m">@${E(A.handle)} 所有還沒發的都會停住，直到你再打開。${A.via=='buffer'?'已經交給 Buffer 的停不了，要到 Buffer 網站取消。':''}${A.manual?.tiktok?'TikTok 網頁上手動排的不受影響。':''}</p>`,'暫停發片',()=>['/api/pause',{on:true}]);
+if($('bs'))$('bs').onclick=()=>ask('每日時段',`<p class="m">只影響之後新排的片。</p>${A.times?`<fieldset><legend>時段</legend>${A.times.map(t=>box('sl',t,t,A.slots.includes(t))).join('')}</fieldset>`:`<label for="fs">時段，用逗號分開</label><input id="fs" value="${E(A.slots.join(', '))}">`}`,'儲存',()=>['/api/slots',{slots:A.times?got('sl'):$('fs').value.split(/[,，、\s]+/).filter(Boolean)}])}
+$('v').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{go:g,i,a,k}=b.dataset;if(g)go(g,+i);else if(a!=null)go(tab,+a);else if(k!=null){const A=D.accounts[cur];edit(A,A.posts[k])}});
+load().catch(e=>{$('v').innerHTML=`<div class="hd"><div><h1>讀不到資料</h1><p>${E(e.message||e)}，等一下再重新整理。</p></div></div>`});
 if(!inl)setInterval(()=>{if(!document.hidden&&!$('dlg').open)load().catch(()=>{})},3e5);
 }</script></body></html>

@@ -11,6 +11,11 @@ def tw(s, naive=datetime.timezone.utc):
     return (d if d.tzinfo else d.replace(tzinfo=naive)).astimezone(TW).isoformat(timespec="seconds")
 def key(x): return x.get("id") or x.get("video_url") or f"{x['date']} {x['title']}"
 def default_account(): return {"handle": "jh.study.tw", "name": "國中各科60秒看懂", "slots": ["18:00", "21:00"], "youtube": True}
+def local_manual(handle):
+    """repo 的 main 還沒有 manual.json 時，用跟程式一起裝到主機的那份（只給同一個帳號用）"""
+    try: M = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "manual.json"), encoding="utf-8"))
+    except OSError: return {}
+    return M if M.get("tiktok", {}).get("handle", "").lstrip("@") == handle.lstrip("@") else {}
 def account_services(A): return A.get("services") or ["instagram", "facebook"] + (["youtube"] if A.get("youtube") else [])
 def handed(x): return any(b.get("id") for b in x.get("buffer", {}).values())
 
@@ -53,7 +58,7 @@ def build(read, runs, keep):
     def load(n, d): t = read(n); return json.loads(t) if t else d
     def rows(n): return list(csv.DictReader(io.StringIO(read(n) or "")))
     has = read("account.json") is not None
-    A = load("account.json", default_account()); Q = load("queue.json", []); IG = load("insights.json", {}); YT = load("yt_insights.json", {}); M = load("admin/manual.json", {})
+    A = load("account.json", default_account()); Q = load("queue.json", []); IG = load("insights.json", {}); YT = load("yt_insights.json", {}); M = load("admin/manual.json", None) or local_manual(A["handle"])
     if M.get("tiktok", {}).get("handle", "").lstrip("@") != A["handle"]: M = {}   # 新帳號是從這個 repo 複製的，不要沿用別人的登記
     if M: M["tiktok"]["live"] = tiktok_cached(A["handle"], keep)
     fb_from = min((x["date"] for x in Q if x.get("fb_id")), default="9999")   # 這天之前還沒開始發 FB，不算漏發

@@ -11,7 +11,7 @@ SRC=$(cd "$(dirname "$0")/.." && pwd); E=/etc/admin-site
 command -v nginx >/dev/null && command -v certbot >/dev/null || { echo "這台沒有 nginx 或 certbot，先停" >&2; exit 1; }
 id admin-site >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin admin-site
 install -d -m 755 /opt/admin-site; install -d -m 700 "$E"; install -d -o admin-site -g admin-site -m 700 /var/lib/admin-site
-install -m 644 "$SRC/index.html" "$SRC/build_data.py" "$SRC/server.py" /opt/admin-site/
+install -m 644 "$SRC/index.html" "$SRC/build_data.py" "$SRC/server.py" "$SRC/manual.json" /opt/admin-site/
 
 T=$(mktemp -d); trap 'rm -rf "$T"; stty echo 2>/dev/null || true' EXIT; trap 'exit 1' INT TERM
 curl -fsSL -o "$T/o.tgz" "https://github.com/oauth2-proxy/oauth2-proxy/releases/download/$V/oauth2-proxy-$V.linux-amd64.tar.gz"

@@ -38,6 +38,7 @@ for x in Q:
     if not s: continue
     m = igm.get(x.get("media_id"), {}); y = ytm.get(x.get("yt_id"), {}); links = {}
     if m.get("permalink"): links["instagram"] = m["permalink"]
+    links.update({k: b["link"] for k, b in x.get("buffer", {}).items() if b.get("link")})
     if x.get("yt_id"): links["youtube"] = "https://www.youtube.com/shorts/" + x["yt_id"]
     posts.append({"at": f"{x['date']}T{x.get('time', '18:00')}:00+08:00", "title": x["title"], "states": s, "links": links,
                   "ig": {k: m.get(k) for k in ("reach", "views", "saved", "shares")} if m else None, "yt": {"views": y.get("views")} if y else None})

@@ -21,6 +21,9 @@ button.g{color:var(--link);padding:6px 12px;border-radius:99px}
 @media(hover:hover) and (pointer:fine){#ac button:not([aria-current]):hover{background:var(--fill)}}
 .seg{display:inline-flex;background:var(--fill);border-radius:10px;padding:2px}.seg button{min-height:40px;padding:4px 26px;border-radius:8px;font-size:15px;font-weight:500;white-space:nowrap}.seg [aria-selected=true]{background:var(--seg);box-shadow:0 1px 4px #0000001f;font-weight:600}
 #tabs{margin-bottom:28px}
+#ac .add{background:var(--fill);color:var(--link)}
+.st label{display:grid;grid-template-columns:24px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer}.st label:last-child{border:0}.st input{width:22px;height:22px;margin:1px 0 0}.st b{font-size:17px;font-weight:600;line-height:1.4}.st span span{display:block;margin-top:4px;color:var(--mute);font-size:15px}.st input:checked+span b{color:var(--mute)}
+#v .card.st{padding-block:4px}.fl{padding-left:20px;list-style:decimal;margin:0}.fl li{padding:6px 0 6px 4px}
 #v{margin-left:264px;padding:40px 40px 80px}#v>*{max-width:1000px;margin-inline:auto}#v>.seg{display:flex;max-width:1000px;width:fit-content;margin-inline:max(0px,(100% - 1000px)/2) auto}
 .hd{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between;margin-bottom:28px}.hd p{margin-top:6px;font-size:17px;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:start}
@@ -62,12 +65,12 @@ let D,cur=0,tab='all',todo,tt;
 const inl=$('data');
 async function load(){if(inl)D=JSON.parse(inl.textContent);else{const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw r.status;D=await r.json()}route()}
 const toast=t=>{$('msg').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('msg').textContent='',7000)};
-function route(){const m=/^#(status|schedule|stats|setup)-(\d+)$/.exec(location.hash),ok=m&&D.accounts[m[2]-1];tab=ok?m[1]:'all';cur=ok?m[2]-1:-1;
+function route(){const m=/^#(status|schedule|stats|setup)-(\d+)$/.exec(location.hash),ok=m&&D.accounts[m[2]-1];tab=ok?m[1]:location.hash=='#new'?'new':'all';cur=ok?m[2]-1:-1;
 $('upd').textContent=`${when(D.generated_at)} 更新`;
-$('ac').innerHTML=`<button data-go="all" ${cur<0?'aria-current="page"':''}><span class="av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span><b>全部帳號</b><small>${D.accounts.length} 個</small></span></button>`+D.accounts.map((A,i)=>`<button data-go="${cur<0?'status':tab}" data-i="${i}" ${i==cur?'aria-current="page"':''}><span class="av" aria-hidden="true">${E(A.name[0])}</span><span><b>${E(A.name)}</b><small>@${E(A.handle)}</small></span>${facts(A).al.length?'<i role="img" aria-label="有事要注意"></i>':''}</button>`).join('');
+$('ac').innerHTML=`<button data-go="all" ${tab=='all'?'aria-current="page"':''}><span class="av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span><b>全部帳號</b><small>${D.accounts.length} 個</small></span></button>`+D.accounts.map((A,i)=>`<button data-go="${cur<0?'status':tab}" data-i="${i}" ${i==cur?'aria-current="page"':''}><span class="av" aria-hidden="true">${E(A.name[0])}</span><span><b>${E(A.name)}</b><small>@${E(A.handle)}</small></span>${facts(A).al.length?'<i role="img" aria-label="有事要注意"></i>':''}</button>`).join('')+`<button data-go="new" ${tab=='new'?'aria-current="page"':''}><span class="av add" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span><b>新增帳號</b><small>照步驟做</small></span></button>`;
 $('ac').querySelector('[aria-current]').scrollIntoView({block:'nearest',inline:'nearest'});
-({all,status,schedule,stats,setup})[tab]()}
-const go=(t,i=cur)=>{const h=t=='all'?'#all':`#${t}-${+i+1}`;if(location.hash!=h)location.hash=h};
+({all,new:add,status,schedule,stats,setup})[tab]()}
+const go=(t,i=cur)=>{const h=t=='all'||t=='new'?'#'+t:`#${t}-${+i+1}`;if(location.hash!=h)location.hash=h};
 addEventListener('hashchange',()=>{if(D){route();scrollTo(0,0)}});
 const ask=(t,body,go,f)=>{$('dt').textContent=t;$('db').innerHTML=body;$('dgo').textContent=go;$('dgo').disabled=false;$('err').textContent='';todo=f;$('dlg').showModal()};
 $('dno').addEventListener('click',()=>$('dlg').close());
@@ -99,6 +102,22 @@ const next=(A,f)=>`<div class="nx"><span class="s m">${f.n?`下一支，${when(f
 const plats=(f,c='')=>`<ul class="${c}rows">${f.pf.map(p=>`<li><div><h3>${E(p.name)}</h3><p class="s"><span class="${p.c}">${E(p.t)}</span>${p.x?`<span class="m">，${E(p.x)}</span>`:''}</p></div><div class="r"><div class="${p.n==null?'s m':'n'}">${p.n==null?'追蹤數讀不到':F(p.n)}</div>${p.n==null?'':`<p class="s m">${E(p.sub)}</p>`}</div></li>`).join('')}</ul>`;
 function all(){const fs=D.accounts.map(facts),bad=fs.filter(f=>f.al.length).length;
 $('v').innerHTML=`<div class="hd"><div><h1>全部帳號</h1><p>${D.accounts.length} 個帳號，${bad?`${bad} 個有事要注意`:'都正常'}</p></div></div><div class="grid">${D.accounts.map((A,i)=>`<article class="card"><div class="ah"><span class="av" aria-hidden="true">${E(A.name[0])}</span><div><h2>${E(A.name)}</h2><p class="s m">@${E(A.handle)}${A.sample?'，範例，不是真的帳號':''}</p></div></div>${next(A,fs[i])}${alerts(fs[i])}${plats(fs[i])}<button class="more" data-go="status" data-i="${i}">打開這個帳號</button></article>`).join('')}</div>`}
+const STEP=[['準備帳號',[
+['reg','註冊新帳號',`先開 <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a> 和 <a href="https://x.com" target="_blank" rel="noopener">X</a>。要發 <a href="https://www.tiktok.com" target="_blank" rel="noopener">TikTok</a>、<a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a> 再另外開。`],
+['pro','把 Instagram 切成專業帳號','在 Instagram App 的帳號設定裡切換，創作者或商家都可以。沒切的話，Buffer 只會提醒你手動發，不會自動發。不用建 Facebook 粉專。']]],
+['接上 Buffer',[
+['buf','註冊 Buffer，把帳號連進去',`到 <a href="https://buffer.com" target="_blank" rel="noopener">Buffer</a> 註冊，按 Connect Channel，一個一個登入。Instagram 要選 Professional 底下的 Connect to Instagram，權限全部允許。`],
+['key','建一把 Buffer 金鑰',`開 <a href="https://publish.buffer.com/settings/api" target="_blank" rel="noopener">Buffer 的 API 頁</a>，在 Personal Access 按 New Key，權限維持全部勾選，期限選 1 year。複製後自己收好，不要貼到聊天裡。到期前要換一把。`]]],
+['交給系統',[
+['sys','告訴 Claude 帳號名稱和要發的平台','2027/1/2 換上新版之後才能做。這裡之後會有欄位讓你直接貼金鑰。做好之前，Claude 會告訴你金鑰要貼在 GitHub 的哪裡，由你自己貼。'],
+['chk','確認左邊出現新帳號','出現後先發一支，看每個平台都顯示「已發」，就完成了。']]]];
+const seen=()=>{try{return JSON.parse(localStorage.getItem('new'))||[]}catch{return[]}};
+function add(){const bs=D.accounts.filter(A=>A.via=='buffer'&&!A.sample),n=bs.reduce((a,A)=>a+A.services.length,0),on=seen(),all=STEP.flatMap(g=>g[1]);
+$('v').innerHTML=`<div class="hd"><div><h1>新增帳號</h1><p id="cnt"></p></div><button class="b" id="rst">全部取消勾選</button></div>${STEP.map(([t,a])=>`<h2 class="gt">${t}</h2><div class="card st">${a.map(([k,b,d])=>`<label><input type="checkbox" value="${k}" ${on.includes(k)?'checked':''}><span><b>${b}</b><span>${d}</span></span></label>`).join('')}</div>`).join('')}
+<h2 class="gt">Buffer 名額</h2><section class="card"><p class="s m">後台裡的帳號用掉</p><p class="big">${n}<span class="s m"> / 3 個免費名額</span></p><p class="s m" style="margin-top:10px">一個平台算一個名額，例如 Instagram 加 X 就是 2 個。國中帳號沒有接 Buffer，不佔名額。你在 Buffer 另外連的帳號，這裡算不到。</p><p class="s m" style="margin-top:8px">接到第 4 個就要付費，前面 3 個也會一起算。年繳每個每月 5 美元，月繳會貴一點，以 <a href="https://buffer.com/faq/plans-pricing/" target="_blank" rel="noopener">Buffer 的價格頁</a>為準（2026/12/29 查）。</p></section>
+<h2 class="gt">設好之後，平常這樣用</h2><section class="card"><ol class="fl"><li>跟 Claude 說「做 5 支某某主題」，它會找爆款、寫稿、做片給你看。</li><li>你說可以，它排進去，時間到自動發。</li><li>想看狀況、改時間或暫停，就開這個後台。</li></ol></section>`;
+const c=()=>{const k=[...document.querySelectorAll('.st :checked')].map(x=>x.value);$('cnt').textContent=k.length==all.length?'步驟都做完了':`做完 ${k.length} 步，共 ${all.length} 步`;$('rst').hidden=!k.length;return k};c();
+const save=()=>{try{localStorage.setItem('new',JSON.stringify(c()))}catch{c()}};document.querySelectorAll('.st input').forEach(x=>x.onchange=save);$('rst').onclick=()=>{document.querySelectorAll('.st input').forEach(x=>x.checked=false);save()}}
 function status(){const A=D.accounts[cur],f=facts(A);$('v').innerHTML=head()+`<section class="card">${next(A,f).replace('nx"','nx" style="margin:0;padding:0;background:none"')}${alerts(f)}</section><h2 class="gt">各平台</h2>${plats(f,'card ')}`}
 function schedule(){const A=D.accounts[cur],f=facts(A),g={};[...f.up,...f.man].sort((a,b)=>f.T(a)-f.T(b)).forEach(p=>(g[p.at.slice(0,10)]??=[]).push(p));
 const today=D.generated_at.slice(0,10),can=p=>(D.can_edit||inl)&&!p.hand&&!p.handed&&Object.values(p.states).every(s=>s!='posted'&&s!='failed');

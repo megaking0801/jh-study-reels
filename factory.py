@@ -125,7 +125,7 @@ def doctor(a):
 
 # ---------- 開新帳號 ----------
 DIRECT = ["publish_reel.py", "yt_upload.py", "insights.py", "yt_insights.py", ".github/workflows/publish.yml", ".github/workflows/insights-daily.yml", "tools/clean_videos.py"]
-COPY = ["account.py", "factory.py", "loop.py", ".github/workflows/scout.yml", "publish_buffer.py", "tools/publish_buffer.yml", ".gitignore"] + ["tools/gen/" + f for f in ("README.md", ".gitignore", "engine.js", "render.js", "style.css", "template.html", "view.py", "tts.py", "tts_lib.py", "split_voice.py", "check_video.py", "package.json", "package-lock.json")]
+COPY = ["account.py", "factory.py", "loop.py", "x_loop.py", ".github/workflows/scout.yml", "publish_buffer.py", "tools/publish_buffer.yml", ".gitignore"] + ["tools/gen/" + f for f in ("README.md", ".gitignore", "engine.js", "render.js", "style.css", "template.html", "view.py", "tts.py", "tts_lib.py", "split_voice.py", "check_video.py", "package.json", "package-lock.json")]
 def cron_for(slots):
     """每個時段在 7 分和 37 分各跑一次（避開整點、第二次當保險），轉成 UTC"""
     t = [datetime.datetime(2000, 1, 2, *map(int, s.split(":"))) - datetime.timedelta(hours=8) for s in slots]

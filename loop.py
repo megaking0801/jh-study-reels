@@ -110,6 +110,10 @@ def words(x):
 def check(a):
     s = json.load(open(a.spec, encoding="utf-8")); code = s.get("imitates"); err = []
     if not code: raise SystemExit("spec 沒有 imitates（仿哪一支的短代碼）。")
+    if str(code).isdigit() and len(str(code)) > 14:      # X 貼文編號是一長串數字，用 X 的拆解表比
+        import x_loop
+        if err := x_loop.against_source(code, s.get("texts") or s.get("posts") or []): raise SystemExit("仿做檢查沒過：\n  " + "\n  ".join(err))
+        print("仿做檢查通過：沒有照抄 X 原文"); return
     t = load(f"loop/teardowns/{code}.json") or {}
     if miss := [k for k in FIELDS if not t.get(k) and not (k == "source_numbers" and t.get(k) == [])]: raise SystemExit(f"{code} 的拆解表還沒填完：{miss}")
     pat = load("loop/patterns.json"); g = s.get("pattern") or {}

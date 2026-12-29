@@ -12,7 +12,10 @@ const VARIANT = opt('variant', 'ig');   // ig 或 yt：spec 裡寫成 {"ig":…,
 const pick = v => Array.isArray(v) ? v.map(pick) : (v && typeof v === 'object') ? (('ig' in v && 'yt' in v && Object.keys(v).length === 2) ? pick(v[VARIANT]) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, pick(x)]))) : v;
 const rawSpec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
 const ACC = JSON.parse(fs.readFileSync(path.join(HERE, '..', '..', 'account.json'), 'utf8'));   // 片尾的帳號名和網站：設定檔沒寫就用這個帳號的
+rawSpec.series = rawSpec.series ?? ACC.series ?? ''; rawSpec.look = rawSpec.look || ACC.look || 'paper'; rawSpec.colors = { ...ACC.colors, ...rawSpec.colors };
+const fileUrl = require('url').pathToFileURL;
 rawSpec.scenes.forEach(s => {
+  if (s.image) s.image = fileUrl(path.resolve(path.dirname(specPath), s.image)).href;   // 圖片路徑從 spec 的位置算
   if (s.type === 'cta' && !s.foot && ACC.foot) { s.foot = ACC.foot; s.footAt = s.footAt || [s.from, 0.7]; }
   if (s.type === 'site' && ACC.site_card) Object.entries(ACC.site_card).forEach(([k, v]) => { if (!s[k]) s[k] = v; });
 });

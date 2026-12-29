@@ -1,7 +1,10 @@
 name: publish-reel
 on:
   schedule:
-__CRON__  workflow_dispatch:
+__CRON__  push:               # 佇列一推上來就交給 Buffer 排程，不用等下一班
+    branches: [main]
+    paths: [queue.json]
+  workflow_dispatch:
     inputs:
       mode:
         description: "check＝只檢查連線；normal＝照排程發"

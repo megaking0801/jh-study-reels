@@ -2,9 +2,10 @@
   python publish_buffer.py            把快到時間的片排進 Buffer（Buffer 準時發），並回頭確認前幾支有沒有真的發出去
   python publish_buffer.py --check    只檢查金鑰和已連接的平台，不發片
   python publish_buffer.py --metrics  把每支片的數字附加到 buffer_history.csv
-影片直接上傳給 Buffer，所以 repo 可以是私人的，也不用開 GitHub Pages。
+每一則可以只發部分平台（佇列項目寫 services），也可以是純文字、圖片或影片。
+檔案直接上傳給 Buffer，所以 repo 可以是私人的，也不用開 GitHub Pages。
 文件：https://developers.buffer.com/ （2026-12-29 查）"""
-import csv, datetime, json, os, sys, time, urllib.error, urllib.request
+import csv, datetime, json, os, re, sys, unicodedata, urllib.error, urllib.request
 import base64
 from account import A
 HERE = os.path.dirname(os.path.abspath(__file__)); QUEUE = os.environ.get("IG_QUEUE", os.path.join(HERE, "queue.json"))
@@ -46,7 +47,7 @@ def channels():
 
 def upload(path, org):
     size = os.path.getsize(path); b = lambda s: base64.b64encode(s.encode()).decode()
-    if size > 100_000_000: raise RuntimeError("影片超過 100MB，單次上傳不收")
+    if size > 100_000_000: raise RuntimeError("檔案超過 100MB，單次上傳不收")
     with open(path, "rb") as f:
         r = http(UP, f.read(), {"Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream", "Upload-Length": str(size),
                                 "Upload-Metadata": f"filename {b(os.path.basename(path))},organizationId {b(org)}"})
@@ -54,14 +55,56 @@ def upload(path, org):
     if not a.get("id"): raise RuntimeError(f"上傳後沒有拿到編號：{str(r)[:200]}")
     return a["id"]
 
+# ---------- 一般貼文（factory.py post 排的）：text 是 {"default": 文案, 平台: 該平台專用文案}，media 是檔案清單，可以是空的 ----------
+VIDEO, IMAGE = (".mp4", ".mov"), (".jpg", ".jpeg", ".png", ".webp", ".gif")
+LIMIT = {"instagram": 2200, "tiktok": 2200, "threads": 500, "facebook": 5000, "youtube": 5000, "twitter": 280}   # Buffer 文件 2026-12-29；X 是免費帳號的上限
+def services(item): return item.get("services") or A["services"]
+def is_video(f): return f.lower().endswith(VIDEO)
+def text_for(s, item): return item["text"].get(s, item["text"].get("default", ""))
+def length(s, t):
+    if s != "twitter": return len(t.encode("utf-16-le")) // 2
+    t = unicodedata.normalize("NFC", t); t, n = re.subn(r"https?://\S+", "", t)      # X：網址一律算 23，中文、日文、表情符號算 2
+    return n * 23 + sum(1 if ord(c) <= 0x10FF or 0x2000 <= ord(c) <= 0x200D or 0x2010 <= ord(c) <= 0x201F or 0x2032 <= ord(c) <= 0x2037 else 2 for c in t)
+def problems(item, root=HERE):
+    """排進佇列之前先查：哪個平台會收不下這一則"""
+    err = []; m = item.get("media", []); vid = [f for f in m if is_video(f)]; top = int(A.get("x_limit", 280))
+    if bad := [f for f in m if not f.lower().endswith(VIDEO + IMAGE)]: err.append(f"不支援的檔案：{bad}")
+    if vid and len(m) > 1: err.append("一則只能放一支影片，不能再加別的檔案")
+    if len(m) > 10: err.append("圖片最多 10 張")
+    for s in services(item):
+        t = text_for(s, item); lim = top if s == "twitter" else LIMIT.get(s)
+        if s not in A["services"]: err.append(f"account.json 的 services 沒有 {s}"); continue
+        if lim is None: err.append(f"還沒支援 {s}"); continue
+        if s == "youtube" and not vid: err.append("YouTube 一定要有影片")
+        elif s in ("instagram", "tiktok") and not m: err.append(f"{s} 不能只發文字，要有圖片或影片")
+        elif not m and not t.strip(): err.append(f"{s} 沒有文字也沒有檔案")
+        if length(s, t) > lim: err.append(f"{s} 的文案 {length(s, t)} 字，上限 {lim}" + ("（中文一個字算 2）" if s == "twitter" else ""))
+        if s == "instagram" and t.count("#") > 30 or s == "tiktok" and t.count("#") > 5: err.append(f"{s} 的標籤太多")
+        for f in m:
+            p = os.path.join(root, f); mb = os.path.getsize(p) / 1e6 if os.path.exists(p) else 0
+            if not os.path.exists(p): err.append(f"找不到檔案 {f}")
+            elif mb > (100 if is_video(f) else 5 if s == "twitter" else 40): err.append(f"{f} 有 {mb:.0f}MB，{s} 收不下")
+    return list(dict.fromkeys(err))
+def post_payload(s, item):
+    if e := problems({**item, "services": [s]}): raise RuntimeError("；".join(e))
+    m = item.get("media", []); vid = any(map(is_video, m)); meta = None
+    if s == "instagram": meta = {"instagram": {"type": "reel" if vid else "post", "shouldShareToFeed": True}}
+    if s == "facebook": meta = {"facebook": {"type": "reel" if vid else "post"}}
+    if s == "youtube": meta = {"youtube": {"title": (item.get("yt_title") or item["title"])[:100], "categoryId": A.get("yt_category", "27"), "type": "short", "privacy": "public", "madeForKids": False}}
+    return m, text_for(s, item), meta
 def payload(s, item):
-    """各平台的文案和必填欄位。回傳 (用哪個影片檔, 文案, metadata)"""
+    """回傳 (要上傳的檔案清單, 文案, metadata)"""
+    if "text" in item: return post_payload(s, item)
+    f, text, meta = reel_payload(s, item); return [f], text, meta
+
+def reel_payload(s, item):
+    """factory.py make 做的短片：各平台的文案和必填欄位。回傳 (用哪個影片檔, 文案, metadata)"""
     ig, yt = "videos/" + item["video_url"].split("/")[-1], item["video_file"]
     if s == "instagram":
         m = {"type": "reel", "shouldShareToFeed": not item.get("trial")}
         if item.get("trial"): m["trialReelGraduationStrategy"] = "automatic" if item["trial"] == "SS_PERFORMANCE" else "manual"
         return ig, item["caption"], {"instagram": m}
-    if s == "youtube": return yt, item["yt_description"], {"youtube": {"title": item["yt_title"][:100], "categoryId": "27", "type": "short", "privacy": "public", "madeForKids": False}}
+    if s == "youtube": return yt, item["yt_description"], {"youtube": {"title": item["yt_title"][:100], "categoryId": A.get("yt_category", "27"), "type": "short", "privacy": "public", "madeForKids": False}}
     if s == "facebook": return ig, item["caption"], {"facebook": {"type": "reel"}}
     if s == "tiktok":   # TikTok 最多 5 個標籤
         n = 0; words = []
@@ -96,12 +139,12 @@ def main():
             b["state"] = p["status"]; b["link"] = p.get("externalLink")
             print(p["status"], s, x["title"], b["link"] or "")
             if p["status"] == "error": fail = True
-        if x["status"] == "scheduled" and all(b.get("state") == "sent" for b in x["buffer"].values()) and set(x["buffer"]) >= set(A["services"]): x["status"] = "posted"
+        if x["status"] == "scheduled" and all(b.get("state") == "sent" for b in x["buffer"].values()) and set(x["buffer"]) >= set(services(x)): x["status"] = "posted"
     save(q)
     # 2. 接下來幾天的片交給 Buffer；每個平台各記一筆，失敗的下次只補那一個平台
     waiting = {s: sum(1 for x in q if x.get("buffer", {}).get(s, {}).get("id") and x["buffer"][s].get("state") not in ("sent", "error")) for s in ch}; late = 0
     for x in sorted((x for x in q if x["status"] in ("pending", "scheduled")), key=when):
-        todo = [s for s in A["services"] if s in ch and s not in off and not x.get("buffer", {}).get(s, {}).get("id")]
+        todo = [s for s in services(x) if s in ch and s not in off and not x.get("buffer", {}).get(s, {}).get("id")]
         if not todo or when(x) > now + datetime.timedelta(days=AHEAD): continue
         due = when(x).astimezone(UTC)
         if due < now + datetime.timedelta(minutes=10):
@@ -111,9 +154,11 @@ def main():
         for s in todo:
             if waiting[s] >= MAX_WAITING: continue
             try:
-                f, text, meta = payload(s, x)
-                if f not in assets: assets[f] = upload(os.path.join(HERE, f), org)
-                i = {"channelId": ch[s]["id"], "text": text, "schedulingType": "automatic", "mode": "customScheduled", "dueAt": due.strftime("%Y-%m-%dT%H:%M:%S.000Z"), "needsApproval": False, "assets": [{"video": {"id": assets[f]}}]}
+                files, text, meta = payload(s, x)
+                for f in files:
+                    if f not in assets: assets[f] = upload(os.path.join(HERE, f), org)
+                i = {"channelId": ch[s]["id"], "text": text, "schedulingType": "automatic", "mode": "customScheduled", "dueAt": due.strftime("%Y-%m-%dT%H:%M:%S.000Z"), "needsApproval": False}
+                if files: i["assets"] = [{"video" if is_video(f) else "image": {"id": assets[f]}} for f in files]
                 if meta: i["metadata"] = meta
                 r = gql(CREATE, i=i)["createPost"]
                 if not r.get("post"): raise RuntimeError(r.get("message") or r["__typename"])

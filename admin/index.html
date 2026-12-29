@@ -49,7 +49,7 @@ summary{cursor:pointer;padding:10px 0;font-size:14px;color:var(--mute)}
 const N={instagram:'IG',facebook:'FB',youtube:'YouTube',tiktok:'TikTok',threads:'Threads',twitter:'X'},FULL={...N,instagram:'Instagram',facebook:'Facebook 粉專'};
 const ST={posted:['✓','已發'],pending:['○','待發'],scheduled:['○','已交給 Buffer'],failed:['✕','沒發成功']};
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),$=i=>document.getElementById(i),F=n=>n==null?'讀不到':n.toLocaleString('en-US');
-const W='日一二三四五六',P=s=>({d:s.slice(0,10),md:+s.slice(5,7)+'/'+ +s.slice(8,10),t:s.slice(11,16),w:W[new Date(s.slice(0,10)+'T00:00Z').getUTCDay()]}),when=s=>{const p=P(s);return`${p.md}（${p.w}）${p.t}`};
+const W='日一二三四五六',P=s=>({d:s.slice(0,10),md:+s.slice(5,7)+'/'+ +s.slice(8,10),t:s.slice(11,16),w:W[new Date(s.slice(0,10)+'T00:00Z').getUTCDay()]}),when=s=>{if(!s)return'還沒有時間';const p=P(s);return`${p.md}（${p.w}）${p.t}`};
 const U=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${E(u)}">${t}</a>`:t;
 const ic={ok:'<path d="M4 10.5l4 4 8-9"/>',bad:'<path d="M10 3v9M10 16v.6"/>'};
 function show(D){
@@ -72,16 +72,16 @@ const chips=p=>p.hand?'<span>○ TikTok 手動排程</span>':Object.entries(p.st
 $('week').innerHTML=Object.entries(g).map(([d,ps])=>`<section><h3>${P(d).md}（${P(d).w}）${d==D.generated_at.slice(0,10)?' 今天':''}</h3>${ps.map(p=>`<div class="p"><small>${P(p.at).t}</small><b>${E(p.title)}</b><div class="ch">${chips(p)}</div></div>`).join('')}</section>`).join('')||'<p>目前沒有排程。</p>';
 const lp=s=>{const p=A.posts.filter(p=>p.states[s]=='posted').at(-1);return p?`${when(p.at)}<br><span class="m">${U(p.links[s],E(p.title))}</span>`:'近 14 天沒有'};
 const fo=s=>{const a=A.followers[s];return a?.length?a.at(-1)[1]:null},wk=s=>{const a=A.followers[s];if(!a?.length)return'';const e=a.at(-1),c=Date.parse(e[0])-6048e5,b=a.filter(x=>Date.parse(x[0])<=c).at(-1);return b?`${P(b[0]).md} 以來 ${e[1]>=b[1]?'+':''}${e[1]-b[1]}`:''};
-const R=A.services.map(s=>[FULL[s]||s,fo(s),wk(s),lp(s),{instagram:`數據 ${when(A.stats_at)} 讀的`,youtube:`數據 ${when(A.yt_stats_at)} 讀的`,facebook:'會自動發，目前沒有抓粉專的數據'}[s]||'']);
+const R=A.services.map(s=>[FULL[s]||s,fo(s),wk(s),lp(s),{instagram:A.stats_at?`數據 ${when(A.stats_at)} 讀的`:'還沒有數據',youtube:A.yt_stats_at?`數據 ${when(A.yt_stats_at)} 讀的`:'還沒有數據',facebook:'會自動發，目前沒有抓粉專的數據'}[s]||'']);
 if(M){const tp=M.posts.filter(p=>T(p)<=now).at(-1);R.push(['TikTok',M.followers,`${P(M.as_of).md} 讀的`,tp?`${when(tp.at)} 排定<br><span class="m">${E(tp.title)}</span>`:'','在 TikTok 網頁排程，後台確認不了有沒有發出去'])}
-R.push(['Threads',null,'','讀不到','還沒接，發文目前是手動']);
+if(M)R.push(['Threads',null,'','讀不到','還沒接，發文目前是手動']);
 $('plat').tBodies[0].innerHTML=R.map(r=>`<tr><td>${E(r[0])}</td><td><span class="${r[1]==null?'m':'n'}">${F(r[1])}</span> <small>${E(r[2])}</small></td><td>${r[3]}</td><td class="m">${E(r[4])}</td></tr>`).join('');
 const ten=past.slice(0,10),mx=Math.max(A.goal_reach*1.1,...ten.map(p=>p.ig.reach||0)),hit=ten.filter(p=>p.ig.reach>=A.goal_reach).length;
-$('gn').textContent=`虛線是 ${F(A.goal_reach)} 人的目標，目前 ${ten.length} 支裡有 ${hit} 支超過。這是到讀取時為止的累計，正式判定看的是發片後 48 小時。`;
+$('gn').textContent=!ten.length?'還沒有數據。':`虛線是 ${F(A.goal_reach)} 人的目標，目前 ${ten.length} 支裡有 ${hit} 支超過。這是到讀取時為止的累計，正式判定看的是發片後 48 小時。`;
 $('reach').style.setProperty('--g',A.goal_reach/mx*100+'%');
 $('reach').innerHTML=ten.map(p=>`<div class="bar"><div><b>${U(p.links.instagram,E(p.title))}</b><br><small>${when(p.at)}｜收藏 ${F(p.ig.saved)}、分享 ${F(p.ig.shares)}${p.yt?`｜YouTube 觀看 ${F(p.yt.views)}`:''}</small></div><div class="trk"><i style="width:${(p.ig.reach||0)/mx*100}%"></i><em style="left:${(p.ig.reach||0)/mx*100}%">${F(p.ig.reach)}</em></div></div>`).join('');
 const C=['instagram','youtube'].filter(s=>A.followers[s]?.length>1);
-$('charts').innerHTML=C.map((s,i)=>`<div><h3>${FULL[s]}${s=='youtube'?'訂閱':'追蹤'}</h3><p class="cv">${F(fo(s))}</p><p class="tip" id="tip${i}"></p><svg id="c${i}" tabindex="0" role="img" aria-label="${FULL[s]} 從 ${A.followers[s][0][1]} 到 ${fo(s)}"></svg><details><summary>看每天的數字</summary><table>${A.followers[s].slice().reverse().map(x=>`<tr><td>${P(x[0]).md}</td><td>${F(x[1])}</td></tr>`).join('')}</table></details></div>`).join('');
+$('charts').innerHTML=!C.length?'<p class="m">還沒有數據。</p>':C.map((s,i)=>`<div><h3>${FULL[s]}${s=='youtube'?'訂閱':'追蹤'}</h3><p class="cv">${F(fo(s))}</p><p class="tip" id="tip${i}"></p><svg id="c${i}" tabindex="0" role="img" aria-label="${FULL[s]} 從 ${A.followers[s][0][1]} 到 ${fo(s)}"></svg><details><summary>看每天的數字</summary><table>${A.followers[s].slice().reverse().map(x=>`<tr><td>${P(x[0]).md}</td><td>${F(x[1])}</td></tr>`).join('')}</table></details></div>`).join('');
 C.forEach((s,i)=>{const a=A.followers[s],svg=$('c'+i),tip=$('tip'+i),x0=Date.parse(a[0][0]),x1=Date.parse(a.at(-1)[0]);let sel=null,X;
 const top=[50,100,200,250,500,1000,2000,5000,1e4,5e4,1e5,1e6].find(v=>v>=a.at(-1)[1]*1.02)||a.at(-1)[1]*1.1;
 const draw=()=>{const w=svg.clientWidth,h=190,l=44,b=164;if(!w)return;X=d=>l+(w-l-8)*(Date.parse(d)-x0)/(x1-x0);const Y=v=>b-(b-10)*v/top,pt=a.map(d=>X(d[0]).toFixed(1)+','+Y(d[1]).toFixed(1)),k=a[sel??a.length-1];

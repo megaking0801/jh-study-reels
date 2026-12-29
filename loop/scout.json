@@ -1,0 +1,533 @@
+{
+ "fetched_at": "2026-12-29T04:31:54.052511+00:00",
+ "rules": {
+  "rival_days": 90,
+  "rival_min": 8,
+  "rival_age_h": 72,
+  "outlier": 3.0
+ },
+ "accounts": {
+  "saber_math": {
+   "median_views": 6455.5,
+   "reels": 86
+  },
+  "kaoti.lab": {
+   "median_views": 11554.5,
+   "reels": 32
+  },
+  "mathsiao": {
+   "median_views": null,
+   "reels": 0
+  },
+  "chen.math": {
+   "median_views": null,
+   "reels": 2
+  },
+  "tacooec": {
+   "median_views": 94857.0,
+   "reels": 14
+  },
+  "ls_science": {
+   "median_views": 21826,
+   "reels": 23
+  },
+  "murmurmur_mario": {
+   "median_views": 115698.0,
+   "reels": 28
+  },
+  "chrischen0224": {
+   "median_views": 9497.5,
+   "reels": 12
+  },
+  "teach_math0": {
+   "median_views": null,
+   "reels": 2
+  }
+ },
+ "hits": [
+  {
+   "account": "kaoti.lab",
+   "code": "De0dTwnBntp",
+   "url": "https://www.instagram.com/reel/De0dTwnBntp/",
+   "posted": "2026-10-23",
+   "views": 1158181,
+   "times": 106.4,
+   "likes": 51670,
+   "comments": 93,
+   "title": "要幾個圓，才畫得出台灣？🌀"
+  },
+  {
+   "account": "kaoti.lab",
+   "code": "DfIx44yBTeM",
+   "url": "https://www.instagram.com/reel/DfIx44yBTeM/",
+   "posted": "2026-10-30",
+   "views": 903041,
+   "times": 83.0,
+   "likes": 22045,
+   "comments": 102,
+   "title": "要幾個圓，才畫得出智利？🌀 上一集用 640 個圓畫出台灣，這次換智利："
+  },
+  {
+   "account": "chrischen0224",
+   "code": "DfmFgQ2sxLI",
+   "url": "https://www.instagram.com/reel/DfmFgQ2sxLI/",
+   "posted": "2026-11-11",
+   "views": 529432,
+   "times": 57.4,
+   "likes": 27225,
+   "comments": 13,
+   "title": "雙十一上課也不得安寧"
+  },
+  {
+   "account": "saber_math",
+   "code": "Dg2aoBvFD3z",
+   "url": "https://www.instagram.com/reel/Dg2aoBvFD3z/",
+   "posted": "2026-12-12",
+   "views": 314168,
+   "times": 49.2,
+   "likes": 11483,
+   "comments": 60,
+   "title": "根號（20×21×22×23＋1），是 460 嗎？"
+  },
+  {
+   "account": "chrischen0224",
+   "code": "DfHiKfKswD7",
+   "url": "https://www.instagram.com/reel/DfHiKfKswD7/",
+   "posted": "2026-10-30",
+   "views": 353577,
+   "times": 38.3,
+   "likes": 22766,
+   "comments": 8,
+   "title": "ㄒㄧˋㄙㄟˋㄇㄥˊ🤷‍♂️🤷‍♂️🤷‍♂️🤷‍♂️"
+  },
+  {
+   "account": "kaoti.lab",
+   "code": "DewdAQLB4ee",
+   "url": "https://www.instagram.com/reel/DewdAQLB4ee/",
+   "posted": "2026-10-21",
+   "views": 280379,
+   "times": 25.8,
+   "likes": 7402,
+   "comments": 180,
+   "title": "0.999⋯ 真的等於 1 嗎？🤔"
+  },
+  {
+   "account": "saber_math",
+   "code": "Dgzu9dhAVc7",
+   "url": "https://www.instagram.com/reel/Dgzu9dhAVc7/",
+   "posted": "2026-12-11",
+   "views": 144924,
+   "times": 22.7,
+   "likes": 7349,
+   "comments": 140,
+   "title": "3−2(x−5) 化簡，是 −2x−7 嗎？"
+  },
+  {
+   "account": "kaoti.lab",
+   "code": "De56cOSBfmD",
+   "url": "https://www.instagram.com/reel/De56cOSBfmD/",
+   "posted": "2026-10-25",
+   "views": 243533,
+   "times": 22.4,
+   "likes": 2259,
+   "comments": 155,
+   "title": "你能剛好停在 101 嗎？⏸️"
+  },
+  {
+   "account": "saber_math",
+   "code": "DhIArQDmQFJ",
+   "url": "https://www.instagram.com/reel/DhIArQDmQFJ/",
+   "posted": "2026-12-19",
+   "views": 83799,
+   "times": 13.1,
+   "likes": 3441,
+   "comments": 27,
+   "title": "邊長 10 和 6 的正方形並排，陰影面積是 38 嗎？"
+  },
+  {
+   "account": "kaoti.lab",
+   "code": "De_CJH5BRJu",
+   "url": "https://www.instagram.com/reel/De_CJH5BRJu/",
+   "posted": "2026-10-27",
+   "views": 131253,
+   "times": 12.1,
+   "likes": 1566,
+   "comments": 14,
+   "title": "孩子學「指數」時常問：每次乘 2，真的有那麼厲害嗎？這支影片用一張紙畫給您看。"
+  },
+  {
+   "account": "saber_math",
+   "code": "Dgrr5bLjUiW",
+   "url": "https://www.instagram.com/reel/Dgrr5bLjUiW/",
+   "posted": "2026-12-08",
+   "views": 60074,
+   "times": 9.4,
+   "likes": 2233,
+   "comments": 33,
+   "title": "(x－2)²＝9，x 是 5 嗎？"
+  },
+  {
+   "account": "kaoti.lab",
+   "code": "DfUQ2XChSzr",
+   "url": "https://www.instagram.com/reel/DfUQ2XChSzr/",
+   "posted": "2026-11-04",
+   "views": 97644,
+   "times": 9.0,
+   "likes": 3066,
+   "comments": 37,
+   "title": "1 億張發票疊起來 ≈ 6 公里，比玉山還高 🧾"
+  },
+  {
+   "account": "saber_math",
+   "code": "DgU1bKBEtb4",
+   "url": "https://www.instagram.com/reel/DgU1bKBEtb4/",
+   "posted": "2026-11-29",
+   "views": 53498,
+   "times": 8.4,
+   "likes": 2155,
+   "comments": 10,
+   "title": "三角形底 12、高 8，內接正方形邊長？"
+  },
+  {
+   "account": "saber_math",
+   "code": "DhKlgHXlGge",
+   "url": "https://www.instagram.com/reel/DhKlgHXlGge/",
+   "posted": "2026-12-20",
+   "views": 51388,
+   "times": 8.1,
+   "likes": 1508,
+   "comments": 5,
+   "title": "上面小三角形面積 8，上下段 2：3，下面梯形是 18 嗎？"
+  },
+  {
+   "account": "saber_math",
+   "code": "DhASWaKDeog",
+   "url": "https://www.instagram.com/reel/DhASWaKDeog/",
+   "posted": "2026-12-16",
+   "views": 51021,
+   "times": 8.0,
+   "likes": 1979,
+   "comments": 3,
+   "title": "根號（11111111 − 2222），是 1111 嗎？"
+  },
+  {
+   "account": "kaoti.lab",
+   "code": "De3BOX8B_UG",
+   "url": "https://www.instagram.com/reel/De3BOX8B_UG/",
+   "posted": "2026-10-24",
+   "views": 84409,
+   "times": 7.8,
+   "likes": 3319,
+   "comments": 26,
+   "title": "棒球要丟幾度，才飛最遠？⚾"
+  },
+  {
+   "account": "saber_math",
+   "code": "DhDLwaaDR5z",
+   "url": "https://www.instagram.com/reel/DhDLwaaDR5z/",
+   "posted": "2026-12-17",
+   "views": 49071,
+   "times": 7.7,
+   "likes": 2143,
+   "comments": 24,
+   "title": "摺痕是 4√5 嗎？"
+  },
+  {
+   "account": "saber_math",
+   "code": "Dg4_Yndk3eJ",
+   "url": "https://www.instagram.com/reel/Dg4_Yndk3eJ/",
+   "posted": "2026-12-13",
+   "views": 46278,
+   "times": 7.3,
+   "likes": 955,
+   "comments": 3,
+   "title": "球在 80 公尺以上，共有 4 秒嗎？"
+  },
+  {
+   "account": "saber_math",
+   "code": "Dg4Bna2DxgW",
+   "url": "https://www.instagram.com/reel/Dg4Bna2DxgW/",
+   "posted": "2026-12-13",
+   "views": 45920,
+   "times": 7.2,
+   "likes": 1129,
+   "comments": 4,
+   "title": "動點面積是 12，是 2 秒或 6 秒嗎？"
+  },
+  {
+   "account": "murmurmur_mario",
+   "code": "DfBt6BcyxT8",
+   "url": "https://www.instagram.com/reel/DfBt6BcyxT8/",
+   "posted": "2026-10-28",
+   "views": 819723,
+   "times": 7.1,
+   "likes": 52448,
+   "comments": 226,
+   "title": "高中數學魔王之一「對數log」！！（上）"
+  },
+  {
+   "account": "kaoti.lab",
+   "code": "DfPVsMoB48K",
+   "url": "https://www.instagram.com/reel/DfPVsMoB48K/",
+   "posted": "2026-11-02",
+   "views": 74138,
+   "times": 6.8,
+   "likes": 1444,
+   "comments": 25,
+   "title": "正方形的角一直往內折，折到看起來就是圓，周長卻還是 4 🌀"
+  },
+  {
+   "account": "ls_science",
+   "code": "DfuK7Ozk77P",
+   "url": "https://www.instagram.com/reel/DfuK7Ozk77P/",
+   "posted": "2026-11-14",
+   "views": 111180,
+   "times": 5.9,
+   "likes": 8689,
+   "comments": 938,
+   "title": "留言「消化」，翔翔傳精華重點給你😎"
+  },
+  {
+   "account": "kaoti.lab",
+   "code": "DfCHlazhAPH",
+   "url": "https://www.instagram.com/reel/DfCHlazhAPH/",
+   "posted": "2026-10-28",
+   "views": 63443,
+   "times": 5.8,
+   "likes": 1251,
+   "comments": 18,
+   "title": "車速快 2 倍，煞車要多滑 4 倍 🛵"
+  },
+  {
+   "account": "saber_math",
+   "code": "Dgw1khxCc0k",
+   "url": "https://www.instagram.com/reel/Dgw1khxCc0k/",
+   "posted": "2026-12-10",
+   "views": 33960,
+   "times": 5.3,
+   "likes": 1458,
+   "comments": 24,
+   "title": "(x−1)/3 − (x＋2)/2 ＝ 1，x 是 −2 嗎？"
+  },
+  {
+   "account": "murmurmur_mario",
+   "code": "DegJzGYSTdK",
+   "url": "https://www.instagram.com/reel/DegJzGYSTdK/",
+   "posted": "2026-10-15",
+   "views": 603606,
+   "times": 5.2,
+   "likes": 41844,
+   "comments": 230,
+   "title": "高一數學的重要基礎「指數」！"
+  },
+  {
+   "account": "saber_math",
+   "code": "DgxKJrsnF8y",
+   "url": "https://www.instagram.com/reel/DgxKJrsnF8y/",
+   "posted": "2026-12-10",
+   "views": 31932,
+   "times": 5.0,
+   "likes": 970,
+   "comments": 17,
+   "title": "x²＝5x，x 是 5 嗎？"
+  },
+  {
+   "account": "ls_science",
+   "code": "DeT7GhICTqq",
+   "url": "https://www.instagram.com/reel/DeT7GhICTqq/",
+   "posted": "2026-10-10",
+   "views": 89627,
+   "times": 4.8,
+   "likes": 7571,
+   "comments": 303,
+   "title": "留言「圖形判斷」傳給你所有必考圖形懶人包"
+  },
+  {
+   "account": "saber_math",
+   "code": "Dg-CE3vEU_Y",
+   "url": "https://www.instagram.com/reel/Dg-CE3vEU_Y/",
+   "posted": "2026-12-15",
+   "views": 29111,
+   "times": 4.6,
+   "likes": 1073,
+   "comments": 0,
+   "title": "所有 a 是 1、2、3、4 嗎？"
+  },
+  {
+   "account": "saber_math",
+   "code": "Dg9tenlj9xy",
+   "url": "https://www.instagram.com/reel/Dg9tenlj9xy/",
+   "posted": "2026-12-15",
+   "views": 28919,
+   "times": 4.5,
+   "likes": 798,
+   "comments": 4,
+   "title": "一本書是 40 元嗎？"
+  },
+  {
+   "account": "chrischen0224",
+   "code": "DgFBC-0seOh",
+   "url": "https://www.instagram.com/reel/DgFBC-0seOh/",
+   "posted": "2026-11-23",
+   "views": 40621,
+   "times": 4.4,
+   "likes": 1680,
+   "comments": 14,
+   "title": "難道是時代不同嗎？"
+  },
+  {
+   "account": "kaoti.lab",
+   "code": "Dfe-7k-BC98",
+   "url": "https://www.instagram.com/reel/Dfe-7k-BC98/",
+   "posted": "2026-11-08",
+   "views": 45193,
+   "times": 4.2,
+   "likes": 1472,
+   "comments": 7,
+   "title": "彩虹永遠在 ≈ 42°？🌈"
+  },
+  {
+   "account": "saber_math",
+   "code": "Dg1c2H1D5pO",
+   "url": "https://www.instagram.com/reel/Dg1c2H1D5pO/",
+   "posted": "2026-12-12",
+   "views": 26253,
+   "times": 4.1,
+   "likes": 717,
+   "comments": 1,
+   "title": "預算 6000 元，爆米花最多 6 盒嗎？"
+  },
+  {
+   "account": "saber_math",
+   "code": "Dgj9oKkCuEX",
+   "url": "https://www.instagram.com/reel/Dgj9oKkCuEX/",
+   "posted": "2026-12-05",
+   "views": 25777,
+   "times": 4.0,
+   "likes": 575,
+   "comments": 2,
+   "title": "1～30 抽一張，已知是 3 的倍數，它是 4 的倍數的機率＝？"
+  },
+  {
+   "account": "ls_science",
+   "code": "Df1zLMWnAtB",
+   "url": "https://www.instagram.com/reel/Df1zLMWnAtB/",
+   "posted": "2026-11-17",
+   "views": 74530,
+   "times": 4.0,
+   "likes": 6865,
+   "comments": 11,
+   "title": "國三生，台灣的地震故事你聽過幾個？"
+  },
+  {
+   "account": "saber_math",
+   "code": "Dg7dSj3AD13",
+   "url": "https://www.instagram.com/reel/Dg7dSj3AD13/",
+   "posted": "2026-12-14",
+   "views": 24632,
+   "times": 3.9,
+   "likes": 966,
+   "comments": 7,
+   "title": "新數是 x＋1 嗎？"
+  },
+  {
+   "account": "kaoti.lab",
+   "code": "Dfq5jr-Bq8x",
+   "url": "https://www.instagram.com/reel/Dfq5jr-Bq8x/",
+   "posted": "2026-11-13",
+   "views": 41311,
+   "times": 3.8,
+   "likes": 696,
+   "comments": 2,
+   "title": "夜市彈珠台丟 1,200 顆彈珠，會排成什麼形狀？🎯"
+  },
+  {
+   "account": "tacooec",
+   "code": "Dd6fuQwn9gW",
+   "url": "https://www.instagram.com/reel/Dd6fuQwn9gW/",
+   "posted": "2026-09-30",
+   "views": 362304,
+   "times": 3.8,
+   "likes": 13391,
+   "comments": 58,
+   "title": "【七上生物 複式顯微鏡，考試最愛藏陷阱的關鍵】"
+  },
+  {
+   "account": "saber_math",
+   "code": "DhaCPY4jF_P",
+   "url": "https://www.instagram.com/reel/DhaCPY4jF_P/",
+   "posted": "2026-12-26",
+   "views": 24036,
+   "times": 3.7,
+   "likes": 833,
+   "comments": 3,
+   "title": "會考非選寫對答案，為什麼只拿 1 級分？"
+  },
+  {
+   "account": "kaoti.lab",
+   "code": "DfcIQi7BDQ3",
+   "url": "https://www.instagram.com/reel/DfcIQi7BDQ3/",
+   "posted": "2026-11-07",
+   "views": 40773,
+   "times": 3.7,
+   "likes": 681,
+   "comments": 3,
+   "title": "要幾個圓，才畫得出日本？🌀"
+  },
+  {
+   "account": "murmurmur_mario",
+   "code": "DeYupx2hbKb",
+   "url": "https://www.instagram.com/reel/DeYupx2hbKb/",
+   "posted": "2026-10-12",
+   "views": 412884,
+   "times": 3.6,
+   "likes": 7964,
+   "comments": 144,
+   "title": "國中數學的第一個挑戰「指數」！"
+  },
+  {
+   "account": "saber_math",
+   "code": "DgzaXYlinIS",
+   "url": "https://www.instagram.com/reel/DgzaXYlinIS/",
+   "posted": "2026-12-11",
+   "views": 22415,
+   "times": 3.5,
+   "likes": 493,
+   "comments": 5,
+   "title": "log₂x＋log₂(x−2)＝3，是 4 或 −2 嗎？"
+  },
+  {
+   "account": "murmurmur_mario",
+   "code": "DeGYSDuSh32",
+   "url": "https://www.instagram.com/reel/DeGYSDuSh32/",
+   "posted": "2026-10-05",
+   "views": 397024,
+   "times": 3.4,
+   "likes": 40314,
+   "comments": 341,
+   "title": "要段考了，濃度還是不知道要怎麼算🫠"
+  },
+  {
+   "account": "kaoti.lab",
+   "code": "DfW9pgBhacA",
+   "url": "https://www.instagram.com/reel/DfW9pgBhacA/",
+   "posted": "2026-11-05",
+   "views": 34615,
+   "times": 3.2,
+   "likes": 784,
+   "comments": 9,
+   "title": "乒乓球掉到桌上，叩、叩、叩越彈越快……它到底會不會停？🏓"
+  },
+  {
+   "account": "saber_math",
+   "code": "DhAm6P5EhR_",
+   "url": "https://www.instagram.com/reel/DhAm6P5EhR_/",
+   "posted": "2026-12-16",
+   "views": 19833,
+   "times": 3.1,
+   "likes": 475,
+   "comments": 0,
+   "title": "P 只有兩個嗎？"
+  }
+ ]
+}

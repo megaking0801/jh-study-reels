@@ -1,0 +1,265 @@
+{
+ "fetched_at": "2026-12-29T04:32:18.457951+00:00",
+ "rules": {
+  "win_reach": 3000,
+  "at_hours": 48,
+  "min_posts": 4,
+  "scale_rate": 0.4,
+  "days": 45,
+  "variants": 2,
+  "explore": 0.3,
+  "rival_days": 90,
+  "rival_min": 8,
+  "rival_age_h": 72,
+  "outlier": 3.0
+ },
+ "videos": 92,
+ "waiting": [
+  "105_hexext",
+  "106_quad",
+  "107_sq16",
+  "108_pow10"
+ ],
+ "untagged": [],
+ "topics": [
+  {
+   "topic": "一眼算式",
+   "posts": 31,
+   "wins": 11,
+   "verdict": "普通，少量"
+  },
+  {
+   "topic": "有圖幾何",
+   "posts": 22,
+   "wins": 4,
+   "verdict": "普通，少量"
+  },
+  {
+   "topic": "應用題",
+   "posts": 22,
+   "wins": 2,
+   "verdict": "普通，少量"
+  },
+  {
+   "topic": "名詞觀念",
+   "posts": 10,
+   "wins": 0,
+   "verdict": "停"
+  },
+  {
+   "topic": "理化",
+   "posts": 5,
+   "wins": 0,
+   "verdict": "停"
+  },
+  {
+   "topic": "數字巧算",
+   "posts": 2,
+   "wins": 0,
+   "verdict": "樣本不夠，先不下結論"
+  }
+ ],
+ "formats": [
+  {
+   "format": "A還是B紅筆",
+   "posts": 26,
+   "wins": 8,
+   "verdict": "普通，少量"
+  },
+  {
+   "format": "插畫",
+   "posts": 66,
+   "wins": 9,
+   "verdict": "普通，少量"
+  }
+ ],
+ "remake": [
+  {
+   "id": "08_diameter",
+   "title": "直徑所對圓周角90°",
+   "reach48": 26393,
+   "shares": 858,
+   "pattern": {
+    "topic": "有圖幾何",
+    "format": "插畫"
+   },
+   "variants_left": 2
+  },
+  {
+   "id": "76_divzero",
+   "title": "5除以0等於0還是不能算",
+   "reach48": 16177,
+   "shares": 47,
+   "pattern": {
+    "topic": "一眼算式",
+    "format": "A還是B紅筆"
+   },
+   "variants_left": 2
+  },
+  {
+   "id": "32_sub_neg",
+   "title": "5−(−3)等於多少",
+   "reach48": 10846,
+   "shares": 162,
+   "pattern": {
+    "topic": "一眼算式",
+    "format": "插畫"
+   },
+   "variants_left": 2
+  },
+  {
+   "id": "80_triineq",
+   "title": "3 4 8公分木棒能不能圍成三角形",
+   "reach48": 7979,
+   "shares": 43,
+   "pattern": {
+    "topic": "有圖幾何",
+    "format": "A還是B紅筆"
+   },
+   "variants_left": 2
+  },
+  {
+   "id": "71_coins",
+   "title": "丟2枚硬幣一正一反機率是1/3還是1/2",
+   "reach48": 7957,
+   "shares": 28,
+   "pattern": {
+    "topic": "應用題",
+    "format": "A還是B紅筆"
+   },
+   "variants_left": 2
+  },
+  {
+   "id": "11_cyclic",
+   "title": "圓內接四邊形對角互補",
+   "reach48": 7641,
+   "shares": 262,
+   "pattern": {
+    "topic": "有圖幾何",
+    "format": "插畫"
+   },
+   "variants_left": 2
+  },
+  {
+   "id": "14_cancel_x",
+   "title": "不能隨便約x",
+   "reach48": 7335,
+   "shares": 119,
+   "pattern": {
+    "topic": "一眼算式",
+    "format": "插畫"
+   },
+   "variants_left": 2
+  },
+  {
+   "id": "77_bus",
+   "title": "12分和18分一班幾分鐘後再同時發車36還是216",
+   "reach48": 6582,
+   "shares": 15,
+   "pattern": {
+    "topic": "應用題",
+    "format": "A還是B紅筆"
+   },
+   "variants_left": 2
+  },
+  {
+   "id": "75_polyang",
+   "title": "五邊形內角和540度還是900度",
+   "reach48": 5964,
+   "shares": 28,
+   "pattern": {
+    "topic": "有圖幾何",
+    "format": "A還是B紅筆"
+   },
+   "variants_left": 2
+  },
+  {
+   "id": "13_surd",
+   "title": "根號不能直接加",
+   "reach48": 5922,
+   "shares": 47,
+   "pattern": {
+    "topic": "一眼算式",
+    "format": "插畫"
+   },
+   "variants_left": 2
+  },
+  {
+   "id": "85_sci",
+   "title": "32乘10的4次方是不是科學記號",
+   "reach48": 5508,
+   "shares": 29,
+   "pattern": {
+    "topic": "一眼算式",
+    "format": "A還是B紅筆"
+   },
+   "variants_left": 2
+  },
+  {
+   "id": "83_halfdiv",
+   "title": "6除以二分之一是3還是12",
+   "reach48": 4571,
+   "shares": 41,
+   "pattern": {
+    "topic": "一眼算式",
+    "format": "A還是B紅筆"
+   },
+   "variants_left": 2
+  },
+  {
+   "id": "69_order",
+   "title": "8除以2乘4是1還是16",
+   "reach48": 4356,
+   "shares": 33,
+   "pattern": {
+    "topic": "一眼算式",
+    "format": "A還是B紅筆"
+   },
+   "variants_left": 2
+  },
+  {
+   "id": "36_pow0",
+   "title": "2的0次方",
+   "reach48": 4341,
+   "shares": 75,
+   "pattern": {
+    "topic": "一眼算式",
+    "format": "插畫"
+   },
+   "variants_left": 2
+  },
+  {
+   "id": "38_pow_mul",
+   "title": "2³×2⁴等於4⁷嗎",
+   "reach48": 4284,
+   "shares": 30,
+   "pattern": {
+    "topic": "一眼算式",
+    "format": "插畫"
+   },
+   "variants_left": 2
+  },
+  {
+   "id": "22_sci_dec",
+   "title": "0.00023是10的負幾次方",
+   "reach48": 3346,
+   "shares": 25,
+   "pattern": {
+    "topic": "一眼算式",
+    "format": "插畫"
+   },
+   "variants_left": 2
+  },
+  {
+   "id": "19_neg_a",
+   "title": "−a 一定是負數嗎",
+   "reach48": 3200,
+   "shares": 13,
+   "pattern": {
+    "topic": "一眼算式",
+    "format": "插畫"
+   },
+   "variants_left": 2
+  }
+ ]
+}

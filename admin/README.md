@@ -8,5 +8,5 @@
 - 發片程式正在跑時不收修改，避免同一支發兩次。
 
 試跑：`OAUTH2_PROXY=/路徑/oauth2-proxy python3 admin/test/e2e.py`（全部用假的，不碰真 repo）
-預覽：`python3 admin/build_data.py data.json && python3 admin/preview.py data.json 預覽.html`
+預覽：`python3 admin/build_data.py data.json && python3 admin/preview.py data.json 預覽.html --sample`（`--sample` 多放一個標明範例的假帳號）
 安裝：見 `deploy/install.sh` 開頭。移除：停用 `admin-site`、`admin-site-auth` 兩個服務，刪掉 nginx 的 `admin-site`。

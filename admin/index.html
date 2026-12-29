@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>帳號後台</title>
+<meta name="claude:search" content="社群帳號的私人後台。看每個帳號接下來排了什麼、各平台有沒有發成功、最近影片的觸及和追蹤數變化。只能看，不能改。白底、黃色標出下一支要發的影片。A read-only social media scheduling dashboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5a636d,#9aa5b0);--line:light-dark(#dfe3e7,#2b333b);--soft:light-dark(#f4f5f6,#181e24);--slab:light-dark(#ffd84a,#ffd84a);--blue:light-dark(#257de0,#338ced);--ok:light-dark(#006c10,#53c556);--bad:light-dark(#b8201f,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:28px max(4vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+.band+.band{border-top:1px solid var(--line)}
+header.band{padding-block:20px;display:block}header>div{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+h1{font-size:26px;line-height:1.2;margin:0;font-weight:800}h2{font-size:21px;line-height:1.25;margin:0 0 14px;font-weight:800}h3{font-size:16px;margin:0;font-weight:700}
+p{margin:0}small,.m{color:var(--mute);font-size:14px}a{color:inherit;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#next{background:var(--slab);color:#101418;border-top:0!important}#next>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px 48px;align-items:center}
+#next .t{font-size:clamp(24px,3.6vw,38px);line-height:1.2;font-weight:800;margin:4px 0 6px;text-wrap:balance}
+#al{list-style:none;margin:0;padding:0;display:grid;gap:8px}#al li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-weight:500}
+#al svg{width:20px;height:20px;margin-top:2px}
+#week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+#week section{border-top:3px solid var(--ink);padding-top:10px}
+.p{padding:12px 0;border-bottom:1px solid var(--line)}.p b{display:block;font-weight:700;line-height:1.4;margin:2px 0 6px}
+.ch{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mute)}.ch span{white-space:nowrap}.ch .posted{color:var(--ok)}.ch .failed{color:var(--bad);font-weight:700}
+table{border-collapse:collapse;width:100%}th{text-align:start;font-size:14px;color:var(--mute);font-weight:500;padding:6px 12px 6px 0;border-bottom:1px solid var(--line)}
+td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+#plat td:first-child{font-weight:700}#plat .n{font-size:22px;font-weight:800;line-height:1.2}
+.bar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 20px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.trk{position:relative;height:18px;margin-right:56px}.trk i{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:0 4px 4px 0}.trk em{position:absolute;top:-2px;font:700 14px/22px Manrope;padding-left:6px}
+.trk::after{content:"";position:absolute;top:-6px;bottom:-6px;left:var(--g);border-left:1.5px dashed var(--mute)}
+#charts{display:grid;grid-template-columns:1fr 1fr;gap:40px}#charts svg{display:block;width:100%;height:190px;touch-action:pan-y}
+.cv{font-size:28px;font-weight:800;line-height:1.2}.tip{min-height:22px;font-size:14px;color:var(--mute)}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin:0}dt{color:var(--mute);font-size:14px}dd{margin:2px 0 0;font-weight:700}
+summary{cursor:pointer;padding:10px 0;font-size:14px;color:var(--mute)}
+@media(max-width:900px){#week{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){#next>div,#charts,#week,dl{grid-template-columns:1fr}#week{gap:18px}.bar{grid-template-columns:1fr}
+#plat thead{display:none}#plat tr{display:grid;grid-template-columns:7.5em 1fr;border-bottom:1px solid var(--line);padding:10px 0}#plat td{border:0;padding:2px 8px 2px 0}#plat td:nth-child(n+3){grid-column:2}}
+</style></head><body>
+<header class="band"><div><h1 id="nm"></h1><small id="upd"></small></div></header>
+<main>
+<section class="band" id="next"><div><div id="nx"></div><ul id="al"></ul></div></section>
+<section class="band"><h2>接下來的排程</h2><div id="week"></div></section>
+<section class="band"><h2>各平台現況</h2><table id="plat"><thead><tr><th>平台</th><th>追蹤數</th><th>最近一次發片</th><th>備註</th></tr></thead><tbody></tbody></table></section>
+<section class="band"><h2>最近 10 支在 IG 觸及多少人</h2><p class="m" id="gn"></p><div id="reach"></div></section>
+<section class="band"><h2>追蹤數變化</h2><div id="charts"></div></section>
+<section class="band"><h2>目前的設定</h2><dl id="set"></dl></section>
+</main>
+<script>{
+const N={instagram:'IG',facebook:'FB',youtube:'YouTube',tiktok:'TikTok',threads:'Threads',twitter:'X'},FULL={...N,instagram:'Instagram',facebook:'Facebook 粉專'};
+const ST={posted:['✓','已發'],pending:['○','待發'],scheduled:['○','已交給 Buffer'],failed:['✕','沒發成功']};
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),$=i=>document.getElementById(i),F=n=>n==null?'讀不到':n.toLocaleString('en-US');
+const W='日一二三四五六',P=s=>({d:s.slice(0,10),md:+s.slice(5,7)+'/'+ +s.slice(8,10),t:s.slice(11,16),w:W[new Date(s.slice(0,10)+'T00:00Z').getUTCDay()]}),when=s=>{const p=P(s);return`${p.md}（${p.w}）${p.t}`};
+const U=(u,t)=>/^https:\/\//.test(u||'')?`<a href="${E(u)}">${t}</a>`:t;
+const ic={ok:'<path d="M4 10.5l4 4 8-9"/>',bad:'<path d="M10 3v9M10 16v.6"/>'};
+function show(D){
+const A=D.accounts[0],now=Date.parse(D.generated_at),T=p=>Date.parse(p.at),M=A.manual?.tiktok;
+const open=p=>Object.values(p.states).some(s=>s=='pending'||s=='scheduled');
+const up=A.posts.filter(p=>open(p)),past=A.posts.filter(p=>p.ig).reverse(),fail=A.posts.filter(p=>Object.values(p.states).includes('failed')),late=up.filter(p=>T(p)<now-3*36e5);
+const man=(M?.posts||[]).filter(p=>T(p)>now).map(p=>({at:p.at,title:p.title,hand:1}));
+$('nm').textContent=`${A.name} @${A.handle}`;$('upd').textContent=`資料讀到 ${when(D.generated_at)}`;
+const n=up.find(p=>T(p)>=now);
+$('nx').innerHTML=n?`<p>下一支</p><p class="t">${E(n.title)}</p><p>${when(n.at)}，發到 ${Object.keys(n.states).map(s=>N[s]||E(s)).join('、')}</p>`:'<p class="t">沒有排好的影片</p><p>到 Claude 補片，排好就會出現在這裡。</p>';
+const last=up.at(-1),days=last?(T(last)-now)/864e5:0,al=[];
+al.push(last?[days>=3,`還有 ${up.length} 支排好，最後一支 ${when(last.at)}${days<3?'，不到 3 天就發完':''}`]:[0,'排程是空的']);
+al.push(late.length?[0,`${late.length} 支過了時間還沒發：${late.map(p=>p.title).join('、')}`]:[1,'沒有過時未發的影片']);
+al.push(fail.length?[0,`近 14 天有 ${fail.length} 支在某個平台沒發成功`]:[1,'近 14 天自動發的平台都有發出去']);
+const r=A.runs||{},bad=[['publish.yml','發片程式'],['insights-daily.yml','抓數據程式']].map(([k,t])=>!r[k]?`${t}讀不到狀態`:r[k].ok?'':`${t}上次執行失敗`).filter(Boolean);
+al.push(bad.length?[0,bad.join('、')]:[1,`自動發片程式正常，上次執行 ${when(r['publish.yml'].at)}`]);
+$('al').innerHTML=al.sort((a,b)=>a[0]-b[0]).map(([k,t])=>`<li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" role="img" aria-label="${k?'正常':'要注意'}">${k?ic.ok:ic.bad}</svg><span>${E(t)}</span></li>`).join('');
+const g={};[...up,...man].sort((a,b)=>T(a)-T(b)).forEach(p=>(g[p.at.slice(0,10)]??=[]).push(p));
+const chips=p=>p.hand?'<span>○ TikTok 手動排程</span>':Object.entries(p.states).map(([s,v])=>`<span class="${E(v)}">${(ST[v]||ST.pending)[0]} ${N[s]||E(s)} ${(ST[v]||ST.pending)[1]}</span>`).join('');
+$('week').innerHTML=Object.entries(g).map(([d,ps])=>`<section><h3>${P(d).md}（${P(d).w}）${d==D.generated_at.slice(0,10)?' 今天':''}</h3>${ps.map(p=>`<div class="p"><small>${P(p.at).t}</small><b>${E(p.title)}</b><div class="ch">${chips(p)}</div></div>`).join('')}</section>`).join('')||'<p>目前沒有排程。</p>';
+const lp=s=>{const p=A.posts.filter(p=>p.states[s]=='posted').at(-1);return p?`${when(p.at)}<br><span class="m">${U(p.links[s],E(p.title))}</span>`:'近 14 天沒有'};
+const fo=s=>{const a=A.followers[s];return a?.length?a.at(-1)[1]:null},wk=s=>{const a=A.followers[s];if(!a?.length)return'';const e=a.at(-1),c=Date.parse(e[0])-6048e5,b=a.filter(x=>Date.parse(x[0])<=c).at(-1);return b?`${P(b[0]).md} 以來 ${e[1]>=b[1]?'+':''}${e[1]-b[1]}`:''};
+const R=A.services.map(s=>[FULL[s]||s,fo(s),wk(s),lp(s),{instagram:`數據 ${when(A.stats_at)} 讀的`,youtube:`數據 ${when(A.yt_stats_at)} 讀的`,facebook:'會自動發，目前沒有抓粉專的數據'}[s]||'']);
+if(M){const tp=M.posts.filter(p=>T(p)<=now).at(-1);R.push(['TikTok',M.followers,`${P(M.as_of).md} 讀的`,tp?`${when(tp.at)} 排定<br><span class="m">${E(tp.title)}</span>`:'','在 TikTok 網頁排程，後台確認不了有沒有發出去'])}
+R.push(['Threads',null,'','讀不到','還沒接，發文目前是手動']);
+$('plat').tBodies[0].innerHTML=R.map(r=>`<tr><td>${E(r[0])}</td><td><span class="${r[1]==null?'m':'n'}">${F(r[1])}</span> <small>${E(r[2])}</small></td><td>${r[3]}</td><td class="m">${E(r[4])}</td></tr>`).join('');
+const ten=past.slice(0,10),mx=Math.max(A.goal_reach*1.1,...ten.map(p=>p.ig.reach||0)),hit=ten.filter(p=>p.ig.reach>=A.goal_reach).length;
+$('gn').textContent=`虛線是 ${F(A.goal_reach)} 人的目標，目前 ${ten.length} 支裡有 ${hit} 支超過。這是到讀取時為止的累計，正式判定看的是發片後 48 小時。`;
+$('reach').style.setProperty('--g',A.goal_reach/mx*100+'%');
+$('reach').innerHTML=ten.map(p=>`<div class="bar"><div><b>${U(p.links.instagram,E(p.title))}</b><br><small>${when(p.at)}｜收藏 ${F(p.ig.saved)}、分享 ${F(p.ig.shares)}${p.yt?`｜YouTube 觀看 ${F(p.yt.views)}`:''}</small></div><div class="trk"><i style="width:${(p.ig.reach||0)/mx*100}%"></i><em style="left:${(p.ig.reach||0)/mx*100}%">${F(p.ig.reach)}</em></div></div>`).join('');
+const C=['instagram','youtube'].filter(s=>A.followers[s]?.length>1);
+$('charts').innerHTML=C.map((s,i)=>`<div><h3>${FULL[s]}${s=='youtube'?'訂閱':'追蹤'}</h3><p class="cv">${F(fo(s))}</p><p class="tip" id="tip${i}"></p><svg id="c${i}" tabindex="0" role="img" aria-label="${FULL[s]} 從 ${A.followers[s][0][1]} 到 ${fo(s)}"></svg><details><summary>看每天的數字</summary><table>${A.followers[s].slice().reverse().map(x=>`<tr><td>${P(x[0]).md}</td><td>${F(x[1])}</td></tr>`).join('')}</table></details></div>`).join('');
+C.forEach((s,i)=>{const a=A.followers[s],svg=$('c'+i),tip=$('tip'+i),x0=Date.parse(a[0][0]),x1=Date.parse(a.at(-1)[0]);let sel=null,X;
+const top=[50,100,200,250,500,1000,2000,5000,1e4,5e4,1e5,1e6].find(v=>v>=a.at(-1)[1]*1.02)||a.at(-1)[1]*1.1;
+const draw=()=>{const w=svg.clientWidth,h=190,l=44,b=164;if(!w)return;X=d=>l+(w-l-8)*(Date.parse(d)-x0)/(x1-x0);const Y=v=>b-(b-10)*v/top,pt=a.map(d=>X(d[0]).toFixed(1)+','+Y(d[1]).toFixed(1)),k=a[sel??a.length-1];
+svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=[0,.5,1].map(f=>`<path d="M${l} ${Y(top*f)}H${w-8}" stroke="var(--line)"/><text x="${l-8}" y="${Y(top*f)+5}" text-anchor="end" font-size="13" fill="var(--mute)">${F(top*f)}</text>`).join('')+`<path d="M${pt.join('L')}L${w-8},${b}L${l},${b}Z" fill="var(--blue)" opacity=".1"/><path d="M${pt.join('L')}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/>${sel==null?'':`<path d="M${X(k[0])} 10V${b}" stroke="var(--mute)"/>`}<circle cx="${X(k[0])}" cy="${Y(k[1])}" r="5" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/><text x="${l}" y="184" font-size="13" fill="var(--mute)">${P(a[0][0]).md}</text><text x="${w-8}" y="184" text-anchor="end" font-size="13" fill="var(--mute)">${P(a.at(-1)[0]).md}</text>`;
+tip.textContent=sel==null?wk(s):`${P(k[0]).md}：${F(k[1])}`};
+const go=j=>{sel=j;draw()};svg.addEventListener('pointermove',e=>{const x=e.clientX-svg.getBoundingClientRect().left;let b=0;a.forEach((d,j)=>{if(Math.abs(X(d[0])-x)<Math.abs(X(a[b][0])-x))b=j});go(b)});svg.addEventListener('pointerleave',()=>go(null));
+svg.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(Math.max(0,Math.min(a.length-1,(sel??a.length-1)+d)))}});svg.addEventListener('blur',()=>go(null));
+const ro=new ResizeObserver(draw);ro.observe(svg)});
+$('set').innerHTML=[['發片時段',A.slots.join('、')],['自動發的平台',A.services.map(s=>FULL[s]||s).join('、')],['還有幾支待發',up.length+' 支']].map(([a,b])=>`<div><dt>${a}</dt><dd>${E(b)}</dd></div>`).join('');
+}
+const inl=$('data');
+if(inl)show(JSON.parse(inl.textContent));else fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(show).catch(e=>{$('nm').textContent='帳號後台';$('upd').textContent='讀不到資料：'+e});
+}</script></body></html>

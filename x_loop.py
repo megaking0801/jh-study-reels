@@ -5,6 +5,7 @@
   python x_loop.py check <稿.json>           發之前檢查：字數、連結、照抄原文、照用原文數字
   python x_loop.py plan [--n 14]            排下一批：自己跑贏的先做變化版，留三成仿新的爆款
 表的欄位：url,views,text（必填）、kind（text／image／video／link／thread）、likes,replies,reposts。
+X 的個人頁只看得到讚數，觀看數要點進單則：先用 --by likes 比讚數，views 可以空著；url 也可以先不填，改填 account,date（2026-12-24），爆款再補 url。
 每個帳號照順序抄最近 10～15 則，普通的也要抄；只抄爆的，中位數會變高，真正的爆款反而找不到。X 禁止爬蟲，所以這裡沒有抓取功能。
 稿：{"imitates": "編號", "pattern": {"topic": …, "format": …}, "posts": ["第一則", "串文第二則…"], "reply": "出處"}
 做法參考（都是 MIT，沒有複製程式碼）：Jakeschincariol/x-agent-skill 的 x-viral、coreyhaines31/marketingskills 的 x-algorithm.md。"""
@@ -25,17 +26,20 @@ def count(s):
     m = re.fullmatch(r"([\d.]+)([KMB萬]?)", (s or "").replace(",", "").strip().upper())
     if not m: raise ValueError(s)
     return round(float(m[1]) * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9, "萬": 1e4}[m[2]])
-def read(p):
+def read(p, by="views"):
     rows, bad = {}, []
     with open(p, encoding="utf-8-sig", newline="") as f:
         for k, r in enumerate(csv.DictReader(f), 1):
-            acc, i = pid(r.get("url"))
-            try: v = count(r.get("views"))
-            except ValueError: bad.append(f"第 {k} 筆觀看數看不懂：{r.get('views')!r}"); continue
+            if (r.get("url") or "").strip(): acc, i = pid(r["url"]); at = posted(i); url = f"https://x.com/{acc}/status/{i}"
+            else:
+                try: at = datetime.datetime.fromisoformat(r["date"].strip()).replace(hour=12, tzinfo=L.UTC); acc = r["account"].strip().lower().lstrip("@"); i, url = None, None
+                except (KeyError, ValueError, AttributeError): bad.append(f"第 {k} 筆沒有 url，也沒有 account 和 date"); continue
+            try: v = count(r.get(by))
+            except ValueError: bad.append(f"第 {k} 筆的 {by} 看不懂：{r.get(by)!r}"); continue
             kind = (r.get("kind") or "text").strip()
             if kind not in KINDS: bad.append(f"第 {k} 筆 kind 要是 {'／'.join(KINDS)}：{kind!r}"); continue
             if not (r.get("text") or "").strip(): bad.append(f"第 {k} 筆沒有原文"); continue
-            rows[i] = {"account": acc, "code": i, "url": f"https://x.com/{acc}/status/{i}", "posted": posted(i).isoformat(), "views": v, "kind": kind, "text": r["text"].strip(), **{c: r.get(c) or None for c in ("likes", "replies", "reposts")}}
+            rows[i or (acc, r["date"], r["text"][:60])] = {"account": acc, "code": i, "url": url, "posted": at.isoformat(), "by": by, "score": v, "views": r.get("views") or None, "kind": kind, "text": r["text"].strip(), **{c: r.get(c) or None for c in ("likes", "replies", "reposts")}}
     if bad: raise SystemExit("表要先修好：\n  " + "\n  ".join(bad))
     return list(rows.values())
 def outliers(rows, t):
@@ -46,11 +50,11 @@ def outliers(rows, t):
     for n, v in by.items():
         old = [r for r in v if (t - L.ts(r["posted"])).total_seconds() / 3600 >= R["rival_age_h"]]
         if len(old) < R["rival_min"]: acc[n] = {"posts": len(old), "skipped": f"滿 3 天的不到 {R['rival_min']} 則，不算"}; continue
-        acc[n] = {"posts": len(old), "median_views": statistics.median(r["views"] for r in old)}
+        acc[n] = {"posts": len(old), "median": statistics.median(r["score"] for r in old)}
         for r in v:
-            med = statistics.median(x["views"] for x in old if x is not r)
-            r["times"] = round(r["views"] / med, 1) if med else 0
-            if med and r["views"] / med >= R["outlier"]: out.append(r)
+            med = statistics.median(x["score"] for x in old if x is not r)
+            r["times"] = round(r["score"] / med, 1) if med else 0
+            if med and r["score"] / med >= R["outlier"]: out.append(r)
     ranked = [r for v in by.values() for r in v if "times" in r]
     return acc, sorted(out, key=lambda r: -r["times"]), ranked
 def lines(r): n = len([x for x in r["text"].split("\n") if x.strip()]); return "一行" if n == 1 else "2～4 行" if n <= 4 else "5 行以上"
@@ -62,10 +66,10 @@ def contrast(ranked):
     first = lambda g: statistics.median(len(r["text"].split("\n")[0]) for r in g)
     return {"each": k, **{n: {"行數": share(g, lines), "形式": share(g, lambda r: r["kind"]), "第一行字元數中位數": first(g)} for n, g in (("前段", s[:k]), ("後段", s[-k:]))}}
 def scout(a):
-    rows = read(a.sheet); t = L.now(); acc, hits, ranked = outliers(rows, t); c = contrast(ranked)
-    for n, v in acc.items(): print(n, v.get("skipped") or f"{v['posts']} 則，中位數 {v['median_views']:g}")
-    for h in hits: print(f"{h['times']:>6}倍 {h['views']:>9} @{h['account']} {h['text'].splitlines()[0][:60]} {h['url']}")
-    print(f"可以比的共 {len(ranked)} 則，爆款 {len(hits)} 則。"); print(json.dumps(c, ensure_ascii=False, indent=1) if c else "不到 24 則，先不比前後段的差別。")
+    rows = read(a.sheet, a.by); t = L.now(); acc, hits, ranked = outliers(rows, t); c = contrast(ranked)
+    for n, v in acc.items(): print(n, v.get("skipped") or f"{v['posts']} 則，中位數 {v['median']:g}")
+    for h in hits: print(f"{h['times']:>6}倍 {h['score']:>9} @{h['account']} {h['text'].splitlines()[0][:60]} {h['url'] or '（要補 url 才能拆解）'}")
+    print(f"比的是 {a.by}。可以比的共 {len(ranked)} 則，爆款 {len(hits)} 則。"); print(json.dumps(c, ensure_ascii=False, indent=1) if c else "不到 24 則，先不比前後段的差別。")
     if not ranked: raise SystemExit("沒有一個帳號夠算，保留上次的結果。")
     if not a.dry: L.save("loop/x/scout.json", {"fetched_at": t.isoformat(), "accounts": acc, "contrast": c, "hits": hits[:60]})
 
@@ -110,7 +114,7 @@ def plan(a):
     for x in q: done[x.get("variant_of")] = done.get(x.get("variant_of"), 0) + 1
     good = sorted((x for x in rows if win is not None and x["reach48"] >= win and done.get(x["id"], 0) < L.RULES["variants"]), key=lambda x: -x["reach48"])
     new = max(1, round(a.n * L.RULES["explore"])); out = [("再做", f"{x['id']}「{x['title']}」48 小時 {x['reach48']}，換一個切法，標 variant_of") for x in good[:a.n - new]]
-    used = {x.get("imitates") for x in q}; fresh = [h for h in L.load("loop/x/scout.json", {}).get("hits", []) if h["code"] not in used]; seen = {}
+    used = {x.get("imitates") for x in q}; fresh = [h for h in L.load("loop/x/scout.json", {}).get("hits", []) if h["code"] and h["code"] not in used]; seen = {}
     for h in fresh: h["turn"] = seen[h["account"]] = seen.get(h["account"], 0) + 1
     for h in sorted(fresh, key=lambda h: (h["turn"], -h["times"]))[:a.n - len(out)]:      # 每個帳號輪流挑
         out.append(("試新的", f"仿 @{h['account']} {h['times']} 倍 {h['url']}" + ("（已拆）" if L.load(f"loop/x/teardowns/{h['code']}.json") else "")))
@@ -121,7 +125,7 @@ def plan(a):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = p.add_subparsers(dest="c")
-    x = s.add_parser("scout"); x.add_argument("sheet"); x.add_argument("--dry", action="store_true"); x.set_defaults(f=scout)
+    x = s.add_parser("scout"); x.add_argument("sheet"); x.add_argument("--by", choices=("views", "likes"), default="views"); x.add_argument("--dry", action="store_true"); x.set_defaults(f=scout)
     x = s.add_parser("teardown"); x.add_argument("code"); x.set_defaults(f=teardown)
     x = s.add_parser("check"); x.add_argument("draft"); x.set_defaults(f=check)
     x = s.add_parser("plan"); x.add_argument("--n", type=int, default=14); x.set_defaults(f=plan)

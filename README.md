@@ -23,8 +23,8 @@ Secrets：`YT_CLIENT_ID`、`YT_CLIENT_SECRET`、`YT_REFRESH_TOKEN`。佇列欄�
 - **推上 GitHub 才會生效**：新帳號的 `queue.json` 一推上 main，就會把 3 天內的交給 Buffer 準時發。
 
 ### 資料格式
-- `account.json`：`handle`、`name`、`repo`、`via`（`buffer`；沒寫就是直接用 Meta）、`services`（用 Buffer 時要發的平台）、`slots`（時段）、`look`／`colors`／`series`／`length`（畫面）、`rules`（判定標準，例如 `win_reach`）、`rivals`。
-- `queue.json` 每一則都有 `date`、`time`、`title`、`status`（pending → scheduled → posted），可有 `services`（只發這些平台，沒寫就全部）、`pattern`、`imitates`、`variant_of`、`buffer.{平台}`（`id`、`due`、`state`、`link`）。
+- `account.json`：`handle`、`name`、`repo`、`via`（`buffer`；沒寫就是直接用 Meta）、`services`（用 Buffer 時要發的平台）、`slots`（時段）、`look`／`colors`／`series`／`length`（畫面）、`rules`（判定標準，例如 `win_reach`）、`rivals`、`paused`（true 時新排的都先標成 paused）。
+- `queue.json` 每一則都有 `date`、`time`、`title`、`status`（pending → scheduled → posted；paused＝暫停、off＝不發），可有 `services`（只發這些平台，沒寫就全部）、`pattern`、`imitates`、`variant_of`、`buffer.{平台}`（`id`、`due`、`state`、`link`）。
   - `make` 做的短片：`video_url`、`video_file`、`caption`、`yt_*`。
   - `post` 排的貼文：`id`、`text`（`default` 和各平台專用文案）、`media`（檔案清單，純文字就是空的）。沒有 `video_url`、`caption`、`yt_status`。
 

@@ -95,7 +95,8 @@ def doctor(a):
     def add(level, what, note=""): res.append({"level": level, "item": what, "note": note})
     for t in ("git", "node", "npm", "ffmpeg", "gh"): add("ok" if shutil.which(t) else "warn", t, "" if shutil.which(t) else "這台沒裝（只影響在這台出片或開帳號，不影響自動發片）")
     for d, _, need in PACKS: add("ok" if pack_ok(d, need) else "warn", "語音模型 " + d[:12], "" if pack_ok(d, need) else "跑 python factory.py machine")
-    q = json.load(open(os.path.join(HERE, "queue.json"), encoding="utf-8")); pend = [x for x in q if x["status"] in ("pending", "scheduled")]
+    q = json.load(open(os.path.join(HERE, "queue.json"), encoding="utf-8")); pend = [x for x in q if x["status"] in ("pending", "scheduled", "paused")]
+    if A.get("paused"): add("warn", "這個帳號暫停發片中", "account.json 的 paused")
     if pend:
       for s in A.get("services", [""]):
         mine = [x for x in pend if not s or s in x.get("services", A["services"])]
@@ -105,7 +106,7 @@ def doctor(a):
       if True:
         gone = [x["title"] for x in pend for f in files_of(x) if not os.path.exists(os.path.join(HERE, f))]
         if gone: add("bad", "待發檔案缺檔", str(gone))
-        late = [x["title"] for x in pend if slot_dt(x) < now - datetime.timedelta(hours=3)]
+        late = [x["title"] for x in pend if x["status"] != "paused" and slot_dt(x) < now - datetime.timedelta(hours=3)]
         if late: add("bad", "過了時間還沒發", f"{late}（也可能只是這台的 repo 還沒 git pull）")
     else: add("bad", "佇列是空的", "沒有片可以發")
     size = sum(e.stat().st_size for e in os.scandir(os.path.join(HERE, "videos")) if e.is_file()) / 1e6 if os.path.isdir(os.path.join(HERE, "videos")) else 0
@@ -263,6 +264,9 @@ def verify(spec):
     if bad: raise SystemExit(f"驗算不成立，停下來：{bad}")
     return len(ex)
 def queue(it):
+    if acc().get("paused"):     # 帳號暫停中（後台網站設的）：新排的也先停著，恢復時一起放行
+        it["status"] = "paused"; print("△ 帳號暫停中，這一則先標成暫停。")
+        if it.get("yt_status") == "pending": it["yt_status"] = "paused"
     qf = os.path.join(HERE, "queue.json"); q = json.load(open(qf, encoding="utf-8")) + [it]; q.sort(key=slot_dt)
     with open(qf + ".tmp", "w", encoding="utf-8", newline="\n") as f: json.dump(q, f, ensure_ascii=False, indent=1)
     os.replace(qf + ".tmp", qf); print(f"已排進 {it['date']} {it['time']}" + (f"，發到 {'、'.join(it['services'])}" if it.get("services") else "") + "。git commit、push 之後才會生效。")

@@ -60,6 +60,20 @@ def runs():
         except Exception: out[f] = None
     return out
 
+def tiktok(handle):
+    """讀 TikTok 公開的嵌入頁（不用登入、不是官方 API，改版就可能讀不到）。讀不到回傳 None"""
+    import re, urllib.request
+    try:
+        r = urllib.request.Request("https://www.tiktok.com/embed/@" + handle.lstrip("@"), headers={"User-Agent": "Mozilla/5.0"})
+        h = urllib.request.urlopen(r, timeout=30).read().decode("utf-8", "replace")
+        d = json.loads(re.search(r'id="__FRONTITY_CONNECT_STATE__"[^>]*>(.*?)</script>', h, re.S)[1])["source"]["data"]
+        d = next(v for v in d.values() if isinstance(v, dict) and "videoList" in v)
+        at = lambda i: datetime.datetime.fromtimestamp(int(i) >> 32, TW).isoformat(timespec="seconds")   # 影片編號的前 32 位是建立時間（排程片是上傳時間，不是發出時間）
+        return {"at": NOW.isoformat(timespec="seconds"), "followers": d["userInfo"]["followerCount"],
+                "videos": [{"id": v["id"], "created": at(v["id"]), "title": v["desc"].split("#")[0].strip()[:40], "views": v["playCount"]} for v in d["videoList"]]}
+    except Exception as e: print("TikTok 讀不到：", e); return None
+if M.get("tiktok"): M["tiktok"]["live"] = tiktok(M["tiktok"]["handle"])
+
 data = {"generated_at": NOW.isoformat(timespec="seconds"), "accounts": [{
     "handle": A["handle"], "name": A["name"], "slots": A.get("slots", []), "services": services, "goal_reach": 3000,
     "stats_at": tw(IG.get("fetched_at")), "yt_stats_at": tw(YT.get("fetched_at")), "runs": runs(),

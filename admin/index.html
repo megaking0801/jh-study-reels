@@ -73,7 +73,7 @@ $('week').innerHTML=Object.entries(g).map(([d,ps])=>`<section><h3>${P(d).md}（$
 const lp=s=>{const p=A.posts.filter(p=>p.states[s]=='posted').at(-1);return p?`${when(p.at)}<br><span class="m">${U(p.links[s],E(p.title))}</span>`:'近 14 天沒有'};
 const fo=s=>{const a=A.followers[s];return a?.length?a.at(-1)[1]:null},wk=s=>{const a=A.followers[s];if(!a?.length)return'';const e=a.at(-1),c=Date.parse(e[0])-6048e5,b=a.filter(x=>Date.parse(x[0])<=c).at(-1);return b?`${P(b[0]).md} 以來 ${e[1]>=b[1]?'+':''}${e[1]-b[1]}`:''};
 const R=A.services.map(s=>[FULL[s]||s,fo(s),wk(s),lp(s),{instagram:A.stats_at?`數據 ${when(A.stats_at)} 讀的`:'還沒有數據',youtube:A.yt_stats_at?`數據 ${when(A.yt_stats_at)} 讀的`:'還沒有數據',facebook:'會自動發，目前沒有抓粉專的數據'}[s]||'']);
-if(M){const tp=M.posts.filter(p=>T(p)<=now).at(-1);R.push(['TikTok',M.followers,`${P(M.as_of).md} 讀的`,tp?`${when(tp.at)} 排定<br><span class="m">${E(tp.title)}</span>`:'','在 TikTok 網頁排程，後台確認不了有沒有發出去'])}
+if(M){const tp=M.posts.filter(p=>T(p)<=now).at(-1),L=M.live,v=L&&tp&&L.videos.find(v=>v.title.includes(tp.match));R.push(['TikTok',L?L.followers:M.followers,L?'':`${P(M.as_of).md} 讀的`,tp?`${when(tp.at)}${v?'':' 排定'}<br><span class="m">${E(tp.title)}</span>`:'',v?`已發出，目前 ${F(v.views)} 次觀看`:L?'公開頁面上還沒看到這支':'這次讀不到 TikTok，確認不了有沒有發出去'])}
 if(M)R.push(['Threads',null,'','讀不到','還沒接，發文目前是手動']);
 $('plat').tBodies[0].innerHTML=R.map(r=>`<tr><td>${E(r[0])}</td><td><span class="${r[1]==null?'m':'n'}">${F(r[1])}</span> <small>${E(r[2])}</small></td><td>${r[3]}</td><td class="m">${E(r[4])}</td></tr>`).join('');
 const ten=past.slice(0,10),mx=Math.max(A.goal_reach*1.1,...ten.map(p=>p.ig.reach||0)),hit=ten.filter(p=>p.ig.reach>=A.goal_reach).length;

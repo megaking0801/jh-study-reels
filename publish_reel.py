@@ -1,15 +1,16 @@
 """每天自動發 Reels（Instagram API with Instagram Login）。
 用法：python3 publish_reel.py [--dry]
 讀 queue.json（依 date 排程，status=pending），今天或之前到期的第一支就發；發完把 status 改成 posted。
-需要：IG_USER_ID（預設 17841466093914816 = @jh.study.tw）、token 檔（預設 ./ig_token.txt，內容是系統用戶永久權杖，不需續期）。
+帳號設定在 account.json（IG 編號沒填會用權杖自動找）。需要：token 檔（預設 ./ig_token.txt，內容是系統用戶永久權杖，不需續期）。
 影片必須是公開網址（video_url），Meta 會自己去抓。"""
 import json, os, sys, time, datetime, urllib.request, urllib.parse
+from account import A, FB_PAGE_NAME, ig_user_id
 HOST = "https://graph.facebook.com"
 API = "v25.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOKEN_FILE = os.environ.get("IG_TOKEN_FILE", os.path.join(HERE, "ig_token.txt"))
 QUEUE = os.environ.get("IG_QUEUE", os.path.join(HERE, "queue.json"))
-IG_USER_ID = os.environ.get("IG_USER_ID", "17841466093914816")
+IG_USER_ID = None   # main() 一開始填
 DRY = "--dry" in sys.argv
 CHECK = "--check" in sys.argv
 TZ = datetime.timezone(datetime.timedelta(hours=8))  # 台灣時間
@@ -24,8 +25,6 @@ def call(method, path, token, **params):
         with urllib.request.urlopen(req, timeout=60) as r: return json.load(r)
     except urllib.error.HTTPError as e:
         raise SystemExit(f"API error {e.code}: {e.read().decode()[:500]}")
-
-FB_PAGE_NAME = os.environ.get("FB_PAGE_NAME", "國中各科60秒看懂")
 
 def fb_page(fb_token):
     """用 FB_TOKEN（要有 pages_show_list、pages_manage_posts）找到粉專與粉專權杖"""
@@ -43,8 +42,8 @@ def fb_post(item):
     try:
         p = fb_page(tok)
         tag = os.path.splitext(os.path.basename(item["video_url"]))[0]
-        link = f"https://allcorrectlearn.com/daily/?utm_source=fb&utm_medium=post&utm_content={tag}"
-        desc = item["caption"].replace("連結在個人檔案", link)
+        desc = item["caption"]
+        if A.get("fb_link") and A.get("bio_phrase"): desc = desc.replace(A["bio_phrase"], A["fb_link"].format(tag=tag))
         r = call("POST", f"{p['id']}/videos", p["access_token"], file_url=item["video_url"], description=desc, published="true")
         item["fb_id"] = r.get("id"); print("FB 已發：", r)
     except SystemExit as e:
@@ -68,7 +67,9 @@ def refresh_token(token):
     return token
 
 def main():
+    global IG_USER_ID
     token = open(TOKEN_FILE).read().strip()
+    IG_USER_ID = ig_user_id(lambda path, **p: call("GET", path, token, **p))
     if CHECK:
         r = call("GET", IG_USER_ID, token, fields="username,media_count")
         print("token OK:", r)

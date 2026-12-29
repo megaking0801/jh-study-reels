@@ -1,0 +1,36 @@
+name: publish-reel
+on:
+  schedule:
+__CRON__  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check＝只檢查連線；normal＝照排程發"
+        default: check
+        type: choice
+        options: [check, normal]
+concurrency: publish
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      MODE: ${{ github.event.inputs.mode || 'normal' }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Publish
+        run: if [ "$MODE" = check ]; then python3 publish_buffer.py --check; else python3 publish_buffer.py; fi
+      - name: Metrics
+        if: ${{ !cancelled() && env.MODE == 'normal' }}
+        run: python3 publish_buffer.py --metrics
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "reel-bot"
+          git config user.email "reel-bot@users.noreply.github.com"
+          for f in queue.json buffer_history.csv; do if [ -f "$f" ]; then git add "$f"; fi; done
+          git diff --cached --quiet || (git commit -m "mark posted" && (git push || (git pull --rebase -q origin main && git push)))

@@ -6,6 +6,7 @@
  "ig_user_id": "17841466093914816",
  "fb_page_name": "國中各科60秒看懂",
  "youtube": true,
+ "rivals": ["saber_math", "kaoti.lab", "mathsiao", "chen.math", "tacooec", "ls_science", "murmurmur_mario", "chrischen0224", "teach_math0"],
  "slots": ["18:00", "21:00"],
  "bio_phrase": "連結在個人檔案",
  "fb_link": "https://allcorrectlearn.com/daily/?utm_source=fb&utm_medium=post&utm_content={tag}",

@@ -1,0 +1,29 @@
+name: scout
+# 每週一、四讀同類帳號的公開 Reels（IG 官方 API，只讀），挑出爆款，再用自己的數據算哪種做法有效。不會發片、不會改佇列。
+on:
+  schedule:
+    - cron: "43 17 * * 0,3"   # 台灣週一、週四 01:43，排在每日數據快照之後
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-ull96x"]
+    paths: ["loop.py", ".github/workflows/scout.yml"]
+concurrency: scout
+permissions:
+  contents: write
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scout
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 loop.py scout
+      - run: python3 loop.py learn && python3 loop.py plan
+      - name: Save
+        run: |
+          git config user.name "reel-bot"
+          git config user.email "reel-bot@users.noreply.github.com"
+          git add loop/scout.json loop/learn.json loop/plan.json
+          git diff --cached --quiet || (git commit -m "scout: rival outliers and next batch" && git pull -q --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME")

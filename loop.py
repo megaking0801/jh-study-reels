@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""爆款循環：找爆款 → 拆解 → 仿做 → 發 → 看數據 → 有效的再做。只讀數據、只給建議，不會發片，也不會改佇列。
+  python loop.py scout [--dry]        讀 account.json 裡 rivals 的公開 Reels（IG 官方 API，免費），挑出遠高於該帳號平常的片，寫 loop/scout.json
+  python loop.py teardown <短代碼>     開一張拆解表 loop/teardowns/<短代碼>.json，由 Claude 看片後填
+  python loop.py check <spec.json>    仿做檢查：拆解表填完了沒、題目數字和文字有沒有照抄原片
+  python loop.py learn                用自己的數據算每種做法的勝率（標準寫死在 RULES），寫 loop/learn.json
+  python loop.py plan [--n 10]        排下一批：有效的多做，留三成試新的"""
+import argparse, csv, datetime, difflib, json, os, re, statistics, sys, urllib.error, urllib.parse, urllib.request
+HERE = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(HERE, "loop"); UTC = datetime.timezone.utc
+for s in (sys.stdout, sys.stderr):
+    if hasattr(s, "reconfigure"): s.reconfigure(encoding="utf-8")
+# 事先寫死的標準。要改就在看數據之前改，不要看完結果才改。
+RULES = {"win_reach": 3000, "at_hours": 48, "min_posts": 4, "scale_rate": 0.4, "days": 45, "variants": 2, "explore": 0.3,
+         "rival_days": 90, "rival_min": 8, "rival_age_h": 72, "outlier": 3.0}
+
+def load(p, d=None):
+    p = os.path.join(HERE, p); return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else d
+def save(p, o):
+    p = os.path.join(HERE, p); os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8", newline="\n") as f: json.dump(o, f, ensure_ascii=False, indent=1); f.write("\n")
+def ts(s): 
+    d = datetime.datetime.fromisoformat(re.sub(r"\+0000$", "+00:00", s.replace("Z", "+00:00"))); return d if d.tzinfo else d.replace(tzinfo=UTC)
+def now(): return datetime.datetime.now(UTC)
+
+# ---------- 找爆款 ----------
+def outliers(name, media, t):
+    """倍數＝觀看 ÷ 這個帳號其他片的中位數。只算 90 天內；發不到 3 天的不進中位數，但已經爆的照樣列。"""
+    r = [m for m in media if m.get("view_count") is not None and m.get("media_product_type", "REELS") == "REELS" and (t - ts(m["timestamp"])).days <= RULES["rival_days"]]
+    old = [m for m in r if (t - ts(m["timestamp"])).total_seconds() / 3600 >= RULES["rival_age_h"]]
+    if len(old) < RULES["rival_min"]: return None, len(old), []
+    out = []
+    for m in r:
+        med = statistics.median(x["view_count"] for x in old if x is not m)
+        if med and m["view_count"] / med >= RULES["outlier"]:
+            out.append({"account": name, "code": m["permalink"].rstrip("/").split("/")[-1], "url": m["permalink"], "posted": m["timestamp"][:10], "views": m["view_count"], "times": round(m["view_count"] / med, 1),
+                        "likes": m.get("like_count"), "comments": m.get("comments_count"), "title": next((x.strip() for x in (m.get("caption") or "").split("\n") if x.strip()), "")[:40]})
+    return statistics.median(m["view_count"] for m in old), len(old), out
+def fetch_rival(get, uid, name, want=100):
+    out, after = [], ""
+    while len(out) < want:
+        f = "media.limit(50)" + (f".after({after})" if after else "") + "{caption,timestamp,media_product_type,permalink,like_count,comments_count,view_count}"
+        r = get(uid, fields=f"business_discovery.username({name}){{followers_count,{f}}}")
+        if "error" in r: raise RuntimeError(json.dumps(r["error"], ensure_ascii=False)[:300])
+        m = r["business_discovery"].get("media", {}); out += m.get("data", []); after = m.get("paging", {}).get("cursors", {}).get("after")
+        if not after or not m.get("data"): break
+    return out
+def scout(a):
+    from account import A, ig_user_id
+    tok = os.environ.get("IG_TOKEN", "").strip()
+    if not tok: raise SystemExit("沒有 IG_TOKEN。這一步在 GitHub Actions 的 scout 跑。")
+    def get(path, **p):
+        try:
+            with urllib.request.urlopen(f"https://graph.facebook.com/v25.0/{path}?" + urllib.parse.urlencode({**p, "access_token": tok}), timeout=60) as r: return json.load(r)
+        except urllib.error.HTTPError as e:
+            b = e.read().decode(errors="replace")
+            try: return {"error": json.loads(b).get("error", b)}
+            except ValueError: return {"error": b[:300]}
+    if not A.get("rivals"): raise SystemExit("account.json 的 rivals 是空的，先填 5 個以上同類帳號。")
+    uid = ig_user_id(get); acc, hits, t = {}, [], now()
+    for n in A["rivals"]:
+        try: med, cnt, out = outliers(n, fetch_rival(get, uid, n), t)
+        except RuntimeError as e: acc[n] = {"error": str(e)}; print("✗", n, e); continue
+        acc[n] = {"median_views": med, "reels": cnt}; hits += out; print("✓", n, f"{cnt} 支，中位數 {med}，爆款 {len(out)} 支")
+    hits.sort(key=lambda x: -x["times"])
+    for h in hits[:25]: print(f"{h['times']:>6}倍 {h['views']:>8} {h['account']} {h['posted']} {h['title']} {h['url']}")
+    if not any("error" not in v for v in acc.values()): raise SystemExit("一個帳號都讀不到。")
+    if not a.dry: save("loop/scout.json", {"fetched_at": t.isoformat(), "rules": {k: RULES[k] for k in ("rival_days", "rival_min", "rival_age_h", "outlier")}, "accounts": acc, "hits": hits[:60]})
+
+# ---------- 拆解 ----------
+FIELDS = {"first_frame": "第 0 格畫面有什麼", "hook": "第一句話用什麼招（不要抄原句）", "beats": "[[秒數, 做什麼], …] 至少 4 段", "length_s": "片長（秒）", "topic": "題型，用 loop/patterns.json 的 topics",
+          "why": "為什麼會停下來、會傳給別人", "moves": "2～3 個可以重用的做法", "source_numbers": "原片題目用到的數字，仿做時不能照用", "source_text": "原片第一句或標題（只拿來比對有沒有照抄）", "seen_by": "怎麼看的、哪些是推測"}
+def teardown(a):
+    p = f"loop/teardowns/{a.code}.json"
+    if load(p): raise SystemExit("這支已經有拆解表：" + p)
+    hit = next((h for h in (load("loop/scout.json", {}).get("hits") or []) if h["code"] == a.code), {"code": a.code, "url": f"https://www.instagram.com/reel/{a.code}/"})
+    save(p, {"source": hit, **{k: None for k in FIELDS}}); print(p); [print(f"  {k}：{v}") for k, v in FIELDS.items()]
+def nums(s): return {x for x in re.findall(r"\d+(?:\.\d+)?", s) if len(x) > 1}
+def check(a):
+    s = json.load(open(a.spec, encoding="utf-8")); code = s.get("imitates"); err = []
+    if not code: raise SystemExit("spec 沒有 imitates（仿哪一支的短代碼）。")
+    t = load(f"loop/teardowns/{code}.json") or {}
+    if miss := [k for k in FIELDS if not t.get(k)]: raise SystemExit(f"{code} 的拆解表還沒填完：{miss}")
+    pat = load("loop/patterns.json"); g = s.get("pattern") or {}
+    if g.get("format") not in pat["formats"] or g.get("topic") not in pat["topics"]: err.append("spec 的 pattern 要寫 format 和 topic，用 loop/patterns.json 裡有的")
+    v = next(x for x in s["scenes"] if x["type"] == "verdict"); q = v["question"] + " " + v["answer"]
+    if same := nums(q) & {str(x) for x in t["source_numbers"]}: err.append(f"題目用了原片的數字：{sorted(same)}")
+    for x in [v["headline"]] + [n.get("sub", "") for n in s["narration"]]:
+        x = re.sub(r"\[\[|\]\]|<[^>]+>", "", x); m = difflib.SequenceMatcher(None, x, t["source_text"]).find_longest_match()
+        if m.size >= 8: err.append(f"和原片連續 {m.size} 個字一樣：{x[m.a:m.a + m.size]}")
+    if err: raise SystemExit("仿做檢查沒過：\n  " + "\n  ".join(err))
+    print("仿做檢查通過：結構照", code, "，題目和文字是自己的")
+
+# ---------- 看數據 ----------
+def reach_at(snaps, h):
+    """每天只有一次快照，用前後兩次內插出第 h 小時的觸及。還沒到 h 小時一律回 None：提早把贏的算進去、輸的不算，勝率會灌水。"""
+    t0 = ts(snaps[0]["posted_at"]); pts = [(0.0, 0)]
+    for r in snaps:
+        x = (ts(r["fetched_at"]) - t0).total_seconds() / 3600; pts.append((x, max(int(r["reach"] or 0), pts[-1][1])))     # IG 偶爾回 0，觸及只會增加
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if x1 >= h: return round(y0 + (y1 - y0) * (h - x0) / (x1 - x0))
+    return None
+def videos():
+    tags = load("loop/patterns.json", {}).get("videos", {}); by = {}
+    f = os.path.join(HERE, "insights_history.csv")
+    for r in csv.DictReader(open(f, encoding="utf-8")) if os.path.exists(f) else []: by.setdefault(r["media_id"], []).append(r)
+    for x in load("queue.json", []):
+        s = by.get(x.get("media_id"))
+        if not s: continue
+        vid = os.path.basename(x["video_url"])[:-4]; g = x.get("pattern") or tags.get(vid)
+        yield {"id": vid, "title": x["title"], "posted": s[0]["posted_at"][:10], "pattern": g, "reach48": reach_at(s, RULES["at_hours"]), "age_d": (now() - ts(s[0]["posted_at"])).days, "shares": int(s[-1]["shares"] or 0), "variant_of": x.get("variant_of")}
+def verdict(n, w):
+    if n < RULES["min_posts"]: return "樣本不夠，先不下結論"
+    return "有效，多做" if w / n >= RULES["scale_rate"] else "停" if w == 0 else "普通，少量"
+def table(rows, key):
+    g = {}
+    for r in rows: g.setdefault(r["pattern"][key], []).append(r)
+    return sorted(({key: k, "posts": len(v), "wins": (w := sum(x["reach48"] >= RULES["win_reach"] for x in v)), "verdict": verdict(len(v), w)} for k, v in g.items()), key=lambda x: (-x["wins"] / x["posts"], -x["posts"]))
+def learn(a, quiet=False):
+    pat = load("loop/patterns.json"); v = list(videos()); untagged = [x["id"] for x in v if not x["pattern"]]
+    rows = [x for x in v if x["pattern"] and x["reach48"] is not None and x["age_d"] <= RULES["days"] and x["pattern"]["topic"] != "宣傳"]
+    r = {"fetched_at": now().isoformat(), "rules": RULES, "videos": len(rows), "waiting": [x["id"] for x in v if x["reach48"] is None], "untagged": untagged, "topics": table(rows, "topic"), "formats": table(rows, "format")}
+    for x in r["formats"]:
+        if h := pat["formats"][x["format"]].get("hold_until"):
+            if now() < ts(h): x["verdict"] = f"測試中，{h[:16].replace('T', ' ')} 才判定"
+    done = {}
+    for x in list(load("queue.json", [])): done[x.get("variant_of")] = done.get(x.get("variant_of"), 0) + 1
+    r["remake"] = [{k: x[k] for k in ("id", "title", "reach48", "shares", "pattern")} | {"variants_left": RULES["variants"] - done.get(x["id"], 0)} for x in sorted(rows, key=lambda x: -x["reach48"]) if x["reach48"] >= RULES["win_reach"] and done.get(x["id"], 0) < RULES["variants"]]
+    save("loop/learn.json", r)
+    if not quiet:
+        print(f"算了 {len(rows)} 支（{RULES['days']} 天內，發片 48 小時觸及 ≥ {RULES['win_reach']} 算贏）；等數據 {len(r['waiting'])} 支" + (f"；沒標做法 {untagged}" if untagged else ""))
+        for k in ("topics", "formats"):
+            for x in r[k]: print(f"  {x[k[:-1]]}：{x['posts']} 支贏 {x['wins']} 支 → {x['verdict']}")
+        print("題型和版型是分開算的，樣本小，只能決定下一批先做什麼，不能證明原因。")
+    return r
+
+# ---------- 排下一批 ----------
+def plan(a):
+    r = learn(a, quiet=True); n = a.n; new = max(1, round(n * RULES["explore"])); rows = []
+    ok = {x["topic"] for x in r["topics"] if x["verdict"] in ("有效，多做", "普通，少量")}; stop = [x["topic"] for x in r["topics"] if x["verdict"] == "停"]; best = [x["topic"] for x in r["topics"] if x["verdict"] == "有效，多做"]
+    pool = sorted((x for x in r["remake"] if x["pattern"]["topic"] in ok), key=lambda x: (x["pattern"]["topic"] not in best, -x["reach48"]))
+    for x in pool[:n - new]: rows.append(("再做", x["pattern"]["topic"], f"{x['id']} 的變化版（48 小時 {x['reach48']}），換一種錯法，spec 寫 \"variant_of\": \"{x['id']}\""))
+    sc = load("loop/scout.json", {}); seen = {f[:-5] for f in os.listdir(os.path.join(D, "teardowns"))} if os.path.isdir(os.path.join(D, "teardowns")) else set()
+    used = {json.load(open(os.path.join(HERE, "tools/gen/specs", f), encoding="utf-8")).get("imitates") for f in os.listdir(os.path.join(HERE, "tools/gen/specs"))}
+    fresh = [h for h in sc.get("hits", []) if h["code"] not in used][:n - len(rows)]
+    for h in fresh: rows.append(("試新的", "看原片決定", f"仿 {h['account']}「{h['title']}」{h['times']} 倍 {h['url']}" + ("（已拆）" if h["code"] in seen else "")))
+    for k, x in enumerate(rows, 1): print(k, *x, sep="｜")
+    if len(rows) < n: print(f"只排得出 {len(rows)} 支" + ("" if sc else "；還沒有 loop/scout.json，先跑 scout"))
+    if stop: print("先不做的題型：", "、".join(stop))
+    save("loop/plan.json", {"made_at": now().isoformat(), "items": [dict(zip(("kind", "topic", "what"), x)) for x in rows], "stop": stop})
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = p.add_subparsers(dest="c")
+    x = s.add_parser("scout"); x.add_argument("--dry", action="store_true"); x.set_defaults(f=scout)
+    x = s.add_parser("teardown"); x.add_argument("code"); x.set_defaults(f=teardown)
+    x = s.add_parser("check"); x.add_argument("spec"); x.set_defaults(f=check)
+    s.add_parser("learn").set_defaults(f=learn)
+    x = s.add_parser("plan"); x.add_argument("--n", type=int, default=10); x.set_defaults(f=plan)
+    a = p.parse_args(); a.f(a) if a.c else p.print_help()
+if __name__ == "__main__": main()

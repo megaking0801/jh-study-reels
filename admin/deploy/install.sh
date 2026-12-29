@@ -13,20 +13,24 @@ id admin-site >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/
 install -d -m 755 /opt/admin-site; install -d -m 700 "$E"; install -d -o admin-site -g admin-site -m 700 /var/lib/admin-site
 install -m 644 "$SRC/index.html" "$SRC/build_data.py" "$SRC/server.py" /opt/admin-site/
 
-T=$(mktemp -d); trap 'rm -rf "$T"; stty echo 2>/dev/null || true' EXIT
+T=$(mktemp -d); trap 'rm -rf "$T"; stty echo 2>/dev/null || true' EXIT; trap 'exit 1' INT TERM
 curl -fsSL -o "$T/o.tgz" "https://github.com/oauth2-proxy/oauth2-proxy/releases/download/$V/oauth2-proxy-$V.linux-amd64.tar.gz"
 echo "$SUM  $T/o.tgz" | sha256sum -c - >/dev/null || { echo "oauth2-proxy 檔案和官方雜湊不符，停" >&2; exit 1; }
 tar xzf "$T/o.tgz" -C "$T"; install -m 755 "$T/oauth2-proxy-$V.linux-amd64/oauth2-proxy" /opt/admin-site/oauth2-proxy
 
 old() { [ -f "$2" ] && sed -n "s/^$1=//p" "$2" || true; }
-ask() { # 名稱 檔案 說明
-  v=$(old "$1" "$2"); printf '%s%s：' "$3" "${v:+（按 Enter 沿用）}" >&2
-  stty -echo 2>/dev/null || true; IFS= read -r n || n=; stty echo 2>/dev/null || true; echo >&2
-  v=${n:-$v}; [ -n "$v" ] || { echo "沒有填，停" >&2; exit 1; }
-  printf '%s' "$v" | grep -Eq '^[A-Za-z0-9._-]+$' || { echo "這個值有奇怪的字元，可能多貼了空格，停" >&2; exit 1; }
-  printf '%s' "$v"; }
+ask() { # 名稱 檔案 說明 格式。提示用英文，因為 Lightsail 的終端機顯示不出中文；貼錯會請人重貼
+  o=$(old "$1" "$2"); k=0
+  while :; do
+    printf '\n>>> Paste %s%s, then press Enter: ' "$3" "${o:+ (or just Enter to keep the old one)}" >&2
+    stty -echo 2>/dev/null || true; IFS= read -r n || k=9; stty echo 2>/dev/null || true; echo >&2
+    v=$(printf '%s' "${n:-$o}" | tr -d ' \t\r'); n=
+    if printf '%s' "$v" | grep -Eq "$4"; then echo "    OK, ${#v} characters received" >&2; printf '%s' "$v"; return; fi
+    echo "    Not a $3 (${#v} characters received). Copy it again and paste once." >&2
+    k=$((k+1)); [ $k -lt 9 ] || exit 1
+  done; }
 umask 077
-ID=$(ask OAUTH2_PROXY_CLIENT_ID "$E/auth.env" "Google 用戶端 ID"); CS=$(ask OAUTH2_PROXY_CLIENT_SECRET "$E/auth.env" "Google 用戶端密鑰"); GT=$(ask GITHUB_TOKEN "$E/server.env" "GitHub token")
+ID=$(ask OAUTH2_PROXY_CLIENT_ID "$E/auth.env" "1/3 Google Client ID" '^[0-9]+-[A-Za-z0-9_]+\.apps\.googleusercontent\.com$'); CS=$(ask OAUTH2_PROXY_CLIENT_SECRET "$E/auth.env" "2/3 Google Client Secret" '^GOCSPX-[A-Za-z0-9_-]+$'); GT=$(ask GITHUB_TOKEN "$E/server.env" "3/3 GitHub token" '^github_pat_[A-Za-z0-9_]+$')
 PS=$(old PROXY_SECRET "$E/server.env"); PS=${PS:-$(openssl rand -hex 24)}; CK=$(old OAUTH2_PROXY_COOKIE_SECRET "$E/auth.env"); CK=${CK:-$(openssl rand -hex 16)}
 printf 'OAUTH2_PROXY_CLIENT_ID=%s\nOAUTH2_PROXY_CLIENT_SECRET=%s\nOAUTH2_PROXY_COOKIE_SECRET=%s\nOAUTH2_PROXY_BASIC_AUTH_PASSWORD=%s\n' "$ID" "$CS" "$CK" "$PS" > "$E/auth.env"
 printf 'GITHUB_TOKEN=%s\nPROXY_SECRET=%s\nADMIN_EMAIL=%s\nADMIN_REPOS=%s\nADMIN_ORIGIN=https://%s\nSTATE_DIR=/var/lib/admin-site\nPYTHONDONTWRITEBYTECODE=1\n' "$GT" "$PS" "$ADMIN_EMAIL" "$ADMIN_REPOS" "$DOMAIN" > "$E/server.env"

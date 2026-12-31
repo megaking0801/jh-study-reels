@@ -1,7 +1,7 @@
 """投影片式出片：一句話一張圖，慢慢放大、淡入淡出，下面放字幕，數字疊在圖上。
 用法：python3 slides.py 設定.py 輸出.mp4 [--still 秒,秒 輸出前綴]
 設定檔要有 SLIDES = [dict(img=路徑, lines=[句子], view=((cx,cy,放大),(cx,cy,放大)), marks=[(第幾句, 圖層函式[, 這張圖出來後第幾秒])], hold=秒, pre=先修圖的函式)]，NOTE = 角落小字。"""
-import multiprocessing, os, re, runpy, subprocess, sys
+import functools, multiprocessing, os, re, runpy, subprocess, sys
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from kit import font
@@ -70,6 +70,8 @@ def frame(S, t, note, intro=None):
     for a, b, c in s['caps']:
         if a <= u < b: paste(fr, c, (W - c.shape[1]) // 2, 950)
     if note is not None: paste(fr, note, 30, 24)
+    if s['tag'] and u < 2.6:  # 段落標題：每段第一張的左上角，約 2 秒
+        paste(fr, chapter(s['tag']), 48, 44, min(1, u / .3, (2.6 - u) / .4))
     if intro is not None and .4 < t < 6.4:  # 片頭免責聲明：淡入、慢慢往左飄、淡出
         paste(fr, intro, int((W - intro.shape[1]) / 2 + 60 - 20 * (t - .4)), 36, min(1, (t - .4) / .6, (6.4 - t) / .6))
     return fr
@@ -104,6 +106,12 @@ def blank(name, what):
 def small(t, size=26):
     f = font(size, 600); w = int(f.getlength(t)) + 28; h = int(size * 1.7); im = Image.new('RGBA', (w, h), (0, 0, 0, 120))
     ImageDraw.Draw(im).text((w / 2, h / 2), t, font=f, fill=(235, 235, 235, 255), anchor='mm'); return np.array(im)
+
+
+@functools.lru_cache(None)
+def chapter(t):
+    f = font(58, 900); w = int(f.getlength(t)) + 76; im = Image.new('RGBA', (w, 104), (20, 22, 30, 232)); d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 13, 104), fill=(255, 205, 40, 255)); d.text((w / 2 + 6, 52), t, font=f, fill=(255, 255, 255, 255), anchor='mm'); return np.array(im)
 
 
 if __name__ == '__main__':

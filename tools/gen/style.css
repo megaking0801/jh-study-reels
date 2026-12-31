@@ -39,3 +39,7 @@ svg.ov path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .rulebox{left:70px;width:940px;text-align:center}
 .cta{left:0;width:1080px;text-align:center;font-weight:900;font-size:108px;line-height:1.32}
 .foot{left:0;width:1080px;text-align:center;font-weight:700;font-size:50px;color:#444}
+
+/* 字幕、手寫字裡的根號：√<u>5</u> 補上橫線 */
+u{text-decoration:none;border-top:.07em solid currentColor;padding:0 .04em;margin-left:-.02em;line-height:1;display:inline-block}
+#sub u{line-height:.77;border-top-width:3px;margin-left:-.25em}

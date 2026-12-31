@@ -7,6 +7,14 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, "longform")
 m = json.load(open(os.path.join(D, "meta.json"), encoding="utf-8"))
+def yt():
+    creds = Credentials(None, refresh_token=os.environ["YT_REFRESH_TOKEN"], token_uri="https://oauth2.googleapis.com/token",
+        client_id=os.environ["YT_CLIENT_ID"], client_secret=os.environ["YT_CLIENT_SECRET"],
+        scopes=["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"])
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+if m.get("thumb_only"):  # 只換已上片影片的縮圖：{"thumb_only": "影片 ID", "thumb": "檔名"}，不會上傳影片
+    r = yt().thumbnails().set(videoId=m["thumb_only"], media_body=MediaFileUpload(os.path.join(D, m["thumb"]), mimetype="image/png")).execute()
+    print("縮圖已換：https://youtu.be/" + m["thumb_only"], [i.get("maxres", i.get("default")) for i in r["items"]]); raise SystemExit(0)
 video, parts = os.path.join(D, m["video"]), sorted(glob.glob(os.path.join(D, m["video"] + ".part*")))
 if parts:
     with open(video, "wb") as f:
@@ -16,10 +24,7 @@ if m.get("sha256") and m["sha256"] != sha: raise SystemExit(f"影片檔接起來
 priv, when = m.get("privacy") or os.environ.get("LONG_PRIVACY", "unlisted"), m.get("publish_at")
 print("標題：", m["title"], "｜檔案", round(os.path.getsize(video) / 1e6), "MB｜縮圖", round(os.path.getsize(os.path.join(D, m["thumb"])) / 1e6, 2), "MB｜", f"預約 {when} 公開" if when else priv)
 if "--dry" in sys.argv: raise SystemExit(0)
-creds = Credentials(None, refresh_token=os.environ["YT_REFRESH_TOKEN"], token_uri="https://oauth2.googleapis.com/token",
-    client_id=os.environ["YT_CLIENT_ID"], client_secret=os.environ["YT_CLIENT_SECRET"],
-    scopes=["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"])
-api = build("youtube", "v3", credentials=creds, cache_discovery=False)
+api = yt()
 body = {"snippet": {"title": m["title"][:100], "description": m["description"], "tags": m["tags"], "categoryId": "27",
                     "defaultLanguage": "zh-Hant", "defaultAudioLanguage": "zh-Hant"},
         "status": {"privacyStatus": "private" if when else priv, **({"publishAt": when} if when else {}), "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False, "embeddable": True},

@@ -46,7 +46,7 @@ def item(v):
             'caption': f'{AD_IG}\n\n{ask}\n\n先別往下滑👇 留言你的答案\n\n.\n.\n.\n解答：{ans}\n\n{share}\n追蹤我，每天一題陷阱題 📚\n\n{tags}',
             'status': 'pending', 'video_file': f'videos/{i}_yt.mp4', 'yt_status': 'pending', 'yt_title': yt,
             'yt_description': f'{ask}\n\n先在留言寫下你的答案。\n\n解答：{ans}\n\n訂閱頻道，每天一題陷阱題。\n\n{tags}\n\n{AD_YT}', 'yt_tags': yt_tags}
-def main():
+def main(V=V):
     p = os.path.join(ROOT, 'queue.json'); raw = open(p, encoding='utf8').read(); q = json.loads(raw); have = {x['video_url'] for x in q}
     new = [item(v) for v in V]; slots = {(x['date'], x.get('time', '18:00')) for x in q}
     for it in new:
@@ -60,4 +60,4 @@ def main():
             s = os.path.getsize(os.path.join(ROOT, f)); assert 500_000 < s < 95_000_000, f'{f} 大小不對：{s}'
     out = json.dumps(q + new, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else '')
     open(p, 'w', encoding='utf8').write(out); print('已加入', len(new), '筆，佇列共', len(q) + len(new), '筆')
-main()
+if __name__ == '__main__': main()

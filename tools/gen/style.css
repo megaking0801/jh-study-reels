@@ -49,3 +49,7 @@ svg.ov path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .cardimg{left:64px;width:952px;overflow:hidden;border-radius:28px}
 .cardimg img{width:100%;height:100%;object-fit:cover}
 .cardlines{left:84px;font-weight:700;line-height:1.5;white-space:nowrap}
+
+/* 字幕、手寫字裡的根號：√<u>5</u> 補上橫線 */
+u{text-decoration:none;border-top:.07em solid currentColor;padding:0 .04em;margin-left:-.02em;line-height:1;display:inline-block}
+#sub u{line-height:.77;border-top-width:3px;margin-left:-.25em}

@@ -140,6 +140,8 @@
   "114_tangent": {"topic": "有圖幾何", "format": "判決開場"},
   "113_y2027": {"topic": "數字巧算", "format": "判決開場"},
   "115_incenter": {"topic": "有圖幾何", "format": "判決開場"},
-  "116_iso": {"topic": "有圖幾何", "format": "判決開場"}
+  "116_iso": {"topic": "有圖幾何", "format": "判決開場"},
+  "117_sqrt09": {"topic": "一眼算式", "format": "判決開場"},
+  "118_conj": {"topic": "一眼算式", "format": "判決開場"}
  }
 }

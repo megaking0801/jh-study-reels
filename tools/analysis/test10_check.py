@@ -38,10 +38,14 @@ for B in (30, 75, 100):          # 換幾組 ∠B，∠BIC 都應該是 110（�
 # 116 等腰三角形
 h = sqrt(5**2 - 3**2)
 ok(h == 4 and Rational(6 * 4, 2) == 12 and Rational(6 * 5, 2) == 15, '116 高 4、面積 12；15 是把腰當高')
+# 117、118 備用題
+ok(Rational(3, 10)**2 == Rational(9, 100) and Rational(9, 10) / Rational(9, 100) == 10, '117 0.3^2=0.09，和 0.9 差 10 倍')
+ok(Rational(95, 100)**2 == Rational(9025, 10000) and round(float(sqrt(Rational(9, 10))), 2) == 0.95, '117 0.95^2=0.9025，√0.9 四捨五入到小數第二位是 0.95')
+ok(expand((sqrt(5) + 2) * (sqrt(5) - 2)) == 1 and 5 - 2 == 3 and 5 - 2**2 == 1, '118 (√5+2)(√5-2)=5-4=1；忘記把 2 平方才會得 3')
 # 畫面上的字和旁白裡的答案數字要一致：每支的口訣前一句要含正確答案
 HERE = os.path.dirname(os.path.abspath(__file__)); S = os.path.join(HERE, '..', 'gen', 'specs')
 ANS = {'107_sq16': ['−5'], '108_pow10': ['11'], '109_roots': ['−3', '2'], '110_catdog': ['x＝3y'], '111_cs': ['25', '−9'], '112_tea': ['55'],
-       '113_y2027': ['2027'], '114_tangent': ['12'], '115_incenter': ['110'], '116_iso': ['12']}
+       '113_y2027': ['2027'], '114_tangent': ['12'], '115_incenter': ['110'], '116_iso': ['12'], '117_sqrt09': ['0.95'], '118_conj': ['1']}
 for k, want in ANS.items():
     sp = json.load(open(os.path.join(S, k + '.json'))); subs = ' '.join(l.get('sub', '') for l in sp['narration'])
     for w in want: ok(w in subs, f'{k} 字幕裡有正確答案 {w}')

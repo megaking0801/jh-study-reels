@@ -33,7 +33,9 @@ req = api.videos().insert(part="snippet,status,paidProductPlacementDetails", bod
         media_body=MediaFileUpload(video, mimetype="video/mp4", resumable=True))
 resp = None
 while resp is None: _, resp = req.next_chunk()
-vid = resp["id"]; print("影片上傳完成：https://youtu.be/" + vid, "隱私：", resp["status"]["privacyStatus"])
+vid = resp["id"]; print("影片上傳完成：https://youtu.be/" + vid, "隱私：", resp["status"]["privacyStatus"], "預約：", resp["status"].get("publishAt"))
 try:
     api.thumbnails().set(videoId=vid, media_body=MediaFileUpload(os.path.join(D, m["thumb"]), mimetype="image/png")).execute(); print("封面已設定")
 except Exception as e: print("封面設定失敗（頻道可能未驗證）：", e)
+r = api.videos().list(part="snippet,status,contentDetails", id=vid).execute()["items"][0]  # 讀回來確認
+print("讀回：", r["snippet"]["title"], "｜", r["status"]["privacyStatus"], "｜預約", r["status"].get("publishAt"), "｜長度", r["contentDetails"].get("duration"), "｜上傳狀態", r["status"].get("uploadStatus"))

@@ -3,3 +3,5 @@ out/
 models/
 __pycache__/
 out_*.tts.log
+manim/venv/
+manim/media/

@@ -15,6 +15,9 @@ def yt():
 if m.get("thumb_only"):  # 只換已上片影片的縮圖：{"thumb_only": "影片 ID", "thumb": "檔名"}，不會上傳影片
     r = yt().thumbnails().set(videoId=m["thumb_only"], media_body=MediaFileUpload(os.path.join(D, m["thumb"]), mimetype="image/png")).execute()
     print("縮圖已換：https://youtu.be/" + m["thumb_only"], [i.get("maxres", i.get("default")) for i in r["items"]]); raise SystemExit(0)
+if m.get("check_only"):  # 只讀不改：{"check_only": "影片 ID"}，看處理好沒、預約時間、縮圖、片長
+    v = yt().videos().list(part="snippet,status,contentDetails,statistics", id=m["check_only"]).execute()["items"][0]
+    print("讀回：", v["snippet"]["title"], "｜", v["status"]["privacyStatus"], "｜預約", v["status"].get("publishAt"), "｜長度", v["contentDetails"].get("duration"), v["contentDetails"].get("definition"), "｜上傳狀態", v["status"].get("uploadStatus"), v["status"].get("rejectionReason"), "｜縮圖", list(v["snippet"]["thumbnails"]), "｜", v.get("statistics")); raise SystemExit(0)
 video, parts = os.path.join(D, m["video"]), sorted(glob.glob(os.path.join(D, m["video"] + ".part*")))
 if parts:
     with open(video, "wb") as f:

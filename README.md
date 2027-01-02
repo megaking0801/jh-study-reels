@@ -37,6 +37,15 @@ Secrets：`YT_CLIENT_ID`、`YT_CLIENT_SECRET`、`YT_REFRESH_TOKEN`。佇列欄�
 5. **看數據**：`learn` 算發片 48 小時觸及 ≥ 3,000 的比例。標準寫死在 `loop.py` 的 `RULES`，要改就在看結果之前改。新帳號不套 3,000，用自己中位數的 2 倍，滿 8 則才開始算；IG、X 等平台分開算。
 6. **再做**：`plan` 排下一批，七成做有效的變化版（spec 寫 `variant_of`，每支最多 2 個），三成試新的。
 
+### X 貼文（x_loop.py）
+同一套標準，換成文字貼文。不連 X、不發文、不改佇列。
+1. **找**：從同類帳號照順序各抄最近 10～15 則（普通的也要）到 CSV，`python x_loop.py scout 表.csv`。X 禁止爬蟲，所以數字要人工抄；個人頁只有讚數，用 `--by likes` 比，爆款再點進去看觀看數。
+2. **拆**：`python x_loop.py teardown <貼文編號>`，填第一行的招、結構、為什麼有效、可重用的句型。
+3. **仿做**：`python x_loop.py check 稿.json` 擋超過字數、照抄原文連續 6 個字、照用原文數字，並提醒連結、標籤、討讚句。
+4. **看數據、再做**：`loop.py learn` 分開算 X 的勝率，`python x_loop.py plan` 排下一批。
+
+寫稿時照 X 公開的演算法（[xai-org/x-algorithm](https://github.com/xai-org/x-algorithm)）：回覆、轉發、引用、私訊分享、點個人頁、追蹤、停留時間都各自計分，被按不感興趣、靜音、封鎖會扣分；同一人連發，後面的會降分。各項的權重數字沒有公開，看到「某項值幾倍」的說法都是推測。
+
 新帳號不用自己的 IG 權杖：`golive` 會把同類名單放進這個 repo 的 `loop/shared/<代號>.json`，由這裡的 `scout` 一起查，新帳號再讀結果。換名單跑 `python factory.py rivals 帳號1,帳號2`。這個 repo 是公開的，名單別人看得到，但看不出是哪個帳號要的。成效由 Buffer 的數字提供。
 
 @jh.study.tw 照舊用 `publish_reel.py`、`yt_upload.py`，沒有改用 Buffer。

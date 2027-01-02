@@ -1,0 +1,59 @@
+{
+ "made_at": "2026-12-29T04:42:06.479631+00:00",
+ "items": [
+  {
+   "kind": "再做",
+   "topic": "有圖幾何",
+   "what": "08_diameter 的變化版（48 小時 26393），換一種錯法，spec 寫 \"variant_of\": \"08_diameter\""
+  },
+  {
+   "kind": "再做",
+   "topic": "一眼算式",
+   "what": "76_divzero 的變化版（48 小時 16177），換一種錯法，spec 寫 \"variant_of\": \"76_divzero\""
+  },
+  {
+   "kind": "再做",
+   "topic": "一眼算式",
+   "what": "32_sub_neg 的變化版（48 小時 10846），換一種錯法，spec 寫 \"variant_of\": \"32_sub_neg\""
+  },
+  {
+   "kind": "再做",
+   "topic": "有圖幾何",
+   "what": "80_triineq 的變化版（48 小時 7979），換一種錯法，spec 寫 \"variant_of\": \"80_triineq\""
+  },
+  {
+   "kind": "再做",
+   "topic": "應用題",
+   "what": "71_coins 的變化版（48 小時 7957），換一種錯法，spec 寫 \"variant_of\": \"71_coins\""
+  },
+  {
+   "kind": "再做",
+   "topic": "有圖幾何",
+   "what": "11_cyclic 的變化版（48 小時 7641），換一種錯法，spec 寫 \"variant_of\": \"11_cyclic\""
+  },
+  {
+   "kind": "再做",
+   "topic": "一眼算式",
+   "what": "14_cancel_x 的變化版（48 小時 7335），換一種錯法，spec 寫 \"variant_of\": \"14_cancel_x\""
+  },
+  {
+   "kind": "試新的",
+   "topic": "看原片決定",
+   "what": "仿 kaoti.lab「要幾個圓，才畫得出台灣？🌀」106.4 倍 https://www.instagram.com/reel/De0dTwnBntp/"
+  },
+  {
+   "kind": "試新的",
+   "topic": "看原片決定",
+   "what": "仿 saber_math「3−2(x−5) 化簡，是 −2x−7 嗎？」22.7 倍 https://www.instagram.com/reel/Dgzu9dhAVc7/"
+  },
+  {
+   "kind": "試新的",
+   "topic": "看原片決定",
+   "what": "仿 kaoti.lab「要幾個圓，才畫得出智利？🌀 上一集用 640 個圓畫出台灣，這次換智利：」83.0 倍 https://www.instagram.com/reel/DfIx44yBTeM/"
+  }
+ ],
+ "stop": [
+  "名詞觀念",
+  "理化"
+ ]
+}

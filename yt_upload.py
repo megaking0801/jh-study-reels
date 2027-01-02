@@ -5,6 +5,7 @@
 需要環境變數：YT_CLIENT_ID、YT_CLIENT_SECRET、YT_REFRESH_TOKEN（存在 GitHub Secrets）。
 影片直接從 repo 的 video_file 上傳（9:16、3 分鐘內 → 自動算 Shorts）。"""
 import json, os, sys, datetime, unicodedata
+from account import A
 from google.oauth2.credentials import Credentials
 from google.auth.exceptions import RefreshError
 from googleapiclient.discovery import build
@@ -47,7 +48,7 @@ def upload(api, item, privacy):
     body = {
         "snippet": {"title": title,
                     "description": desc,
-                    "tags": clean_tags(item.get("yt_tags", ["國中數學", "會考", "段考"])),
+                    "tags": clean_tags(item.get("yt_tags", A["yt_default_tags"])),
                     "categoryId": "27", "defaultLanguage": "zh-Hant", "defaultAudioLanguage": "zh-Hant"},
         "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": False, "embeddable": True},

@@ -1,9 +1,9 @@
 """抓 IG 每支 Reels 的成效，寫到 insights.json 並印出表格。用法：python3 insights.py（token 在 ig_token.txt）"""
 import json, os, sys, datetime, urllib.request, urllib.parse
+from account import ig_user_id
 HOST, API = "https://graph.facebook.com", "v25.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOKEN = open(os.path.join(HERE, "ig_token.txt")).read().strip()
-UID = os.environ.get("IG_USER_ID", "17841466093914816")
 
 def get(path, **p):
     p["access_token"] = TOKEN
@@ -12,6 +12,7 @@ def get(path, **p):
     except urllib.error.HTTPError as e:
         return {"error": e.read().decode()[:300]}
 
+UID = ig_user_id(get)
 METRICS = ["views", "reach", "likes", "comments", "shares", "saved", "total_interactions",
            "ig_reels_avg_watch_time", "ig_reels_video_view_total_time"]
 # 2025-12 起 API 提供：前 3 秒滑走率（估計值）、轉發數。另外單獨抓，抓不到就留空，不影響上面那一批。

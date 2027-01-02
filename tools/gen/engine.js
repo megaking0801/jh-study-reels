@@ -190,12 +190,20 @@ function buildCta(sc,S,t0){
   if(sc.foot){const f=el('div','abs foot',sc.foot,S,{top:(sc.footTop||1220)+'px'});add(f,at(sc.footAt,t0+1.3),{anim:'pop'})}
   return function(){}}
 
-const BUILD={verdict:buildVerdict,work:buildWork,numberline:buildNumberline,steps:buildSteps,rule:buildRule,cta:buildCta,figure:buildFigure,site:buildSite};
+const BUILD={verdict:buildVerdict,work:buildWork,numberline:buildNumberline,steps:buildSteps,rule:buildRule,cta:buildCta,figure:buildFigure,card:buildCard,site:buildSite};
+
+// 通用卡片（不限題材）：大標題＋圖片（慢慢放大）＋一行一行出現的重點。look 是 plain 時用
+function buildCard(sc,S,t0){
+  if(sc.image){const w=el('div','abs cardimg',null,S,{top:(sc.imageTop||(sc.headline?600:240))+'px',height:(sc.imageH||(sc.lines?420:680))+'px'});const m=el('img',null,null,w);m.src=sc.image;add(m,t0,{anim:'zoom',dur:12,quiet:true})}
+  if(sc.headline){const h=el('div','abs bighead',null,S);if(sc.headSize)h.style.fontSize=sc.headSize+'px';[].concat(sc.headline).forEach(l=>el('div',null,mark(l),h));if(sc.headAt!==undefined)add(h,at(sc.headAt,t0),{anim:'pop'})}
+  if(sc.lines){const top=sc.top||(sc.image?1050:640);const w=el('div','abs cardlines',null,S,{top:top+'px',fontSize:(sc.size||80)+'px'});sc.lines.forEach((l,i)=>{const o=typeof l==='string'?{text:l}:l;add(el('div',null,mark(o.text),w),at(o.at,t0+0.4+i*0.8),{anim:'pop'})})}
+  return function(){[...S.querySelectorAll('.bighead>div,.cardlines>div')].forEach(e=>{const r=document.createRange();r.selectNodeContents(e);const b=r.getBoundingClientRect();if(b.right>1016)throw new Error('字太長，超出畫面：'+e.textContent)});
+    const ls=S.querySelector('.cardlines');if(ls&&ls.offsetTop+ls.offsetHeight>1340)throw new Error('重點太多，會壓到字幕：'+ls.textContent)}}
 
 // ---------- 建立 ----------
 window.init=async function(spec,nar){SPEC=spec;NAR=nar;TOTAL=nar.total;nar.lines.forEach(l=>LINES[l.id]=l);
-  paper();
-  const tags=document.getElementById('tags');el('div','chip series',spec.series||'陷阱題',tags);el('div','chip grade',spec.tag||'',tags);
+  const plain=spec.look==='plain';if(plain){document.getElementById('stage').classList.add('plain');Object.entries(spec.colors||{}).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));el('div',null,null,document.getElementById('stage')).id='bar'}else paper();
+  const tags=document.getElementById('tags');if(spec.series)el('div','chip series',spec.series,tags);if(spec.tag||!plain)el('div','chip grade',spec.tag||'',tags);
   const root=document.getElementById('scenes');const layouts=[];
   spec.scenes.forEach((sc,i)=>{const tin=i===0?0:Math.max(0,at(sc.from)-0.1);const S=el('div','scene',null,root);
     scenes.push({el:S,tin:tin,tout:Infinity,first:i===0});if(i>0){scenes[i-1].tout=tin;EVENTS.push(+tin.toFixed(2))}
@@ -213,6 +221,7 @@ window.init=async function(spec,nar){SPEC=spec;NAR=nar;TOTAL=nar.total;nar.lines
 
 // ---------- 畫某一秒 ----------
 window.renderAt=function(t){
+  const bar=document.getElementById('bar');if(bar)bar.style.width=(clamp(t/TOTAL)*1080).toFixed(2)+'px';
   scenes.forEach(s=>{const on=t>=s.tin&&t<s.tout;s.el.style.visibility=on?'visible':'hidden';
     if(on){const p=s.first?1:easeOut(clamp((t-s.tin)/0.22));s.el.style.transform=`translateY(${(1-p)*70}px)`}});
   items.forEach(it=>{const e=it.el;const on=t>=it.tin&&t<it.tout;
@@ -222,6 +231,7 @@ window.renderAt=function(t){
     if(it.anim==='pop'){const k=0.72+0.28*easeBack(p);e.style.scale=k}
     else if(it.anim==='grow'){e.style.transformOrigin='50% 100%';e.style.scale='1 '+easeOut(p)}
     else if(it.anim==='wipe'){e.style.clipPath=`inset(-20% ${(1-p)*100}% -20% -10%)`}
+    else if(it.anim==='zoom'){e.style.scale=1+0.12*p}
     else if(it.anim==='fade'){e.style.opacity=p}
     else if(it.anim==='growx'){e.style.transformOrigin='0 50%';e.style.scale=easeOut(p)+' 1'}
     else if(it.anim==='hl'){e.style.backgroundSize=(easeOut(p)*100)+'% 42%'}

@@ -10,7 +10,16 @@ const args = process.argv.slice(2); const specPath = args[0];
 const flag = n => args.includes('--' + n); const opt = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : d; };
 const VARIANT = opt('variant', 'ig');   // ig 或 yt：spec 裡寫成 {"ig":…,"yt":…} 的欄位會依這個挑一個
 const pick = v => Array.isArray(v) ? v.map(pick) : (v && typeof v === 'object') ? (('ig' in v && 'yt' in v && Object.keys(v).length === 2) ? pick(v[VARIANT]) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, pick(x)]))) : v;
-const spec = pick(JSON.parse(fs.readFileSync(specPath, 'utf8')));
+const rawSpec = JSON.parse(fs.readFileSync(specPath, 'utf8'));
+const ACC = JSON.parse(fs.readFileSync(path.join(HERE, '..', '..', 'account.json'), 'utf8'));   // 片尾的帳號名和網站：設定檔沒寫就用這個帳號的
+rawSpec.series = rawSpec.series ?? ACC.series ?? ''; rawSpec.look = rawSpec.look || ACC.look || 'paper'; rawSpec.colors = { ...ACC.colors, ...rawSpec.colors };
+const fileUrl = require('url').pathToFileURL;
+rawSpec.scenes.forEach(s => {
+  if (s.image) s.image = fileUrl(path.resolve(path.dirname(specPath), s.image)).href;   // 圖片路徑從 spec 的位置算
+  if (s.type === 'cta' && !s.foot && ACC.foot) { s.foot = ACC.foot; s.footAt = s.footAt || [s.from, 0.7]; }
+  if (s.type === 'site' && ACC.site_card) Object.entries(ACC.site_card).forEach(([k, v]) => { if (!s[k]) s[k] = v; });
+});
+const spec = pick(rawSpec);
 const out = path.join(HERE, 'out', spec.id); const nar = JSON.parse(fs.readFileSync(path.join(out, 'narration.json'), 'utf8'));
 const SUF = VARIANT === 'ig' ? '' : '_' + VARIANT;
 const framesDir = path.join(out, 'frames' + SUF); fs.mkdirSync(framesDir, { recursive: true });
@@ -56,7 +65,7 @@ async function shot(page, t, file) { await page.evaluate(tt => window.renderAt(t
   const mp4 = path.join(out, spec.id + SUF + '.mp4');
   const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(framesDir, '%05d.jpg'), '-i', path.join(out, 'voice.wav'),
     '-frames:v', String(nFrames), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
-    '-c:a', 'aac', '-b:a', '192k', '-af', 'apad', '-t', (nFrames / FPS).toFixed(3), '-movflags', '+faststart', mp4], { stdio: 'inherit' });
+    '-c:a', 'aac', '-b:a', ACC.audio_bitrate || '192k', '-af', 'apad', '-t', (nFrames / FPS).toFixed(3), '-movflags', '+faststart', mp4], { stdio: 'inherit' });
   if (r.status !== 0) process.exit(1);
   console.log('done', mp4, (nFrames / FPS).toFixed(2) + 's');
 })();

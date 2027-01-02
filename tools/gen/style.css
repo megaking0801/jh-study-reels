@@ -39,3 +39,17 @@ svg.ov path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .rulebox{left:70px;width:940px;text-align:center}
 .cta{left:0;width:1080px;text-align:center;font-weight:900;font-size:108px;line-height:1.32}
 .foot{left:0;width:1080px;text-align:center;font-weight:700;font-size:50px;color:#444}
+/* 通用版型（account.json 的 look 是 plain）：沒有橫線紙和紅筆，顏色由 account.json 的 colors 換（paper 底、ink 字、red 強調、hl 重點） */
+.plain #paper,.plain #rules,.plain #margin{display:none}
+.plain{background:var(--paper)}
+.plain .chip.series{transform:none}
+#bar{position:absolute;left:0;top:0;height:10px;background:var(--red)}
+.bighead{left:84px;top:300px;font-weight:900;font-size:104px;line-height:1.25;white-space:nowrap}
+.bighead b,.cardlines b{color:var(--red);font-weight:900}
+.cardimg{left:64px;width:952px;overflow:hidden;border-radius:28px}
+.cardimg img{width:100%;height:100%;object-fit:cover}
+.cardlines{left:84px;font-weight:700;line-height:1.5;white-space:nowrap}
+
+/* 字幕、手寫字裡的根號：√<u>5</u> 補上橫線 */
+u{text-decoration:none;border-top:.07em solid currentColor;padding:0 .04em;margin-left:-.02em;line-height:1;display:inline-block}
+#sub u{line-height:.77;border-top-width:3px;margin-left:-.25em}

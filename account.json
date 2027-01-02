@@ -1,0 +1,23 @@
+{
+ "handle": "jh.study.tw",
+ "name": "國中各科60秒看懂",
+ "repo": "megaking0801/jh-study-reels",
+ "pages_base": "https://megaking0801.github.io/jh-study-reels",
+ "ig_user_id": "17841466093914816",
+ "fb_page_name": "國中各科60秒看懂",
+ "youtube": true,
+ "rivals": ["saber_math", "kaoti.lab", "chen.math"],
+ "rivals_watch": ["mathsiao", "tacooec", "ls_science", "murmurmur_mario", "chrischen0224", "teach_math0"],
+ "slots": ["18:00", "21:00"],
+ "bio_phrase": "連結在個人檔案",
+ "fb_link": "https://allcorrectlearn.com/daily/?utm_source=fb&utm_medium=post&utm_content={tag}",
+ "yt_default_tags": ["國中數學", "會考", "段考"],
+ "voice": {"voice_id": "1AKkSX7KMPHIWuz76m0n", "voice_name": "Tiffy", "model_id": "eleven_v4", "stability": 0.5},
+ "series": "陷阱題",
+ "foot": {"ig": "追蹤 @jh.study.tw｜每天一題陷阱題", "yt": "訂閱頻道｜每天一題陷阱題"},
+ "site_card": {"url": "allcorrectlearn.com", "sub": "全對學習｜每日 5 題・不用註冊"},
+ "ad_ig": "📌 國中數學選擇題，每題完整解析（七到九年級 60 節都開放）：連結在個人檔案（每日 5 題不用註冊；自己挑章節練要註冊，試用 14 天，到期不會自動收費、也不能再練）",
+ "ad_yt": "📌 國中數學選擇題，每題完整解析（七到九年級 60 節都開放）：allcorrectlearn.com（網址在頻道首頁連結；每日 5 題不用註冊；自己挑章節練要註冊，試用 14 天，到期不會自動收費、也不能再練）",
+ "caption_ig": "{ad_ig}\n\n{ask}\n\n先別往下滑👇 留言你的答案\n\n.\n.\n.\n解答：{ans}\n\n{share}\n追蹤我，每天一題陷阱題 📚\n\n{tags}",
+ "caption_yt": "{ask}\n\n先在留言寫下你的答案。\n\n解答：{ans}\n\n訂閱頻道，每天一題陷阱題。\n\n{tags}\n\n{ad_yt}"
+}

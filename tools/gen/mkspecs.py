@@ -505,8 +505,10 @@ SPECS.append(spec("118_conj", "國二｜根式的運算", "sympy: expand((sqrt(5
     cta("L14", ["先收藏", "[[段考前]]", "再算一次"]),
 ]))
 
-os.makedirs(os.path.join(HERE, 'specs'), exist_ok=True)
-for s in SPECS:
-    json.dump(s, open(os.path.join(HERE, 'specs', s['id'] + '.json'), 'w'), ensure_ascii=False, indent=1)
-    n = sum(len(x.get('tts', '')) for x in s['narration'])
-    print(s['id'], '旁白', n, '字', len(s['narration']), '句')
+def write(specs):
+    os.makedirs(os.path.join(HERE, 'specs'), exist_ok=True)
+    for s in specs:
+        json.dump(s, open(os.path.join(HERE, 'specs', s['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        n = sum(len(x.get('tts', '')) for x in s['narration'])
+        print(s['id'], '旁白', n, '字', len(s['narration']), '句')
+if __name__ == '__main__': write(SPECS)
